@@ -1,0 +1,84 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\pend}[1]{\textcolor{red}{[#1]}}
+\newtheorem{proposition}{Proposition}
+\title{Supplementary Material\\\large A Zero-Trust Multi-Agent Oracle Framework for Carbon Credit Verification}
+\author{Anonymous submission}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Proposition 1 and what it implies for the v3 null}
+
+\begin{proposition}
+Partition $n$ verifiers into $K$ clusters and let a cluster vote $y$ when a strict majority of its members vote $y$. If at least $t$ verifiers vote $y$ and $t \ge n - K + \lceil 2K/3\rceil$, then at least $\lceil 2K/3\rceil$ clusters vote $y$.
+\end{proposition}
+\begin{proof}
+A cluster that does not vote $y$ has at least half of its members voting otherwise, so it holds at least one verifier that did not vote $y$. These verifiers are distinct across clusters, and at most $n-t$ verifiers did not vote $y$. Hence at most $n-t$ clusters fail to vote $y$, and at least $K - (n-t) \ge \lceil 2K/3\rceil$ do.
+\end{proof}
+
+For $K = n$ (no merges) the bound is $t \ge \lceil 2n/3\rceil$ and the two rules coincide. For one three-member cluster among seven verifiers ($K = 5$) the bound is $t \ge 6$: six agreeing verifiers always include a 2--1 or 3--0 majority in the cluster plus at least three singletons. The cluster rule also accepts cases plain 6-of-7 rejects (a 2--1 cluster majority with three singletons). At or above the bound, cluster voting accepts a superset of what plain voting accepts, so its spoof rate cannot be lower. In v3 the liveness-matched plain threshold was exactly $t^\ast = 6$ of 7 in 18 of 20 seeds.
+
+\section{Study 1 (v3): design and full results}
+
+Committees of small CNNs (A0--A4, recipes differing in width, depth, activation and input transform), the spectral forest A6, a public model $P$ trained on the public split, and three committees: \emph{independent} (A0--A4, A6), \emph{shared} (A0, three fine-tunes of $P$ behind flip, blur and gain transforms, A4, A6) and \emph{bigc} (three identical-lineage fine-tunes of $P$ without transforms, plus A0, A1, A4, A6). Twenty seeds; PGD-100, $\epsilon = 8/255$; 900 non-forest test tiles per seed. Hypotheses H2--H5 and the primary H3 are in the v3 pre-registration (hash-locked; two amendments on the crafting device and the gradient check).
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Fewest stolen files for 5\% / 10\% fake mints & plain & CFA-BFT & both quorums\\
+\midrule
+independent & 5 / 5 & 5 / 5 & 5 / 5\\
+shared (fine-tunes of $P$) & 2 / 5 & 2 / 5 & 2 / 5\\
+bigc (identical lineage) & 2 / 5 & 3 / 6 & 3 / 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+H3 endpoint (bigc, liveness-matched) & better / worse / tied & sign $p$\\
+\midrule
+C1-anchored attacks \{P, C1, C1+A0+A1\} & 0 / 7 / 13 & 0.016\\
+cross-cluster \{P+A0+A1, A0+A1+A4, P+A0+A1+A4\} & 0 / 20 / 0 & $1.9\times10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Transfer-only attacks stayed at or below 2.3\% fake mints on every committee and rule. Holding every CNN's weights gave 22.9\% (independent), 23.7\% (shared) and 23.5\% (bigc). Per source class (exploratory), pasture tiles minted as Forest by transfer alone: 2.6\% [1.7, 3.6] independent, 7.0\% [5.0, 9.0] shared, 5.1\% [3.5, 6.7] bigc. G5 with the estimator-derived band rejected 4.8\% of honest tiles and cut gate-aware over-issuance by 86\%; bands from true-stock percentiles rejected 63--74\%.
+
+\section{Study 2 (v4): pre-registration}
+
+The full text of \texttt{PREREGISTRATION\_v4.md}, with its three amendments, ships in the code archive with its SHA-256 lock. Settings: $\tau = 0.10$ (bidirectional), $\tau_P = 0.04$, $L_0 = 0.85$, admission floor 0.60, $\epsilon = 8/255$; zero-file attacks, audit, radar and quantity at PGD-100 on all test tiles; coalition sweeps at PGD-50 on 30 test tiles per class, chosen by greedy search (PGD-20, 10 calibration tiles per class); seeds from 20 upward until a fixed cutoff.
+
+\emph{Amendments and interim looks.} Amendment 1 moved the CPU worker's training to the Apple GPU and fixed the runner's stop handling. Amendment 2 moved the cutoff later, before any outcome had been inspected. Amendment 3 replaced the two single-device workers with one worker that computes ViT-B/16 input gradients on the CPU and every other model's on the Apple GPU. A benchmark had shown ViT-B/16 gradients running 6.9 times faster on the CPU and every CNN's 11--19 times faster on the GPU. Before the run resumed, a check script confirmed three things. On one device, the rewritten attack returns tiles bit-identical to the original. The new mode's drift from an all-CPU run equals the all-GPU worker's (92.1\% of pixels identical after five MI-DI steps for both; the rest is device rounding). A full run on a few tiles completes. Amendment 3 was made after an interim look at seed 21, requested by the authors; seed 20 was also inspected when it finished. Neither look changed the seeds, the analysis or the cutoff. Seeds 20 and 23 were unfinished when Amendment 3 took effect and continued in the new mode from their saved stages; each attack condition was crafted in a single mode.
+
+\section{Study 2 (v4): full results}
+
+\IfFileExists{supp_v4_tables.tex}{\input{supp_v4_tables.tex}}{\pend{tables generated from V4\_RESULTS.json}}
+
+\section{On-chain layer}
+
+\paragraph{Components.} \texttt{BLS.sol}: RFC 9380 hash-to-curve to G2 (SHA-256 expand, MODEXP reduction, MAP\_FP2\_TO\_G2, G2ADD), key validation, pairing check on EIP-2537 precompiles. \texttt{VerifierRegistry.sol}: keys with proof of possession, admission, operator stake with unbonding, cluster arithmetic, the $K<4$ halt. \texttt{SatellitePassRegistry.sol}: pass registry and the freshness gate. \texttt{CreditMinter.sol}: ERC-1155 credits, gates G1--G5, fee, developer bond, escrow, juror pool, disputes, equivocation slashing (18{,}060 bytes, under the 24\,KB limit). Compiler solc-js 0.8.30, \texttt{evmVersion} prague, via-IR; executed on Hardhat EDR with the Prague hardfork. An off-chain Python library on py\_ecc produces keys, payloads, shares and aggregates; a test checks byte equality with the contract and with @noble/curves.
+
+\paragraph{Design changes forced by the build.} (i) The developer's address is part of the signed payload and \texttt{submit} requires the caller to be that developer; otherwise an observer can copy a pending attestation. (ii) Registration requires a proof of possession and unique, non-identity keys; otherwise a rogue key can cancel the others in the aggregate. (iii) A cluster counts only when a strict majority of its admitted members signed. (iv) The signer threshold is $\max(t^\ast, \lceil 2n/3\rceil)$. (v) A failed gate does not revert: the contract emits \texttt{SubmissionRejected} and keeps the fee, so every attempt costs money; only a short fee, a wrong caller, a missing bond and the $K<4$ halt revert. (vi) Each escrowed credit locks one unit of developer bond, and an upheld dispute slashes exactly that. (vii) A band needs a floor of at least 1\,tCO$_2$e, so a zero-quantity claim never mints.
+
+\paragraph{Tests (63, all passing).} BLS (6): RFC 9380 vectors; agreement with @noble/curves; single and aggregate verification; malformed encodings; subgroup checks. Registry (9). Gates (25): every gate's pass and fail path, replay, beneficiary and chain binding, the halt, strict-majority cluster counting, band edges, fee retention. Disputes (10): finalize, upheld, rejected, silence, re-challenge, juror pool. Equivocation (5). Python equivalence (5). End to end (3): a synthetic committee fixture with six mints and four rejections at the expected gates; a shared-backbone cluster map; and one v4 seed's real committee outputs (30 clean test tiles, three per class; that seed's clusters, $K = 6$, $t^\ast = 5$ and G5 bands): 27 minted and finalized, 3 rejected at G2 below the threshold, as the votes predicted; mean 420\,k gas per mint.
+
+\paragraph{Gas (Hardhat EDR, Prague).} Submit and mint 402{,}896 / 413{,}457 / 424{,}080 for 5 / 6 / 7 signers; rejected at G1 312{,}959, at G2 122{,}576, at G5 66{,}512; hash-to-curve 62{,}481; two-pair pairing 104{,}350; one G1ADD step 1{,}194; finalize 67{,}379; challenge 543{,}056; vote 35{,}371; resolve upheld 177{,}389, rejected 156{,}937; withdraw 28{,}633; equivocation proof 453{,}261; register verifier 370{,}967; admit 119{,}903.
+
+\paragraph{Not covered.} Behaviour on clients other than EDR; audit, fuzzing or formal verification; juror selection uses a block hash, which a block producer can bias; juror slashing, on-chain checks of weight hashes, value-scaled bonds and cluster suspension are not implemented.
+
+\section{Data, code and environment}
+
+EuroSAT-MS (Helber et al., 2019; 13 bands, 27{,}000 tiles; our pool of 12{,}000 fixed by a manifest). EuroSAT-SAR (doi:10.21227/q820-h314). ESA CCI Biomass v7.0 (doi:10.5285/6429d1aafe1e43b9b414e4a5a7f8b903), 2017, AGB and AGB\_SD, 16 tiles of $10^\circ\times10^\circ$. Pretrained weights: torchvision ResNet-50 (IMAGENET1K\_V2), DenseNet-121 and EfficientNet-B0 (IMAGENET1K\_V1); timm \texttt{vit\_base\_patch16\_224.augreg\_in21k} (SHA-256 recorded). Software: PyTorch 2.14.1, torchvision 0.29.1, timm 1.0.30, rasterio 1.4.4, Python 3.11, macOS on Apple M5. Every number in the paper is produced by \texttt{aggregate\_v4.py} from saved votes and checked by \texttt{verify\_v4.py}, which shares no code with it.
+
+\section{Use of AI tools}
+An AI assistant (Claude, Anthropic) wrote most of the code, ran the analysis scripts and drafted text under the authors' direction. The authors fixed the research questions, approved the designs and pre-registrations, ran the experiments, and checked the reported numbers against the saved outputs.
+
+\end{document}

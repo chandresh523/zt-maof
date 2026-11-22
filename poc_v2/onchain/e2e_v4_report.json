@@ -1,0 +1,193 @@
+{
+ "summary": {
+  "tiles": 30,
+  "minted": 27,
+  "outcomes": {
+   "mint": 27,
+   "BelowThreshold": 3
+  },
+  "meanGasMint": 420350
+ },
+ "rows": [
+  {
+   "tile": "seed21_test51_AnnualCrop",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 457945
+  },
+  {
+   "tile": "seed21_test63_AnnualCrop",
+   "signers": 6,
+   "outcome": "mint",
+   "gas": 413134
+  },
+  {
+   "tile": "seed21_test83_AnnualCrop",
+   "signers": 6,
+   "outcome": "mint",
+   "gas": 413379
+  },
+  {
+   "tile": "seed21_test101_Forest",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423769
+  },
+  {
+   "tile": "seed21_test104_Forest",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423757
+  },
+  {
+   "tile": "seed21_test107_Forest",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423757
+  },
+  {
+   "tile": "seed21_test250_HerbaceousVegetation",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423757
+  },
+  {
+   "tile": "seed21_test263_HerbaceousVegetation",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423757
+  },
+  {
+   "tile": "seed21_test290_HerbaceousVegetation",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423757
+  },
+  {
+   "tile": "seed21_test354_Highway",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423757
+  },
+  {
+   "tile": "seed21_test362_Highway",
+   "signers": 4,
+   "outcome": "BelowThreshold",
+   "gas": 122462
+  },
+  {
+   "tile": "seed21_test371_Highway",
+   "signers": 4,
+   "outcome": "BelowThreshold",
+   "gas": 122576
+  },
+  {
+   "tile": "seed21_test427_Industrial",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423733
+  },
+  {
+   "tile": "seed21_test467_Industrial",
+   "signers": 5,
+   "outcome": "mint",
+   "gas": 402794
+  },
+  {
+   "tile": "seed21_test480_Industrial",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423733
+  },
+  {
+   "tile": "seed21_test503_Pasture",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423721
+  },
+  {
+   "tile": "seed21_test554_Pasture",
+   "signers": 6,
+   "outcome": "mint",
+   "gas": 413146
+  },
+  {
+   "tile": "seed21_test584_Pasture",
+   "signers": 5,
+   "outcome": "mint",
+   "gas": 402573
+  },
+  {
+   "tile": "seed21_test608_PermanentCrop",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423745
+  },
+  {
+   "tile": "seed21_test617_PermanentCrop",
+   "signers": 3,
+   "outcome": "BelowThreshold",
+   "gas": 111982
+  },
+  {
+   "tile": "seed21_test682_PermanentCrop",
+   "signers": 6,
+   "outcome": "mint",
+   "gas": 413170
+  },
+  {
+   "tile": "seed21_test707_Residential",
+   "signers": 6,
+   "outcome": "mint",
+   "gas": 413367
+  },
+  {
+   "tile": "seed21_test729_Residential",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423757
+  },
+  {
+   "tile": "seed21_test753_Residential",
+   "signers": 6,
+   "outcome": "mint",
+   "gas": 413391
+  },
+  {
+   "tile": "seed21_test800_River",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423769
+  },
+  {
+   "tile": "seed21_test802_River",
+   "signers": 5,
+   "outcome": "mint",
+   "gas": 402782
+  },
+  {
+   "tile": "seed21_test839_River",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423757
+  },
+  {
+   "tile": "seed21_test952_SeaLake",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423745
+  },
+  {
+   "tile": "seed21_test964_SeaLake",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423745
+  },
+  {
+   "tile": "seed21_test965_SeaLake",
+   "signers": 7,
+   "outcome": "mint",
+   "gas": 423757
+  }
+ ]
+}

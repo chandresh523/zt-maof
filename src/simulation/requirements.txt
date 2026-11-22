@@ -1,0 +1,11 @@
+# Zero-Trust Multi-Agent Oracle PoC — pinned-ish requirements.
+# Versions below are the ones actually verified working in the dev environment
+# (Python 3.14, arm64 macOS) as of this PoC's build date. Loosened with ">="
+# where the exact pin is less load-bearing; torch/torchvision/torchattacks
+# should be kept reasonably close to these to avoid API drift (e.g.
+# torchattacks' FGSM signature, torchvision.datasets.EuroSAT availability).
+
+numpy>=2.0,<3.0
+torch>=2.4,<3.0
+torchvision>=0.19,<1.0
+torchattacks>=3.5,<4.0

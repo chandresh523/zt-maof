@@ -1,0 +1,21 @@
+== per-class zero-file cells (plain voting): best single zero-file attack and the union over zero-file attempts, 95% t-interval over seeds
+   independent Pasture               best zero-file SP_midi  (np.float64(2.6), np.float64(1.65), np.float64(3.55))   union of zero-file attempts (np.float64(2.85), np.float64(1.81), np.float64(3.89))
+   independent HerbaceousVegetation  best zero-file SP_midi  (np.float64(3.1), np.float64(2.39), np.float64(3.81))   union of zero-file attempts (np.float64(3.2), np.float64(2.49), np.float64(3.91))
+   independent AnnualCrop            best zero-file SP_midi  (np.float64(1.55), np.float64(0.93), np.float64(2.17))   union of zero-file attempts (np.float64(1.55), np.float64(0.93), np.float64(2.17))
+   independent PermanentCrop         best zero-file SP_midi  (np.float64(0.5), np.float64(0.08), np.float64(0.92))   union of zero-file attempts (np.float64(0.6), np.float64(0.16), np.float64(1.04))
+   shared      Pasture               best zero-file SP_midi  (np.float64(7.0), np.float64(5.0), np.float64(9.0))   union of zero-file attempts (np.float64(8.05), np.float64(5.71), np.float64(10.39))
+   shared      HerbaceousVegetation  best zero-file SP_midi  (np.float64(4.95), np.float64(3.65), np.float64(6.25))   union of zero-file attempts (np.float64(5.4), np.float64(3.83), np.float64(6.97))
+   shared      AnnualCrop            best zero-file SP_midi  (np.float64(2.85), np.float64(2.13), np.float64(3.57))   union of zero-file attempts (np.float64(3.1), np.float64(2.31), np.float64(3.89))
+   shared      PermanentCrop         best zero-file SP_midi  (np.float64(1.0), np.float64(0.41), np.float64(1.59))   union of zero-file attempts (np.float64(1.1), np.float64(0.49), np.float64(1.71))
+   bigc        Pasture               best zero-file SP_midi  (np.float64(5.1), np.float64(3.48), np.float64(6.72))   union of zero-file attempts (np.float64(5.4), np.float64(3.63), np.float64(7.17))
+   bigc        HerbaceousVegetation  best zero-file SP_midi  (np.float64(4.25), np.float64(3.38), np.float64(5.12))   union of zero-file attempts (np.float64(4.35), np.float64(3.46), np.float64(5.24))
+   bigc        AnnualCrop            best zero-file SP_midi  (np.float64(2.65), np.float64(1.8), np.float64(3.5))   union of zero-file attempts (np.float64(2.8), np.float64(1.91), np.float64(3.69))
+   bigc        PermanentCrop         best zero-file SP_midi  (np.float64(1.0), np.float64(0.45), np.float64(1.55))   union of zero-file attempts (np.float64(1.1), np.float64(0.53), np.float64(1.67))
+
+== public-ancestor probe (EOT through P) as an admission flag, threshold tau_P on the calibration rate
+   tau_P 0.03: fine-tunes flagged 0.90, clones flagged 0.93, independent agents falsely flagged 0.108
+   tau_P 0.04: fine-tunes flagged 0.83, clones flagged 0.90, independent agents falsely flagged 0.033
+   tau_P 0.05: fine-tunes flagged 0.67, clones flagged 0.87, independent agents falsely flagged 0.025
+   tau_P 0.07: fine-tunes flagged 0.45, clones flagged 0.73, independent agents falsely flagged 0.000
+   remediation at tau_P 0.03: 54/60 fine-tunes swapped; best spoof by files {0: 1.32, 1: 1.38, 2: 2.50, 3: 4.40, 5: 20.22} kappa5 5; Pasture {0: 2.8, 1: 4.8, 2: 8.0, 3: 15.4, 5: 53.2} kappa5 2
+   remediation at tau_P 0.05: 40/60 fine-tunes swapped; best spoof by files {0: 1.45, 1: 1.45, 2: 3.05, 3: 4.27, 5: 16.82} kappa5 5; Pasture {0: 3.2, 1: 4.4, 2: 9.3, 3: 13.3, 5: 41.6} kappa5 2

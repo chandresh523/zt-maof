@@ -1,0 +1,10 @@
+torch 2.14.1, macOS 26.6.2, machine arm64, MPS built True, available True
+resnet50             cosine 1.00000  sign agreement 1.00000  max logit diff 5.84e-06  ok
+densenet121          cosine 0.99998  sign agreement 0.99988  max logit diff 1.68e-05  ok
+efficientnet_b0      cosine 1.00000  sign agreement 1.00000  max logit diff 1.88e-06  ok
+vit                  cosine 1.00000  sign agreement 1.00000  max logit diff 4.94e-05  ok
+mobilenet_v3_small   cosine 1.00000  sign agreement 1.00000  max logit diff 7.28e-11  ok
+worst cosine 0.99998, worst sign agreement 0.99988
+cpu: 5 PGD steps x 64 tiles through ResNet-50 + ViT-base: 9.0s (28.3 ms per tile-step)
+mps: 5 PGD steps x 64 tiles through ResNet-50 + ViT-base: 14.2s (44.3 ms per tile-step)
+DEVICE=cpu

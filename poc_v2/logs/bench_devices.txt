@@ -1,0 +1,32 @@
+PoC v4 device benchmark: torch 2.14.1, 4 CPU threads (performance cores), Apple GPU available.
+Random weights and tiles: speed only. Nothing in results_v4/ is read or changed.
+Building models...
+
+1) One PGD step (forward + backward to the input), batch 64. Milliseconds per tile:
+   model                                     CPU      GPU   faster
+   A1 ResNet-50                            20.60     1.51   GPU, 13.6x
+   A2 DenseNet-121                         12.70     1.10   GPU, 11.5x
+   A3 EfficientNet-B0                      23.85     1.29   GPU, 18.6x
+   A4 ViT-B/16                              6.11    42.06   CPU, 6.9x
+   A5 MobileNetV3-Small                     6.47     0.41   GPU, 15.8x
+   A6d forest proxy (MLP)                   0.12     0.12   CPU, 1.0x
+   A4 ViT-B/16, plain attention                     42.38   (GPU only; fused attention is the default)
+
+2) Forward pass only (scoring tiles), batch 256. Milliseconds per tile:
+   model                                     CPU      GPU   faster
+   A1 ResNet-50                            17.84     0.64   GPU, 27.9x
+   A2 DenseNet-121                          8.91     0.45   GPU, 19.9x
+   A3 EfficientNet-B0                      14.08     0.51   GPU, 27.5x
+   A4 ViT-B/16                              3.43     1.22   GPU, 2.8x
+   A5 MobileNetV3-Small                     4.27     0.12   GPU, 34.2x
+   A6d forest proxy (MLP)                   0.03     0.03   GPU, 1.2x
+
+3) One PGD step through the whole white-box set (A1-A5 + A6d), batch 64. Milliseconds per tile:
+   all on CPU (the CPU worker)                     73.72
+   all on GPU (the GPU worker)                     47.14
+   all on GPU, ViT with plain attention            48.38   1.0x faster than all on GPU
+   split: ViT-B on CPU, everything else on GPU     11.01   4.3x faster than all on GPU, 6.7x faster than all on CPU
+
+4) Operations the GPU could not run (silently done on the CPU instead): none
+
+Finished in 2.8 min.

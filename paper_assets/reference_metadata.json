@@ -1,0 +1,882 @@
+[
+  {
+    "num": 1,
+    "filename": "AI_Security_for_Geoscience_and_Remote_Sensing_Challenges_and_future_trends.pdf",
+    "authors_ieee": "Y. Xu, T. Bai, W. Yu, S. Chang, P. M. Atkinson, and P. Ghamisi",
+    "venue": "IEEE Geoscience and Remote Sensing Magazine",
+    "year": "2023",
+    "found": true
+  },
+  {
+    "num": 2,
+    "filename": "1805.10997v1.pdf",
+    "authors_ieee": "W. Czaja, N. Fendley, M. Pekala, C. Ratto, and I-J. Wang",
+    "venue": "arXiv preprint arXiv:1805.10997",
+    "year": "2018",
+    "found": true
+  },
+  {
+    "num": 3,
+    "filename": "3274895.3274904.pdf",
+    "authors_ieee": "W. Czaja, N. Fendley, M. Pekala, C. Ratto, and I-J. Wang",
+    "venue": "Proceedings of the 26th ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems (SIGSPATIAL '18)",
+    "year": "2018",
+    "found": true
+  },
+  {
+    "num": 4,
+    "filename": "Assessing_the_Threat_of_Adversarial_Examples_on_Deep_Neural_Networks_for_Remote_Sensing_Scene_Classification_Attacks_and_Defenses.pdf",
+    "authors_ieee": "Y. Xu, B. Du, and L. Zhang",
+    "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+    "year": "2021",
+    "found": true
+  },
+  {
+    "num": 5,
+    "filename": "Band-Focused_Adversarial_Attacks_on_Multispectral_Images_Exposing_Hidden_Vulnerabilities_in_Land_Use_Land_Cover_Scenery_Classification.pdf",
+    "authors_ieee": "A. Temenos, N. Temenos, I. Rallis, N. Bakalos, A. Doulamis, and N. Doulamis",
+    "venue": "IGARSS 2025 (IEEE International Geoscience and Remote Sensing Symposium)",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 6,
+    "filename": "On_the_Defense_Against_Adversarial_Examples_Beyond_the_Visible_Spectrum.pdf",
+    "authors_ieee": "A. Ortiz, O. Fuentes, D. Rosario, and C. Kiekintveld",
+    "venue": "MILCOM 2018 (IEEE Military Communications Conference)",
+    "year": "2018",
+    "found": true
+  },
+  {
+    "num": 7,
+    "filename": "Multifeature_Collaborative_Adversarial_Attack_in_Multimodal_Remote_Sensing_Image_Classification.pdf",
+    "authors_ieee": "C. Shi et al.",
+    "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+    "year": "2022",
+    "found": true
+  },
+  {
+    "num": 8,
+    "filename": "Vulnerabilities_of_Multimodal_Fusion_Models_in_Remote_Sensing_Analyzing_the_Impact_of_Adversarial_Attacks_on_Spatial_Data_Content.pdf",
+    "authors_ieee": "C. Banolia, S. Deshpande, and B. Banerjee",
+    "venue": "IGARSS 2025 (IEEE International Geoscience and Remote Sensing Symposium)",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 9,
+    "filename": "2202.07054v3.pdf",
+    "authors_ieee": "Y. Xu and P. Ghamisi",
+    "venue": "arXiv preprint arXiv:2202.07054",
+    "year": "2022",
+    "found": true
+  },
+  {
+    "num": 10,
+    "filename": "On_the_Adversarial_Vulnerabilities_of_Transfer_Learning_in_Remote_Sensing.pdf",
+    "authors_ieee": "T. Bai, X. Tian, Y. Xu, and B. Wen",
+    "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 11,
+    "filename": "Eroding_Trust_in_Aerial_Imagery_Comprehensive_Analysis_and_Evaluation_of_Adversarial_Attacks_in_Geospatial_Systems.pdf",
+    "authors_ieee": "M. Lanier, A. Dhakal, Z. Xiong, A. Li, N. Jacobs, and Y. Vorobeychik",
+    "venue": "2023 IEEE Applied Imagery Pattern Recognition Workshop (AIPR)",
+    "year": "2023",
+    "found": true
+  },
+  {
+    "num": 12,
+    "filename": "From_Coarse_to_Fine_A_Training-Free_Framework_for_Hierarchical_Traceability_of_Adversarial_Attacks_in_Remote_Sensing_Systems.pdf",
+    "authors_ieee": "Z. Zhang, X. Li, G. Wu, J. Yuan, J. Ding, and Z. Li",
+    "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 13,
+    "filename": "Resilience_in_Remote_Sensing_Image_Classification_Evaluating_Deep_Learning_Models_Against_Adversarial_Attacks.pdf",
+    "authors_ieee": "H. P and P. G",
+    "venue": "2024 15th International Conference on Computer Communication and Networking Technologies (ICCCNT)",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 14,
+    "filename": "Comparative_Analysis_of_Defense_Approaches_against_Adversarial_Attacks_on_Remote_Sensing_Applications.pdf",
+    "authors_ieee": "S. Ravikumar, R. K. Rogannagari, M. J. Islam, and K. A. Islam",
+    "venue": "2025 International Conference on Machine Learning and Applications (ICMLA)",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 15,
+    "filename": "Adversarial_Robust_Scene_Classification_based_on_Proactive-Reactive_Deep_Ensemble_Defenses.pdf",
+    "authors_ieee": "Z. Lu, H. Sun, Y. Xu, K. Ji, and G. Kuang",
+    "venue": "2023 IEEE 6th International Conference on Pattern Recognition and Artificial Intelligence (PRAI)",
+    "year": "2023",
+    "found": true
+  },
+  {
+    "num": 16,
+    "filename": "Dual-Domain_Adversarial_Purification_for_Robust_Remote_Sensing_Scene_Classification.pdf",
+    "authors_ieee": "Y. Su, S. Mei, M. Ma, S. Wan, and J. Shi",
+    "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 17,
+    "filename": "Reconstruction-Assisted_and_Distance-Optimized_Adversarial_Training_A_Defense_Framework_for_Remote_Sensing_Scene_Classification.pdf",
+    "authors_ieee": "Y. Su, G. Zhang, S. Mei, J. Lian, Y. Wang, and S. Wan",
+    "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+    "year": "2023",
+    "found": true
+  },
+  {
+    "num": 18,
+    "filename": "Shielding_Object_Detection_Enhancing_Adversarial_Defense_through_Ensemble_Methods.pdf",
+    "authors_ieee": "Z. Peng, X. Chen, W. Huang, X. Kong, J. Li, and S. Xue",
+    "venue": "2024 5th Information Communication Technologies Conference (ICTC)",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 19,
+    "filename": "s41598-024-84464-3.pdf",
+    "authors_ieee": "X. Li and A. Wang",
+    "venue": "Scientific Reports",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 20,
+    "filename": "Review_on_Adversarial_Attack_Defense_Mechanism_in_Machine_Learning_Models.pdf",
+    "authors_ieee": "V. Bagade, S. Kamble, S. Sadanshiv, K. Patle, D. Gaoner, and D. Meshram",
+    "venue": "2026 3rd International Conference on Emerging Trends in Engineering and Medical Sciences (ICETEMS)",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 21,
+    "filename": "s41598-025-89267-8.pdf",
+    "authors_ieee": "J. Zhao et al.",
+    "venue": "Scientific Reports",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 22,
+    "filename": "2601.12865v1.pdf",
+    "authors_ieee": "X. Fu, F. Huang, and L. Zhang",
+    "venue": "Frontiers of Computer Science",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 23,
+    "filename": "Vulnerabilities_in_AI-Generated_Image_Detection_The_Challenge_of_Adversarial_Attacks.pdf",
+    "authors_ieee": "Y. Diao et al.",
+    "venue": "IEEE Transactions on Multimedia",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 24,
+    "filename": "3627673.3679857.pdf",
+    "authors_ieee": "B. Deng, J. Chen, Y. Hu, Z. Xu, C. Chen, and T. Zhang",
+    "venue": "Proceedings of the 33rd ACM International Conference on Information and Knowledge Management (CIKM '24)",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 25,
+    "filename": "chainlink-whitepaper.pdf",
+    "authors_ieee": "S. Ellis, A. Juels, and S. Nazarov",
+    "venue": "Preprint",
+    "year": "2017",
+    "found": true
+  },
+  {
+    "num": 26,
+    "filename": "2106.09349v1.pdf",
+    "authors_ieee": "A. Pasdar, Z. Dong, and Y. C. Lee",
+    "venue": "arXiv preprint arXiv:2106.09349",
+    "year": "2021",
+    "found": true
+  },
+  {
+    "num": 27,
+    "filename": "applsci-11-07572-v2.pdf",
+    "authors_ieee": "G. Caldarelli and J. Ellul",
+    "venue": "Applied Sciences",
+    "year": "2021",
+    "found": true
+  },
+  {
+    "num": 28,
+    "filename": "A_Decentralized_Oracle_Architecture_for_a_Blockchain-Based_IoT_Global_Market.pdf",
+    "authors_ieee": "L. Gigli, I. Zyrianoff, F. Montori, C. Aguzzi, L. Roffia, and M. Di Felice",
+    "venue": "IEEE Communications Magazine",
+    "year": "2023",
+    "found": true
+  },
+  {
+    "num": 29,
+    "filename": "A_Novel_Oracle-Aided_Industrial_IoT_Blockchain_Architecture_Challenges_and_Potential_Solutions.pdf",
+    "authors_ieee": "Y. Du, J. Li, L. Shi, Z. Wang, T. Wang, and Z. Han",
+    "venue": "IEEE Network",
+    "year": "2023",
+    "found": true
+  },
+  {
+    "num": 30,
+    "filename": "BIVOA_Decentralized_Oracle_Solution_for_Data_Authenticity_in_Blockchain-Based_IoT_Networks.pdf",
+    "authors_ieee": "B. Jebari, K. Ibrahimi, M. Ghogho, and H. Tembine",
+    "venue": "IEEE Internet of Things Journal",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 31,
+    "filename": "ZONIA_A_Zero-Trust_Oracle_System_for_Blockchain_IoT_Applications.pdf",
+    "authors_ieee": "L. Gigli, I. Zyrianoff, F. Montori, L. Sciullo, C. A. Kamienski, and M. Di Felice",
+    "venue": "IEEE Internet of Things Journal",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 32,
+    "filename": "SenFEED_Dynamic_Decentralized_Oracle_Services_for_Accurate_and_Real-Time_Sensor_Data.pdf",
+    "authors_ieee": "H. Zeng, H. Cui, C. Wang, B. Zhang, Z. Yu, and B. Guo",
+    "venue": "IEEE INFOCOM 2025 - IEEE Conference on Computer Communications",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 33,
+    "filename": "2509.15956v1.pdf",
+    "authors_ieee": "A. Pacheco et al.",
+    "venue": "arXiv preprint arXiv:2509.15956",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 34,
+    "filename": "Lattice-Based_Threshold_Signcryption_for_Blockchain_Oracle_Data_Transmission.pdf",
+    "authors_ieee": "H. Yu and H. Wang",
+    "venue": "IEEE Transactions on Intelligent Transportation Systems",
+    "year": "2023",
+    "found": true
+  },
+  {
+    "num": 35,
+    "filename": "journal.pone.0348864.pdf",
+    "authors_ieee": "M. R. Majeed, P. Zhang, Z. Raza, T. N. Alharthi, and I. Khan",
+    "venue": "PLOS One",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 36,
+    "filename": "s44443-026-00918-w_reference.pdf",
+    "authors_ieee": "J. Li, K. Lu, K. Hu, X. Yang, Y. Zhao, and J. Huang",
+    "venue": "Journal of King Saud University - Computer and Information Sciences",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 37,
+    "filename": "9_Formalizing_Multi_Agent_Syst.pdf",
+    "authors_ieee": "S. Novikov and A. Nechesov",
+    "venue": "MathAI 2026",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 38,
+    "filename": "sensors-24-05625.pdf",
+    "authors_ieee": "R. Gao, Y. Xue, W. Wang, Y. Lu, G. Gui, and S. Xu",
+    "venue": "Sensors",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 39,
+    "filename": "electronics-12-01996-v2.pdf",
+    "authors_ieee": "P. Vilchez, S. Jacques, F. Freitag, and R. Meseguer",
+    "venue": "Electronics",
+    "year": "2023",
+    "found": true
+  },
+  {
+    "num": 40,
+    "filename": "ESTJ1457FinalPaperV1.pdf",
+    "authors_ieee": "S. S. Dzreke",
+    "venue": "Engineering Science & Technology Journal",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 41,
+    "filename": "Dynamic_Credible_ESG_Valuation_and_Accounting_Synchronization_via_Permissioned_Blockchains_and_Oracles.pdf",
+    "authors_ieee": "J. Du",
+    "venue": "Proceedings of the 2026 International Conference on Blockchain Technology and Foundation Models (BTFM)",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 42,
+    "filename": "Blockchain-Assisted_Verifiable_and_Secure_Remote_Sensing_Image_Retrieval_in_Cloud_Environment.pdf",
+    "authors_ieee": "X. Ouyang, Y. Xu, Y. Mao, Y. Liu, Z. Wang, and Y. Yan",
+    "venue": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+    "year": "2023",
+    "found": true
+  },
+  {
+    "num": 43,
+    "filename": "GeoRecover_Recovery_From_Poisoning_Attacks_for_LDP-Enabled_Spatial_Density_Aggregation.pdf",
+    "authors_ieee": "X. Sun, Q. Ye, H. Hu, J. Duan, H. He, and W. Zhang",
+    "venue": "IEEE Transactions on Knowledge and Data Engineering",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 44,
+    "filename": "2602.14219v1.pdf",
+    "authors_ieee": "M. Xu",
+    "venue": "arXiv preprint arXiv:2602.14219",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 45,
+    "filename": "3708320.pdf",
+    "authors_ieee": "M. Standen, J. Kim, and C. Szabo",
+    "venue": "ACM Computing Surveys",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 46,
+    "filename": "3412_certifiably_robust_policy_lear.pdf",
+    "authors_ieee": "Y. Sun et al.",
+    "venue": "Proceedings of the International Conference on Learning Representations (ICLR) 2023",
+    "year": "2023",
+    "found": true
+  },
+  {
+    "num": 47,
+    "filename": "Exploring_Model_Learning_Heterogeneity_for_Boosting_Ensemble_Robustness.pdf",
+    "authors_ieee": "Y. Wu, K. Chow, W. Wei, and L. Liu",
+    "venue": "2023 IEEE International Conference on Data Mining (ICDM)",
+    "year": "2023",
+    "found": true
+  },
+  {
+    "num": 48,
+    "filename": "9974_Robust_Multi_Agent_Reinfo.pdf",
+    "authors_ieee": "Z. Zhou, G. Liu, M. Zhou, and W. Guo",
+    "venue": "Proceedings of the 42nd International Conference on Machine Learning (ICML), PMLR 267",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 49,
+    "filename": "frai-9-1784484.pdf",
+    "authors_ieee": "L. Wiesmeier, M. Busch, M. Tacke, K. Linka, C. Cyron, and R. Aydin",
+    "venue": "Frontiers in Artificial Intelligence",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 50,
+    "filename": "2401.13460v3.pdf",
+    "authors_ieee": "M. Samvelyan, D. Paglieri, M. Jiang, J. Parker-Holder, and T. Rockt\u00e4schel",
+    "venue": "Proceedings of the 23rd International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2024)",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 51,
+    "filename": "Adversary-resilient_Inference_and_Machine_Learning.pdf",
+    "authors_ieee": "Z. Yang, A. Gang, and W. U. Bajwa",
+    "venue": "arXiv preprint arXiv:1908.08649",
+    "year": "2019",
+    "found": true
+  },
+  {
+    "num": 52,
+    "filename": "An_Endogenous_Security_Defense_Strategy_for_Adversarial_Robustness_in_UAV_Target_Recognition.pdf",
+    "authors_ieee": "Y. Zhang et al.",
+    "venue": "The 2025 IEEE International Conference on Cyber Resilience and Endogenous Safety & Security (CRESS)",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 53,
+    "filename": "International Journal of Intelligent Systems - 2026 - Lu - Heterogeneous Model Combinatorial Defense Framework HMCDF for.pdf",
+    "authors_ieee": "Y. Lu, X. Shen, Z. Cheng, Z. Mao, Y. Zhang, and J. Qin",
+    "venue": "International Journal of Intelligent Systems",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 54,
+    "filename": "15_heterogeneous_architecture_sea.pdf",
+    "authors_ieee": "Q. Peng, R. Qin, W. Liu, L. Hou, B. Yan, and L. Wang",
+    "venue": "Association for the Advancement of Artificial Intelligence (AAAI)",
+    "year": "2022",
+    "found": true
+  },
+  {
+    "num": 55,
+    "filename": "Efficient_Ensemble_Pruning_for_Robust_Adversarial_Defense_in_SAR-ATR.pdf",
+    "authors_ieee": "A. H. Oveis, E. Giusti, A. Cantelli-Forti, and M. Martorella",
+    "venue": "Proceedings of the 22nd European Radar Conference (EuRAD 2025)",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 56,
+    "filename": "Efficient_Ensemble_Pruning_for_Robust_Adversarial_Defense_in_SAR-ATR(1).pdf",
+    "authors_ieee": "A. H. Oveis, E. Giusti, A. Cantelli-Forti, and M. Martorella",
+    "venue": "Proceedings of the 22nd European Radar Conference (EuRAD 2025)",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 57,
+    "filename": "Entropy-Based_Bayesian_Model_Averaging_for_Enhancing_Classification_Resilience_Against_Adversarial_Perturbations_Using_SAR_Images.pdf",
+    "authors_ieee": "A. H. Oveis, B. Ahuja, A. Cantelli-Forti, and M. Martorella",
+    "venue": "URSI AP-RASC 2025 (Asia-Pacific Radio Science Conference)",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 58,
+    "filename": "Evaluation_of_Ensemble_Learning_for_Mitigating_Adversarial_Attacks_in_Industrial_Object_Detection.pdf",
+    "authors_ieee": "S. Pulijala, S. Shahin, T. Das, and R. M. Shukla",
+    "venue": "IECON 2024 - 50th Annual Conference of the IEEE Industrial Electronics Society",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 59,
+    "filename": "NeurIPS-2025-guardian-safeguarding-llm-multi-agent-collaborations-with-temporal-graph-modeling-Paper-Conference.pdf",
+    "authors_ieee": "J. Zhou, L. Wang, and X. Yang",
+    "venue": "39th Conference on Neural Information Processing Systems (NeurIPS 2025)",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 60,
+    "filename": "sensors-26-04577-v2.pdf",
+    "authors_ieee": "L. Li et al.",
+    "venue": "Sensors",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 61,
+    "filename": "Securing_the_Metaverse_The_Intersection_of_ML-Based_Oracles_and_Blockchain_Technology-1.pdf",
+    "authors_ieee": "H. Moudoud, Z. Abou El Houda, and B. Brik",
+    "venue": "2024 2nd International Conference on Intelligent Metaverse Technologies & Applications (iMETA)",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 62,
+    "filename": "Securing_the_Metaverse_The_Intersection_of_ML-Based_Oracles_and_Blockchain_Technology.pdf",
+    "authors_ieee": "H. Moudoud, Z. Abou El Houda, and B. Brik",
+    "venue": "2024 2nd International Conference on Intelligent Metaverse Technologies & Applications (iMETA)",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 63,
+    "filename": "A_Novel_Architecture_Combining_Oracle_With_Decentralized_Learning_for_IIoT.pdf",
+    "authors_ieee": "Y. Lin et al.",
+    "venue": "IEEE Internet of Things Journal",
+    "year": "2023",
+    "found": true
+  },
+  {
+    "num": 64,
+    "filename": "2602.16738v1.pdf",
+    "authors_ieee": "R. Saleh, K. Pham Dinh, B. Vill\u00e1nyi, and T.-S. Hy",
+    "venue": "arXiv preprint arXiv:2602.16738",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 65,
+    "filename": "6-Autonomous+Threat+Detection+Using+Multi-Agent+AI+and+LLM-Assisted+Network+Traffic+Analysis.pdf",
+    "authors_ieee": "A. Hanan, A. H. I. A. Khan, F. Akhtar, and Z. Saleem",
+    "venue": "Journal of Engineering and Computational Intelligence Review (JECIR)",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 66,
+    "filename": "out.pdf",
+    "authors_ieee": "M. Touloupou and E. Kapassa",
+    "venue": "Future Internet",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 67,
+    "filename": "information-17-00396-v2.pdf",
+    "authors_ieee": "N. Sifakis",
+    "venue": "Information",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 68,
+    "filename": "3605098.3635975.pdf",
+    "authors_ieee": "Z. R. Madin, J. Lawry, and E. R. Hunt",
+    "venue": "Proceedings of the 39th ACM/SIGAPP Symposium on Applied Computing (SAC '24)",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 69,
+    "filename": "Asynchronous_Decentralized_Consensus_ADMM_for_Distributed_Machine_Learning.pdf",
+    "authors_ieee": "J. Zhang",
+    "venue": "2019 International Conference on High Performance Big Data and Intelligent Systems (HPBD&IS)",
+    "year": "2019",
+    "found": true
+  },
+  {
+    "num": 70,
+    "filename": "s10994-024-06537-8(1).pdf",
+    "authors_ieee": "K. Tang, W. Liu, and X. Mao",
+    "venue": "Machine Learning",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 71,
+    "filename": "Bridging_Decentralized_AI_and_Blockchain_Challenges_and_Solutions.pdf",
+    "authors_ieee": "S. K. Gaddam",
+    "venue": "2024 19th International Workshop on Semantic and Social Media Adaptation & Personalization (SMAP)",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 72,
+    "filename": "1-s2.0-S2096720925000296-main.pdf",
+    "authors_ieee": "S. Rizal and D.-S. Kim",
+    "venue": "Blockchain: Research and Applications",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 73,
+    "filename": "2107.00185v1.pdf",
+    "authors_ieee": "S. Saraji and M. Borowczak",
+    "venue": "arXiv preprint arXiv:2107.00185",
+    "year": "2021",
+    "found": true
+  },
+  {
+    "num": 74,
+    "filename": "Blockchain-Based_Carbon_Credit_Tokenization_Model_Enhancing_Market_Transparency_and_Trust.pdf",
+    "authors_ieee": "E. Laoli and A. Alamsyah",
+    "venue": "2025 International Conference on Advancement in Data Science, E-learning and Information System (ICADEIS)",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 75,
+    "filename": "Integrated_Taxonomy_of_Blockchain-Based_Carbon_Credit_Tokenization_and_Frontiers_Exploration.pdf",
+    "authors_ieee": "N. Mahfudiyah, A. Alamsyah, and H. Irawan",
+    "venue": "2025 4th International Conference on Creative Communication and Innovative Technology (ICCIT)",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 76,
+    "filename": "Application_of_Blockchain_Technology_in_Carbon_Trading_Market_A_Systematic_Review.pdf",
+    "authors_ieee": "T. P. Abiodun, N. I. Nwulu, and P. O. Olukanmi",
+    "venue": "IEEE Access",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 77,
+    "filename": "mmc2.pdf",
+    "authors_ieee": "A. Sipthorpe, S. Brink, T. Van Leeuwen, and I. Staffell",
+    "venue": "One Earth",
+    "year": "2022",
+    "found": true
+  },
+  {
+    "num": 78,
+    "filename": "s44274-025-00260-4.pdf",
+    "authors_ieee": "A. L. C. Merlo, D. S. Mendon\u00e7a, J. Santos, S. T. Carvalho, R. Guerra, and D. Brand\u00e3o",
+    "venue": "Discover Environment",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 79,
+    "filename": "fbloc-06-1165133.pdf",
+    "authors_ieee": "M. Schletz, A. Constant, A. Hsu, S. Schillebeeckx, R. Beck, and M. Wainstein",
+    "venue": "Frontiers in Blockchain",
+    "year": "2023",
+    "found": true
+  },
+  {
+    "num": 80,
+    "filename": "s43621-025-02036-5.pdf",
+    "authors_ieee": "J. K. Roy and H. F. Zaher",
+    "venue": "Discover Sustainability",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 81,
+    "filename": "fbloc-8-1564083.pdf",
+    "authors_ieee": "K. Bennett",
+    "venue": "Frontiers in Blockchain",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 82,
+    "filename": "fbloc-8-1564073.pdf",
+    "authors_ieee": "K. Bennett",
+    "venue": "Frontiers in Blockchain",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 83,
+    "filename": "_book_9781035307760_book-part-9781035307760-21-preview.pdf",
+    "authors_ieee": "E. Meyer, I. Welpe, P. Sandner, and M. Ponte",
+    "venue": "The Elgar Companion to Decentralized Finance, Digital Assets, and Blockchain Technologies",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 84,
+    "filename": "Hartley.pdf",
+    "authors_ieee": "S. V. H. Hartley",
+    "venue": "PhD Thesis, RMIT University",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 85,
+    "filename": "1-s2.0-S2666188825006732-main.pdf",
+    "authors_ieee": "H. Tlili",
+    "venue": "Sustainable Futures",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 86,
+    "filename": "1-s2.0-S1059056024000121-main.pdf",
+    "authors_ieee": "L. Swinkels",
+    "venue": "International Review of Economics and Finance",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 87,
+    "filename": "fbloc-07-1474540.pdf",
+    "authors_ieee": "A. Ballesteros-Rodriguez, J. De-Lucio, and M.-A. Sicilia",
+    "venue": "Frontiers in Blockchain",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 88,
+    "filename": "energies-15-03134.pdf",
+    "authors_ieee": "C. Zhao, J. Sun, Y. Gong, Z. Li, and P. Zhou",
+    "venue": "Energies",
+    "year": "2022",
+    "found": true
+  },
+  {
+    "num": 89,
+    "filename": "nr.08-02-27-sugumaran-dhanapal-johnson.pdf",
+    "authors_ieee": "K. Sugumaran, K. Dhanapal, and J. Johnson",
+    "venue": "Grassroots Journal of Natural Resources",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 90,
+    "filename": "Leveraging_Blockchain_and_AI_for_Efficent_Carbon_Credit_Tracking_and_Management.pdf",
+    "authors_ieee": "Pallavi B, Anitha P, and Shruthi J R",
+    "venue": "2025 IEEE 2nd International Conference on Information Technology, Electronics and Intelligent Communication Systems (ICITEICS)",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 91,
+    "filename": "1-s2.0-S0142061524004460-main.pdf",
+    "authors_ieee": "A. Boumaiza and K. Maher",
+    "venue": "International Journal of Electrical Power and Energy Systems",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 92,
+    "filename": "978_981_19_2662_4_13.pdf",
+    "authors_ieee": "T. Schloesser and K. Schulz",
+    "venue": "Green Digital Finance and Sustainable Development Goals (Economics, Law, and Institutions in Asia Pacific), Springer",
+    "year": "2022",
+    "found": true
+  },
+  {
+    "num": 93,
+    "filename": "2605.23162v1.pdf",
+    "authors_ieee": "S. Ou, Y. Xu, Z. Zhang, L. Zhang, and M.-C. Huang",
+    "venue": "arXiv preprint arXiv:2605.23162",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 94,
+    "filename": "A_Decentralized_Blue-Carbon_MRV_System_and_Tokenized_Carbon_Credit_Marketplace_with_Gasless_Transactions_IoT_Telemetry_and_ML-Driven_SOC_Estimation.pdf",
+    "authors_ieee": "A. V. Hirlekar",
+    "venue": "Proceedings of the 6th International Conference on IoT Based Control Networks and Intelligent Systems (ICICNIS 2025), IEEE",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 95,
+    "filename": "fclim-8-1776972.pdf",
+    "authors_ieee": "J. Ding and Y. Lu",
+    "venue": "Frontiers in Climate",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 96,
+    "filename": "3748382.3748389.pdf",
+    "authors_ieee": "S. Gupta, K. Vanteru, S. Reddy, and B. Madupati",
+    "venue": "Proceedings of the 2025 4th International Conference on Frontiers of Artificial Intelligence and Machine Learning (FAIML 2025), ACM",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 97,
+    "filename": "s12599-025-00953-3.pdf",
+    "authors_ieee": "M.-F. K\u00f6rner, C. Leinauer, T. Str\u00f6her, and J. Str\u00fcker",
+    "venue": "Business & Information Systems Engineering",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 98,
+    "filename": "s12302-025-01252-0.pdf",
+    "authors_ieee": "A. A. Khan, A. Alsufyani, N. Alsufyani, M. A. Mohamed, and S. Ullah",
+    "venue": "Environmental Sciences Europe",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 99,
+    "filename": "applsci-13-09609.pdf",
+    "authors_ieee": "Q. Zou, W. Yu, and Z. Bao",
+    "venue": "Applied Sciences",
+    "year": "2023",
+    "found": true
+  },
+  {
+    "num": 100,
+    "filename": "sensors-24-02078-v2.pdf",
+    "authors_ieee": "Y. Liu and Y. Chang",
+    "venue": "Sensors",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 101,
+    "filename": "electronics-11-03164-v2.pdf",
+    "authors_ieee": "A. Razzaq et al.",
+    "venue": "Electronics",
+    "year": "2022",
+    "found": true
+  },
+  {
+    "num": 102,
+    "filename": "3376044.3376047.pdf",
+    "authors_ieee": "L. Zhang, Y. Gao, J. Chen, X. Wang, Z. Huang, and D. Wei",
+    "venue": "Proceedings of ICBTA 2019 (ACM)",
+    "year": "2019",
+    "found": true
+  },
+  {
+    "num": 103,
+    "filename": "Secure_Remote_Sensing_Data_With_Blockchain_Distributed_Ledger_Technology_A_Solution_for_Smart_Cities.pdf",
+    "authors_ieee": "A. A. Khan et al.",
+    "venue": "IEEE Access",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 104,
+    "filename": "di-2026-blockchain-based-carbon-footprint-tracking-and-circular-network-construction-for-the-sharing-economy.pdf",
+    "authors_ieee": "H. Di",
+    "venue": "International Journal of Information and Communication Technology",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 105,
+    "filename": "s41597-026-07882-0_reference.pdf",
+    "authors_ieee": "J. Brandt et al.",
+    "venue": "Scientific Data",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 106,
+    "filename": "2404.01748v1.pdf",
+    "authors_ieee": "J. Dimasaka, E. So, and C. Gei\u00df",
+    "venue": "ICLR 2024 Machine Learning for Remote Sensing (ML4RS) Workshop (arXiv preprint arXiv:2404.01748)",
+    "year": "2024",
+    "found": true
+  },
+  {
+    "num": 107,
+    "filename": "From_Adversarial_Competition_to_Iterative_Refinement_A_Critical_Review_of_Generative_AI_for_Remote_Sensing_Scene_Classification.pdf",
+    "authors_ieee": "L. Xu et al.",
+    "venue": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+    "year": "2026",
+    "found": true
+  },
+  {
+    "num": 108,
+    "filename": "Blockchain-Based_Secure_Trading_of_Remote_Sensing_Images_With_Privacy-Preserving_Retrieval_and_Zero-Watermarking.pdf",
+    "authors_ieee": "B. Wang, X. Yang, J. Wu, P. Yang, and R. Meng",
+    "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 109,
+    "filename": "DEMOCRATIZED CARBON CREDIT TRADING ON A BLOCKCHAIN PLATFORM.pdf",
+    "authors_ieee": "F. Golshani and A. Mankar",
+    "venue": "Technology and Innovation",
+    "year": "2025",
+    "found": true
+  },
+  {
+    "num": 110,
+    "filename": "978-3-031-56478-9.pdf",
+    "authors_ieee": "A. Khanna and P. Maheshwari",
+    "venue": "Information Systems: 20th European, Mediterranean, and Middle Eastern Conference, EMCIS 2023, Dubai, UAE, Proceedings, Part I (LNBIP 501, Springer)",
+    "year": "2024",
+    "found": true
+  }
+]

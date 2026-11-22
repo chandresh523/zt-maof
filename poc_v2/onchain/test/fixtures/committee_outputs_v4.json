@@ -1,0 +1,681 @@
+{
+ "description": "Real committee outputs of v4 seed 21 (full7, clean test tiles): class and signers from the verifiers' votes, quantity from the regressor, clusters and t* from the audit, G5 bands from the seed's ceilings. Scenes and radii are synthetic.",
+ "verifiers": [
+  {
+   "id": 0,
+   "name": "A4",
+   "model": "ViT-B/16, ImageNet-21k, 13-band",
+   "keySeed": "zt-maof/v4/seed21/A4"
+  },
+  {
+   "id": 1,
+   "name": "A6",
+   "model": "spectral-index forest",
+   "keySeed": "zt-maof/v4/seed21/A6"
+  },
+  {
+   "id": 2,
+   "name": "A1",
+   "model": "ResNet-50, ImageNet-1k, 13-band",
+   "keySeed": "zt-maof/v4/seed21/A1"
+  },
+  {
+   "id": 3,
+   "name": "A2",
+   "model": "DenseNet-121, ImageNet-1k, 13-band",
+   "keySeed": "zt-maof/v4/seed21/A2"
+  },
+  {
+   "id": 4,
+   "name": "A3",
+   "model": "EfficientNet-B0, ImageNet-1k, 13-band",
+   "keySeed": "zt-maof/v4/seed21/A3"
+  },
+  {
+   "id": 5,
+   "name": "A5",
+   "model": "MobileNetV3-Small, scratch",
+   "keySeed": "zt-maof/v4/seed21/A5"
+  },
+  {
+   "id": 6,
+   "name": "A7",
+   "model": "Sentinel-1 CNN, scratch",
+   "keySeed": "zt-maof/v4/seed21/A7"
+  }
+ ],
+ "clusters": [
+  [
+   "A4",
+   "A6"
+  ],
+  [
+   "A1"
+  ],
+  [
+   "A2"
+  ],
+  [
+   "A3"
+  ],
+  [
+   "A5"
+  ],
+  [
+   "A7"
+  ]
+ ],
+ "tStar": 5,
+ "minRadius": 0.25,
+ "maxAgeDays": 5,
+ "classes": {
+  "AnnualCrop": 0,
+  "Forest": 1,
+  "HerbaceousVegetation": 2,
+  "Highway": 3,
+  "Industrial": 4,
+  "Pasture": 5,
+  "PermanentCrop": 6,
+  "Residential": 7,
+  "River": 8,
+  "SeaLake": 9
+ },
+ "bands": {
+  "AnnualCrop": [
+   1,
+   1347
+  ],
+  "Forest": [
+   1,
+   14817
+  ],
+  "HerbaceousVegetation": [
+   1,
+   7053
+  ],
+  "Highway": [
+   1,
+   13756
+  ],
+  "Industrial": [
+   1,
+   1014
+  ],
+  "Pasture": [
+   1,
+   2414
+  ],
+  "PermanentCrop": [
+   1,
+   2558
+  ],
+  "Residential": [
+   1,
+   1894
+  ],
+  "River": [
+   1,
+   9904
+  ],
+  "SeaLake": [
+   1,
+   293
+  ]
+ },
+ "scenes": [
+  {
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "ageHours": 24
+  }
+ ],
+ "tiles": [
+  {
+   "tile": "seed21_test51_AnnualCrop",
+   "trueClass": "AnnualCrop",
+   "classId": 0,
+   "quantityTco2e": 12,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test63_AnnualCrop",
+   "trueClass": "AnnualCrop",
+   "classId": 0,
+   "quantityTco2e": 86,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test83_AnnualCrop",
+   "trueClass": "AnnualCrop",
+   "classId": 0,
+   "quantityTco2e": 24,
+   "agree": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test101_Forest",
+   "trueClass": "Forest",
+   "classId": 1,
+   "quantityTco2e": 14817,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test104_Forest",
+   "trueClass": "Forest",
+   "classId": 1,
+   "quantityTco2e": 14817,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test107_Forest",
+   "trueClass": "Forest",
+   "classId": 1,
+   "quantityTco2e": 9134,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test250_HerbaceousVegetation",
+   "trueClass": "HerbaceousVegetation",
+   "classId": 2,
+   "quantityTco2e": 463,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test263_HerbaceousVegetation",
+   "trueClass": "HerbaceousVegetation",
+   "classId": 2,
+   "quantityTco2e": 1034,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test290_HerbaceousVegetation",
+   "trueClass": "HerbaceousVegetation",
+   "classId": 2,
+   "quantityTco2e": 750,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test354_Highway",
+   "trueClass": "Highway",
+   "classId": 3,
+   "quantityTco2e": 2870,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test362_Highway",
+   "trueClass": "Highway",
+   "classId": 3,
+   "quantityTco2e": 528,
+   "agree": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "BelowThreshold"
+  },
+  {
+   "tile": "seed21_test371_Highway",
+   "trueClass": "Highway",
+   "classId": 3,
+   "quantityTco2e": 160,
+   "agree": [
+    2,
+    3,
+    4,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "BelowThreshold"
+  },
+  {
+   "tile": "seed21_test427_Industrial",
+   "trueClass": "Industrial",
+   "classId": 4,
+   "quantityTco2e": 1,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test467_Industrial",
+   "trueClass": "Industrial",
+   "classId": 4,
+   "quantityTco2e": 581,
+   "agree": [
+    0,
+    2,
+    3,
+    4,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test480_Industrial",
+   "trueClass": "Industrial",
+   "classId": 4,
+   "quantityTco2e": 310,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test503_Pasture",
+   "trueClass": "Pasture",
+   "classId": 5,
+   "quantityTco2e": 41,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test554_Pasture",
+   "trueClass": "Pasture",
+   "classId": 5,
+   "quantityTco2e": 107,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test584_Pasture",
+   "trueClass": "Pasture",
+   "classId": 1,
+   "quantityTco2e": 2377,
+   "agree": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test608_PermanentCrop",
+   "trueClass": "PermanentCrop",
+   "classId": 6,
+   "quantityTco2e": 346,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test617_PermanentCrop",
+   "trueClass": "PermanentCrop",
+   "classId": 6,
+   "quantityTco2e": 182,
+   "agree": [
+    2,
+    3,
+    4
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "BelowThreshold"
+  },
+  {
+   "tile": "seed21_test682_PermanentCrop",
+   "trueClass": "PermanentCrop",
+   "classId": 6,
+   "quantityTco2e": 1109,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test707_Residential",
+   "trueClass": "Residential",
+   "classId": 7,
+   "quantityTco2e": 196,
+   "agree": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test729_Residential",
+   "trueClass": "Residential",
+   "classId": 7,
+   "quantityTco2e": 593,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test753_Residential",
+   "trueClass": "Residential",
+   "classId": 7,
+   "quantityTco2e": 367,
+   "agree": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test800_River",
+   "trueClass": "River",
+   "classId": 8,
+   "quantityTco2e": 914,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test802_River",
+   "trueClass": "River",
+   "classId": 8,
+   "quantityTco2e": 152,
+   "agree": [
+    0,
+    2,
+    3,
+    4,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test839_River",
+   "trueClass": "River",
+   "classId": 8,
+   "quantityTco2e": 1541,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test952_SeaLake",
+   "trueClass": "SeaLake",
+   "classId": 9,
+   "quantityTco2e": 6,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test964_SeaLake",
+   "trueClass": "SeaLake",
+   "classId": 9,
+   "quantityTco2e": 11,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  },
+  {
+   "tile": "seed21_test965_SeaLake",
+   "trueClass": "SeaLake",
+   "classId": 9,
+   "quantityTco2e": 10,
+   "agree": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "scene": "SYNTHETIC-PASS-v4-seed21",
+   "epoch": 21,
+   "certifiedRadiusL2": 0.47,
+   "expect": "mint"
+  }
+ ]
+}

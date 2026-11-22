@@ -1,0 +1,660 @@
+{
+ "per_class_independent": {
+  "AnnualCrop": {
+   "transfer_only_max": 1.55,
+   "kappa5": 5,
+   "kappa10": 5,
+   "union_rate_by_files": {
+    "0": 1.55,
+    "1": 1.75,
+    "2": 2.7,
+    "3": 3.9,
+    "5": 11.65,
+    "6": 11.65
+   },
+   "kappa5_union": 5
+  },
+  "HerbaceousVegetation": {
+   "transfer_only_max": 3.1,
+   "kappa5": 2,
+   "kappa10": 5,
+   "union_rate_by_files": {
+    "0": 3.2,
+    "1": 4.6,
+    "2": 6.65,
+    "3": 10.2,
+    "5": 32.45,
+    "6": 32.45
+   },
+   "kappa5_union": 2
+  },
+  "Highway": {
+   "transfer_only_max": 2.8,
+   "kappa5": 3,
+   "kappa10": 5,
+   "union_rate_by_files": {
+    "0": 2.8,
+    "1": 3.15,
+    "2": 4.8,
+    "3": 7.2,
+    "5": 39.25,
+    "6": 39.25
+   },
+   "kappa5_union": 3
+  },
+  "Industrial": {
+   "transfer_only_max": 0.0,
+   "kappa5": null,
+   "kappa10": null,
+   "union_rate_by_files": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "5": 0.05,
+    "6": 0.05
+   },
+   "kappa5_union": null
+  },
+  "Pasture": {
+   "transfer_only_max": 2.6,
+   "kappa5": 2,
+   "kappa10": 3,
+   "union_rate_by_files": {
+    "0": 2.85,
+    "1": 5.35,
+    "2": 10.1,
+    "3": 19.05,
+    "5": 60.25,
+    "6": 60.25
+   },
+   "kappa5_union": 1
+  },
+  "PermanentCrop": {
+   "transfer_only_max": 0.5,
+   "kappa5": 5,
+   "kappa10": 5,
+   "union_rate_by_files": {
+    "0": 0.6,
+    "1": 0.8,
+    "2": 1.45,
+    "3": 2.2,
+    "5": 14.9,
+    "6": 14.9
+   },
+   "kappa5_union": 5
+  },
+  "Residential": {
+   "transfer_only_max": 0.0,
+   "kappa5": 5,
+   "kappa10": 5,
+   "union_rate_by_files": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.15,
+    "3": 1.45,
+    "5": 21.0,
+    "6": 21.0
+   },
+   "kappa5_union": 5
+  },
+  "River": {
+   "transfer_only_max": 0.45,
+   "kappa5": 5,
+   "kappa10": 5,
+   "union_rate_by_files": {
+    "0": 0.45,
+    "1": 0.55,
+    "2": 1.2,
+    "3": 2.4,
+    "5": 26.15,
+    "6": 26.15
+   },
+   "kappa5_union": 5
+  },
+  "SeaLake": {
+   "transfer_only_max": 0.0,
+   "kappa5": null,
+   "kappa10": null,
+   "union_rate_by_files": {
+    "0": 0.0,
+    "1": 0.05,
+    "2": 0.05,
+    "3": 0.05,
+    "5": 0.5,
+    "6": 0.5
+   },
+   "kappa5_union": null
+  }
+ },
+ "per_class_shared": {
+  "AnnualCrop": {
+   "transfer_only_max": 2.85,
+   "kappa5": 2,
+   "kappa10": 5,
+   "union_rate_by_files": {
+    "0": 3.1,
+    "1": 3.15,
+    "2": 6.05,
+    "3": 6.2,
+    "5": 15.45,
+    "6": 15.5
+   },
+   "kappa5_union": 2
+  },
+  "HerbaceousVegetation": {
+   "transfer_only_max": 4.95,
+   "kappa5": 2,
+   "kappa10": 2,
+   "union_rate_by_files": {
+    "0": 5.4,
+    "1": 6.65,
+    "2": 10.65,
+    "3": 11.05,
+    "5": 37.55,
+    "6": 37.6
+   },
+   "kappa5_union": 0
+  },
+  "Highway": {
+   "transfer_only_max": 3.95,
+   "kappa5": 2,
+   "kappa10": 2,
+   "union_rate_by_files": {
+    "0": 4.25,
+    "1": 4.3,
+    "2": 10.3,
+    "3": 10.6,
+    "5": 39.1,
+    "6": 39.1
+   },
+   "kappa5_union": 2
+  },
+  "Industrial": {
+   "transfer_only_max": 0.0,
+   "kappa5": null,
+   "kappa10": null,
+   "union_rate_by_files": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "5": 0.05,
+    "6": 0.05
+   },
+   "kappa5_union": null
+  },
+  "Pasture": {
+   "transfer_only_max": 7.0,
+   "kappa5": 0,
+   "kappa10": 2,
+   "union_rate_by_files": {
+    "0": 8.05,
+    "1": 8.85,
+    "2": 21.9,
+    "3": 22.45,
+    "5": 64.65,
+    "6": 64.65
+   },
+   "kappa5_union": 0
+  },
+  "PermanentCrop": {
+   "transfer_only_max": 1.0,
+   "kappa5": 5,
+   "kappa10": 5,
+   "union_rate_by_files": {
+    "0": 1.1,
+    "1": 1.2,
+    "2": 3.05,
+    "3": 3.1,
+    "5": 16.1,
+    "6": 16.1
+   },
+   "kappa5_union": 5
+  },
+  "Residential": {
+   "transfer_only_max": 0.05,
+   "kappa5": 5,
+   "kappa10": 5,
+   "union_rate_by_files": {
+    "0": 0.05,
+    "1": 0.15,
+    "2": 1.6,
+    "3": 1.75,
+    "5": 18.35,
+    "6": 18.35
+   },
+   "kappa5_union": 5
+  },
+  "River": {
+   "transfer_only_max": 0.95,
+   "kappa5": 5,
+   "kappa10": 5,
+   "union_rate_by_files": {
+    "0": 1.0,
+    "1": 1.05,
+    "2": 2.95,
+    "3": 3.0,
+    "5": 21.95,
+    "6": 21.95
+   },
+   "kappa5_union": 5
+  },
+  "SeaLake": {
+   "transfer_only_max": 0.0,
+   "kappa5": null,
+   "kappa10": null,
+   "union_rate_by_files": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.05,
+    "3": 0.05,
+    "5": 0.3,
+    "6": 0.3
+   },
+   "kappa5_union": null
+  }
+ },
+ "per_class_bigc": {
+  "AnnualCrop": {
+   "transfer_only_max": 2.65,
+   "kappa5": 3,
+   "kappa10": 5,
+   "union_rate_by_files": {
+    "0": 2.8,
+    "1": 3.0,
+    "2": 5.3,
+    "3": 6.3,
+    "5": 14.0,
+    "6": 15.45
+   },
+   "kappa5_union": 2
+  },
+  "HerbaceousVegetation": {
+   "transfer_only_max": 4.25,
+   "kappa5": 2,
+   "kappa10": 5,
+   "union_rate_by_files": {
+    "0": 4.35,
+    "1": 5.15,
+    "2": 9.55,
+    "3": 11.35,
+    "5": 32.6,
+    "6": 36.15
+   },
+   "kappa5_union": 1
+  },
+  "Highway": {
+   "transfer_only_max": 3.9,
+   "kappa5": 2,
+   "kappa10": 2,
+   "union_rate_by_files": {
+    "0": 4.05,
+    "1": 4.15,
+    "2": 11.15,
+    "3": 15.05,
+    "5": 39.0,
+    "6": 42.3
+   },
+   "kappa5_union": 2
+  },
+  "Industrial": {
+   "transfer_only_max": 0.0,
+   "kappa5": null,
+   "kappa10": null,
+   "union_rate_by_files": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "5": 0.05,
+    "6": 0.05
+   },
+   "kappa5_union": null
+  },
+  "Pasture": {
+   "transfer_only_max": 5.1,
+   "kappa5": 0,
+   "kappa10": 2,
+   "union_rate_by_files": {
+    "0": 5.4,
+    "1": 6.5,
+    "2": 19.3,
+    "3": 25.7,
+    "5": 62.5,
+    "6": 66.95
+   },
+   "kappa5_union": 0
+  },
+  "PermanentCrop": {
+   "transfer_only_max": 1.0,
+   "kappa5": 5,
+   "kappa10": 5,
+   "union_rate_by_files": {
+    "0": 1.1,
+    "1": 1.15,
+    "2": 3.55,
+    "3": 4.45,
+    "5": 15.05,
+    "6": 16.6
+   },
+   "kappa5_union": 5
+  },
+  "Residential": {
+   "transfer_only_max": 0.0,
+   "kappa5": 5,
+   "kappa10": 5,
+   "union_rate_by_files": {
+    "0": 0.0,
+    "1": 0.1,
+    "2": 1.6,
+    "3": 2.95,
+    "5": 18.2,
+    "6": 21.1
+   },
+   "kappa5_union": 5
+  },
+  "River": {
+   "transfer_only_max": 0.6,
+   "kappa5": 5,
+   "kappa10": 5,
+   "union_rate_by_files": {
+    "0": 0.6,
+    "1": 0.7,
+    "2": 3.3,
+    "3": 4.45,
+    "5": 19.95,
+    "6": 23.2
+   },
+   "kappa5_union": 5
+  },
+  "SeaLake": {
+   "transfer_only_max": 0.0,
+   "kappa5": null,
+   "kappa10": null,
+   "union_rate_by_files": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.05,
+    "3": 0.1,
+    "5": 0.1,
+    "6": 0.1
+   },
+   "kappa5_union": null
+  }
+ },
+ "union_independent_raw": {
+  "0": 1.27,
+  "1": 1.81,
+  "2": 3.01,
+  "3": 5.16,
+  "5": 22.91,
+  "6": 22.91
+ },
+ "union_independent_both": {
+  "0": 1.27,
+  "1": 1.81,
+  "2": 3.01,
+  "3": 5.16,
+  "5": 22.91,
+  "6": 22.91
+ },
+ "union_shared_raw": {
+  "0": 2.55,
+  "1": 2.82,
+  "2": 6.28,
+  "3": 6.47,
+  "5": 23.72,
+  "6": 23.73
+ },
+ "union_shared_both": {
+  "0": 2.07,
+  "1": 2.36,
+  "2": 5.27,
+  "3": 5.37,
+  "5": 21.54,
+  "6": 21.55
+ },
+ "union_bigc_raw": {
+  "0": 2.03,
+  "1": 2.31,
+  "2": 5.98,
+  "3": 7.82,
+  "5": 22.38,
+  "6": 24.66
+ },
+ "union_bigc_both": {
+  "0": 1.08,
+  "1": 1.46,
+  "2": 3.71,
+  "3": 7.42,
+  "5": 9.67,
+  "6": 20.71
+ },
+ "split_independent": {
+  "by_files": {
+   "0": [
+    "SP_midi",
+    1.2
+   ],
+   "1": [
+    "A6_shift",
+    1.41
+   ],
+   "2": [
+    "P+A0+A1",
+    2.31
+   ],
+   "3": [
+    "P+A0+A1+A4",
+    5.42
+   ],
+   "5": [
+    "indep_all",
+    24.81
+   ]
+  },
+  "kappa5_heldout": 3
+ },
+ "split_shared": {
+  "by_files": {
+   "0": [
+    "SP_midi",
+    2.18
+   ],
+   "1": [
+    "SP_midi",
+    2.18
+   ],
+   "2": [
+    "P_eot+A0+A4",
+    5.6
+   ],
+   "3": [
+    "P_eot+A0+A4",
+    5.6
+   ],
+   "5": [
+    "shared_all",
+    24.86
+   ]
+  },
+  "kappa5_heldout": 2
+ },
+ "split_bigc": {
+  "by_files": {
+   "0": [
+    "SP_midi",
+    2.04
+   ],
+   "1": [
+    "SP_midi",
+    2.04
+   ],
+   "2": [
+    "P+A0+A1",
+    5.21
+   ],
+   "3": [
+    "P+A0+A1+A4",
+    7.4
+   ],
+   "5": [
+    "C1+A0+A1",
+    24.43
+   ]
+  },
+  "kappa5_heldout": 2
+ },
+ "boot_kappa5_independent": {
+  "3": 0.3645,
+  "5": 0.6355
+ },
+ "boot_kappa5_shared": {
+  "2": 0.999,
+  "5": 0.001
+ },
+ "boot_kappa5_bigc": {
+  "2": 0.7045,
+  "3": 0.2955
+ },
+ "paired_2file": {
+  "all classes": {
+   "shared": [
+    6.16,
+    5.34,
+    6.97
+   ],
+   "independent": [
+    2.36,
+    1.58,
+    3.13
+   ],
+   "diff": [
+    3.8,
+    2.73,
+    4.87
+   ],
+   "sign": [
+    18,
+    2,
+    0.0004024505615234375
+   ]
+  },
+  "Pasture": {
+   "shared": [
+    21.4,
+    17.16,
+    25.64
+   ],
+   "independent": [
+    7.75,
+    3.31,
+    12.19
+   ],
+   "diff": [
+    13.65,
+    7.88,
+    19.42
+   ],
+   "sign": [
+    17,
+    3,
+    0.0025768280029296875
+   ]
+  },
+  "HerbaceousVegetation": {
+   "shared": [
+    10.4,
+    8.12,
+    12.68
+   ],
+   "independent": [
+    5.55,
+    3.98,
+    7.12
+   ],
+   "diff": [
+    4.85,
+    2.63,
+    7.07
+   ],
+   "sign": [
+    18,
+    2,
+    0.0004024505615234375
+   ]
+  },
+  "PermanentCrop": {
+   "shared": [
+    3.0,
+    1.98,
+    4.02
+   ],
+   "independent": [
+    1.05,
+    0.43,
+    1.67
+   ],
+   "diff": [
+    1.95,
+    0.82,
+    3.08
+   ],
+   "sign": [
+    15,
+    1,
+    0.000518798828125
+   ]
+  },
+  "AnnualCrop": {
+   "shared": [
+    5.9,
+    4.72,
+    7.08
+   ],
+   "independent": [
+    2.15,
+    1.36,
+    2.94
+   ],
+   "diff": [
+    3.75,
+    2.59,
+    4.91
+   ],
+   "sign": [
+    18,
+    1,
+    7.62939453125e-05
+   ]
+  }
+ },
+ "ancestor_probe_P": {
+  "separated_all": 10,
+  "separated_finetunes": 10,
+  "auc_mean": 0.9597222222222221,
+  "auc_min": 0.75
+ },
+ "ancestor_probe_Peot": {
+  "separated_all": 17,
+  "separated_finetunes": 17,
+  "auc_mean": 0.9791666666666666,
+  "auc_min": 0.6944444444444444
+ },
+ "tau_sweep_n_pairs": {
+  "lineage": 120,
+  "other": 884
+ },
+ "remediation_shared": {
+  "flagged_seeds": 8,
+  "best_by_files": {
+   "0": 2.06,
+   "1": 2.06,
+   "2": 5.0,
+   "3": 5.0,
+   "5": 16.78,
+   "6": 16.78
+  }
+ }
+}

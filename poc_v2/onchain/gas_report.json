@@ -1,0 +1,141 @@
+{
+ "generated": "2026-10-07T20:09:31.685Z",
+ "evm": "Hardhat 2.28.6 (EDR), hardfork prague, chainId 31337",
+ "compiler": "solc-js 0.8.30+commit.73712a01.Emscripten.clang, evmVersion prague, viaIR, optimizer runs 200",
+ "setup": "7 verifiers in 7 singleton clusters (K = 7), tStar = 5 so 5/6/7-signer submissions pass; juror pool 9, panel 5; payload 320 bytes",
+ "units": "gas",
+ "rows": [
+  {
+   "group": "registry",
+   "op": "registerVerifier (key check + proof of possession)",
+   "gas": 370967,
+   "note": ""
+  },
+  {
+   "group": "registry",
+   "op": "setAdmitted(true)",
+   "gas": 119903,
+   "note": ""
+  },
+  {
+   "group": "submit",
+   "op": "submit, 5 signers, accepted (mint into escrow)",
+   "gas": 402896,
+   "note": "fresh (tileId, epoch)"
+  },
+  {
+   "group": "submit",
+   "op": "submit, 6 signers, accepted (mint into escrow)",
+   "gas": 413457,
+   "note": "fresh (tileId, epoch)"
+  },
+  {
+   "group": "submit",
+   "op": "submit, 7 signers, accepted (mint into escrow)",
+   "gas": 424080,
+   "note": "fresh (tileId, epoch)"
+  },
+  {
+   "group": "submit",
+   "op": "submit, 6 signers, rejected at G1 (bad signature)",
+   "gas": 312959,
+   "note": "fee kept"
+  },
+  {
+   "group": "submit",
+   "op": "submit, 4 signers, rejected at G2 (below threshold)",
+   "gas": 122576,
+   "note": "fee kept"
+  },
+  {
+   "group": "submit",
+   "op": "submit, rejected at G5 (quantity outside band)",
+   "gas": 66512,
+   "note": "fee kept"
+  },
+  {
+   "group": "bls",
+   "op": "hash_to_curve to G2 (320-byte payload)",
+   "gas": 62481,
+   "note": "internal; precompiles: 2x MAP_FP2_TO_G2 47,600 + G2ADD 600 + 4x MODEXP 800 + 9x SHA-256"
+  },
+  {
+   "group": "bls",
+   "op": "pairing check, 2 pairs (signature verify)",
+   "gas": 104350,
+   "note": "internal; PAIRING_CHECK precompile alone: 37,700 + 2 x 32,600 = 102,900"
+  },
+  {
+   "group": "bls",
+   "op": "pairing check on a malformed signature",
+   "gas": 104037,
+   "note": "internal; gas forwarded to the precompile is capped"
+  },
+  {
+   "group": "bls",
+   "op": "G1ADD, one aggregation step",
+   "gas": 1194,
+   "note": "internal; precompile 375"
+  },
+  {
+   "group": "escrow",
+   "op": "finalize (escrow -> developer)",
+   "gas": 67379,
+   "note": ""
+  },
+  {
+   "group": "dispute",
+   "op": "challenge (bond + panel draw, 5 of 9)",
+   "gas": 543056,
+   "note": ""
+  },
+  {
+   "group": "dispute",
+   "op": "vote (first ballot)",
+   "gas": 35371,
+   "note": ""
+  },
+  {
+   "group": "dispute",
+   "op": "vote (later ballots, mean)",
+   "gas": 35377,
+   "note": ""
+  },
+  {
+   "group": "dispute",
+   "op": "resolve, upheld 3-2 (burn, slash bond, pay challenger + 3 jurors)",
+   "gas": 177389,
+   "note": ""
+  },
+  {
+   "group": "dispute",
+   "op": "withdraw (pull payment)",
+   "gas": 28633,
+   "note": ""
+  },
+  {
+   "group": "dispute",
+   "op": "resolve, rejected 3-2 (back to escrow, pay developer + 3 jurors)",
+   "gas": 156937,
+   "note": ""
+  },
+  {
+   "group": "dispute",
+   "op": "leaveJurorPool",
+   "gas": 63790,
+   "note": ""
+  },
+  {
+   "group": "dispute",
+   "op": "joinJurorPool",
+   "gas": 95938,
+   "note": ""
+  },
+  {
+   "group": "equivocation",
+   "op": "proveEquivocation (valid; slash + remove)",
+   "gas": 453261,
+   "note": ""
+  }
+ ]
+}

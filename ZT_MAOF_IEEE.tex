@@ -1,0 +1,1730 @@
+%==============================================================================
+%  A Zero-Trust Multi-Agent Oracle Framework for
+%  Adversarially-Robust Carbon Credit Verification
+%
+%  IEEEtran (journal) -- single-file, Overleaf-ready.
+%  Every figure is generated from code (TikZ / PGFPlots): no external image
+%  files are required, so this .tex compiles on its own.
+%
+%  Compile with pdfLaTeX (2 passes for cross-references).
+%==============================================================================
+\documentclass[journal]{IEEEtran}
+
+% ----- encoding and fonts ----------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% ----- maths -----------------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{bm}
+
+% ----- graphics, colour, code-drawn figures ----------------------------------
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+
+% ----- tables and lists ------------------------------------------------------
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+
+% ----- misc ------------------------------------------------------------------
+\usepackage{url}
+\usepackage[hidelinks,breaklinks]{hyperref}
+
+% ----- TikZ / PGFPlots setup -------------------------------------------------
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,
+                shapes.misc,decorations.pathreplacing,patterns,matrix,chains}
+\pgfplotsset{compat=1.18}
+
+% Shared visual identity ------------------------------------------------------
+\definecolor{ztnavy}{RGB}{23,55,94}
+\definecolor{ztblue}{RGB}{46,116,181}
+\definecolor{ztsky}{RGB}{222,235,247}
+\definecolor{ztteal}{RGB}{0,118,118}
+\definecolor{ztgreen}{RGB}{27,120,55}
+\definecolor{ztlgreen}{RGB}{226,240,226}
+\definecolor{ztamber}{RGB}{191,110,0}
+\definecolor{ztlamber}{RGB}{253,238,213}
+\definecolor{ztred}{RGB}{165,30,35}
+\definecolor{ztlred}{RGB}{250,228,228}
+\definecolor{ztpurple}{RGB}{95,60,140}
+\definecolor{ztgray}{RGB}{100,100,105}
+\definecolor{ztlgray}{RGB}{242,242,244}
+
+% Heat-map ramp for the transferability matrix
+\definecolor{ztm0}{RGB}{255,255,255}
+\definecolor{ztm1}{RGB}{198,219,239}
+\definecolor{ztm2}{RGB}{247,201,130}
+\definecolor{ztm3}{RGB}{203,96,88}
+\pgfplotsset{colormap={ztheat}{color=(ztm0) color=(ztm1) color=(ztm2) color=(ztm3)}}
+
+% Reusable, IEEE-flavoured chart styles
+\pgfplotsset{
+  ieeebase/.style={
+    axis lines=left,
+    tick align=outside,
+    label style={font=\scriptsize},
+    tick label style={font=\scriptsize},
+    legend style={font=\tiny, draw=none, fill=none},
+    grid style={dashed, ztgray!30},
+    every axis plot/.append style={bar shift=0pt},
+  },
+  ieeebar/.style={ieeebase, ybar, ymajorgrids=true, enlarge x limits=0.3,
+                  nodes near coords align={vertical}},
+  ieeexbar/.style={ieeebase, xbar, xmajorgrids=true, enlarge y limits=0.13},
+}
+
+% Marker glyphs used by the composition-gap figure
+\tikzset{
+  mkyes/.style ={circle, fill=ztgreen!85!black, draw=ztgreen!45!black,
+                 line width=0.4pt, minimum size=3.2mm, inner sep=0pt},
+  mkhalf/.style={circle, fill=ztamber!45, draw=ztamber!85!black,
+                 line width=0.7pt, minimum size=3.2mm, inner sep=0pt},
+  mkno/.style  ={circle, fill=white, draw=ztred!70!black, line width=0.6pt,
+                 minimum size=3.2mm, inner sep=0pt, font=\tiny,
+                 text=ztred!70!black},
+}
+
+% Float discipline: this paper is figure-dense.
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.72}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+
+\begin{document}
+
+
+\title{A Zero-Trust Multi-Agent Oracle Framework for\\
+Adversarially-Robust Carbon Credit Verification}
+
+\author{Chandresh~Bisht,~\IEEEmembership{Reg.~No.~2440267}%
+\thanks{C.~Bisht (Registration No.~2440267) is with the Department of Computer
+Science, Christ University, Bengaluru, India
+(e-mail: chandresh@aidemos.com).}%
+\thanks{Manuscript prepared August 2026. All figures in this paper are generated
+programmatically from the reported data; no external image files are used.}}
+
+\markboth{Bisht: A Zero-Trust Multi-Agent Oracle Framework for Adversarially-Robust Carbon Credit Verification}%
+{Bisht: A Zero-Trust Multi-Agent Oracle Framework for Adversarially-Robust Carbon Credit Verification}
+
+\maketitle
+
+\begin{abstract}
+Voluntary carbon markets are moving from manual, human-audited verification toward digital measurement, reporting, and verification (dMRV) pipelines, in which satellite and aerial remote-sensing classifiers feed blockchain-based smart contracts that mint tradable carbon-credit tokens. This shift creates a threat this paper terms ``green-spoofing'': the adversarial manipulation of remote-sensing inputs so that an automated classifier or regression model reports a false environmental state, inflating either the land-cover classification or the quantity of carbon claimed. We synthesize a 114-paper corpus spanning adversarial machine learning on remote-sensing imagery, blockchain oracle security, multi-agent Byzantine consensus, and regenerative finance (ReFi) tokenization. Each of these literatures independently and repeatedly names an adjacent risk, yet none composes all three necessary defenses together: an adversarially-stress-tested perception layer, a multi-agent consensus mechanism whose fault-tolerance proof is conditioned on measured~--- not assumed~--- inter-agent failure correlation, and a smart-contract minting precondition bound to a verifiable robustness attestation rather than a bare node signature. We then present the Zero-Trust Multi-Agent Oracle Framework (ZT-MAOF), a six-layer architecture that subjects a heterogeneous, correlation-clustered verifier committee to white-box, black-box, and adaptive adversarial stress-testing on both classification and continuous biomass-regression outputs. It replaces identity-based Byzantine quorum with a Correlated-Failure-Adjusted BFT protocol and binds the resulting consensus to an on-chain minting precondition via a certified-robustness attestation. All defenses are reported in a shared unit~--- Fraudulently Mintable Value~--- so that residual fraud risk becomes a falsifiable, dollar- and tCO$_2$e-denominated claim rather than an accuracy metric.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Adversarial machine learning, blockchain oracles, Byzantine fault tolerance,
+carbon credits, certified robustness, correlated failure, digital measurement
+reporting and verification (dMRV), multi-agent systems, regenerative finance,
+remote sensing, smart contracts, zero trust.
+\end{IEEEkeywords}
+
+
+
+\section{Introduction}
+\label{sec:intro}
+
+Carbon-offset markets have historically relied on periodic, human-mediated audits to verify that a forestry, agricultural, or land-restoration project delivers the emissions reductions or removals it claims. That model does not scale. As the volume and geographic spread of such projects has grown, the industry has shifted toward automated digital measurement, reporting, and verification (dMRV): satellite and aerial imagery, IoT sensor telemetry, and machine-learned estimators of biomass, canopy height, or soil organic carbon increasingly stand in for a human inspector. A parallel development compounds the shift rather than merely accompanying it~--- a growing regenerative-finance (ReFi) ecosystem tokenizes the resulting carbon credits on public and permissioned blockchains, using smart contracts to mint, retire, and trade credits with cryptographic auditability. Transparency and scale are the promise of both moves. The cost is a structural dependency the blockchain literature has long called ``the oracle problem'': a smart contract cannot natively verify off-chain data, so the integrity of every credit minted rests entirely on whatever mechanism bridges the sensing world to the chain.
+
+That dependency turns acute the moment the sensing side of the bridge becomes a target in its own right. A substantial and rapidly growing adversarial-machine-learning literature demonstrates that deep classifiers, segmentation networks, and object detectors operating on remote-sensing imagery~--- RGB, multispectral, hyperspectral, SAR, and fused multimodal products alike~--- can be reliably defeated by white-box, black-box, and even fully model-agnostic perturbations, with reported accuracy collapses ranging from single-digit percentage points to near-total failure. We term the carbon-market-specific instance of this threat ``green-spoofing'': an adversary perturbs satellite or aerial input, imperceptibly to a human reviewer, so that an automated dMRV pipeline reports a false environmental state~--- a cleared plot registering as intact forest, or a modest regenerating parcel registering as a high-biomass stand~--- and thereby fraudulently inflates the quantity or classification of tokenized carbon credit. The resulting token is denominated in real money and traded on public markets, which means a successful green-spoofing attack is not a benchmark accuracy statistic to be filed away. It is a directly monetizable exploit.
+
+The natural mitigation for a single point of failure is redundancy: rather than trusting one classifier or one oracle node, require agreement among several independent verifiers before a claim is accepted. Multi-agent Byzantine fault-tolerant (BFT) consensus and decentralized-oracle designs formalize exactly this idea, and the literature offers real, quantified adversarial-tolerance thresholds~--- some proven, some empirically measured against up to 40--64\% adversarial participation. Every one of these thresholds, however, is derived under an independent-failure assumption: each faulty node is assumed to fail for its own uncorrelated reason. Adversarial transferability violates that assumption silently. A single perturbation crafted against a shared, publicly available pretrained backbone can defeat multiple ``independently'' trained verifier agents at once, with zero node identity ever behaving dishonestly and zero cryptographic signature ever forged~--- a failure mode no cited Byzantine threshold, and no cited oracle-security scheme, is built to catch.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily,
+  lay/.style   ={rectangle, rounded corners=2pt, draw=ztnavy, line width=0.7pt,
+                 fill=ztsky, text width=15.2cm, align=left, inner sep=5pt, font=\scriptsize},
+  bare/.style  ={rectangle, draw=none, fill=none, text width=15.2cm, align=left,
+                 inner sep=5pt, font=\scriptsize},
+  clus/.style  ={rectangle, rounded corners=2pt, draw=ztteal!80!black, line width=0.5pt,
+                 fill=white, text width=2.4cm, align=center, inner sep=3pt,
+                 font=\tiny, minimum height=1.55cm},
+  onch/.style  ={rectangle, rounded corners=2pt, draw=ztgreen!60!black, line width=0.7pt,
+                 fill=ztlgreen, text width=15.2cm, align=left, inner sep=5pt, font=\scriptsize},
+  ar/.style    ={-{Latex[length=2.8mm,width=2.2mm]}, draw=ztnavy, line width=0.9pt},
+  cbox/.style  ={rectangle, rounded corners=4pt, line width=1.1pt, inner sep=9pt},
+  tag/.style   ={font=\bfseries\scriptsize, inner sep=1.6pt}
+]
+
+% ---------------- L0 ----------------
+\node[lay] (l0) at (0,0)
+  {\textcolor{ztnavy}{\bfseries L0 \; DATA INGESTION}\\[1pt]
+   EuroSAT-MS (13-band Sentinel-2, $64\times64$\,px, 10 LULC classes) $+$ EuroSAT-SAR
+   (Sentinel-1 VV/VH) tiles $\rightarrow$ band scaling, cloud/shadow flag, NDVI proxy,
+   per-tile CDI regression label};
+
+% ---------------- L1 ----------------
+\node[lay, below=4.5mm of l0] (l1)
+  {\textcolor{ztnavy}{\bfseries L1 \; ADVERSARIAL THREAT SIMULATION} \;
+   \textcolor{ztred}{\itshape ``green-spoofing'' and ``quantity-inflation''}\\[1pt]
+   FGSM / I-FGSM / PGD-20 / band-focused FGSM generator; sweep
+   $\varepsilon\in\{0.01,0.03,0.05,0.07,0.10,0.15\}$; white-box, black-box
+   (surrogate-transfer) and adaptive (voting-rule-aware) variants};
+
+% ---------------- L2 : header + 5 clusters + footer ----------------
+\node[bare, below=6mm of l1] (l2h)
+  {\textcolor{ztnavy}{\bfseries L2 \; HETEROGENEOUS VERIFIER COMMITTEE}
+   \hfill \textcolor{ztteal!70!black}{$N=7$ agents \;$\longrightarrow$\; $K=5$ correlation clusters}};
+
+\node[clus] (c1) at ($(l2h.south)+(-6.1,-1.05)$)
+  {\textbf{C1}\\ImageNet-CNN family\\[1pt]ResNet-50\\DenseNet-121\\EfficientNet-B0};
+\node[clus] (c2) at ($(l2h.south)+(-3.05,-1.05)$)
+  {\textbf{C2}\\ViT-B/16\\[1pt]transformer,\\distinct pretraining\\corpus};
+\node[clus] (c3) at ($(l2h.south)+(0,-1.05)$)
+  {\textbf{C3}\\MobileNetV3-Small\\[1pt]edge CNN,\\trained from\\scratch};
+\node[clus] (c4) at ($(l2h.south)+(3.05,-1.05)$)
+  {\textbf{C4}\\Rule-based\\NDVI/NDWI/BSI\\[1pt]non-\\differentiable};
+\node[clus] (c5) at ($(l2h.south)+(6.1,-1.05)$)
+  {\textbf{C5}\\Sentinel-1 SAR\\classifier\\[1pt]VV/VH, no shared\\optical backbone};
+
+\node[bare, below=1.6mm of c3.south, align=center, font=\tiny] (l2f)
+  {Each agent emits $\{$class, CDI regression estimate, confidence,
+   certified radius $r_i$ (randomized smoothing), model/weights hash$\}$};
+
+% ---------------- L3 ----------------
+\node[lay, below=7mm of l2f] (l3)
+  {\textcolor{ztnavy}{\bfseries L3 \; CORRELATED-FAILURE-ADJUSTED CONSENSUS (CFA-BFT)}\\[1pt]
+   Pairwise transferability audit $\rho_{ij}$ $\rightarrow$ cluster collapse $\rightarrow$
+   Effective Independent Verifier Count (EIVC) $\rightarrow$ cluster-quorum vote
+   ($\lceil 2K/3\rceil = 4$-of-$5$) $\rightarrow$ benign-shift disambiguation};
+
+% ---------------- L4 ----------------
+\node[lay, below=4.5mm of l3, fill=ztlamber, draw=ztamber!85!black] (l4)
+  {\textcolor{ztamber!65!black}{\bfseries L4 \; VERIFIABLE ROBUSTNESS ATTESTATION (VRA)}\\[1pt]
+   $t$-of-$n$ threshold-BLS aggregate signature over $\{$consensus class, consensus CDI,
+   $\min_i r_i$, cluster-diversity count, freshness epoch, image content hash$\}$};
+
+% ---------------- L5 ----------------
+\node[onch, below=14mm of l4] (l5)
+  {\textcolor{ztgreen!45!black}{\bfseries L5 \; SMART-CONTRACT ORACLE BINDING}\\[1pt]
+   \texttt{VerifierRegistry} (stake, cluster-id, admission credential) $\rightarrow$
+   \texttt{mint()} precondition check: aggregate signature, cluster diversity
+   $\geq 4$-of-$5$, $\min_i r_i \geq r_{\min}$, freshness $\Delta t_{\max}$,
+   class/CDI consistency\\[1pt]
+   \emph{on success:} \texttt{CarbonCreditToken.mint()} \quad$\vert$\quad
+   \emph{on failure:} \texttt{DisputeResolution} (Kleros/TrueBit-style staked-juror
+   arbitration) $+$ bond slashing to the buffer pool};
+
+% ---------------- containers (background) ----------------
+\begin{pgfonlayer}{background}
+  \node[cbox, draw=ztteal!70!black, fill=white,
+        fit=(l2h)(c1)(c5)(l2f)] (l2box) {};
+  \node[cbox, draw=ztred!75!black, dashed, fill=ztlred!45,
+        fit=(l0)(l1)(l2box)(l3)(l4)] (offbox) {};
+  \node[cbox, draw=ztgreen!60!black, fill=ztlgreen!45, fit=(l5)] (onbox) {};
+\end{pgfonlayer}
+
+% ---------------- arrows ----------------
+\draw[ar] (l0) -- (l1);
+\draw[ar] (l1.south) -- (l2box.north);
+\draw[ar] (l2box.south) -- (l3.north);
+\draw[ar] (l3) -- (l4);
+\draw[ar, line width=1.3pt] (l4.south) -- (l5.north);
+
+% ---------------- labels and trust boundary ----------------
+\node[tag, anchor=west, text=ztred!70!black, fill=ztlred!45]
+  at ($(offbox.north west)+(6mm,0)$)
+  {OFF-CHAIN \textnormal{\scriptsize (untrusted / adversarial environment)}};
+\node[tag, anchor=west, text=ztgreen!45!black, fill=ztlgreen!45]
+  at ($(onbox.south west)+(6mm,0)$)
+  {ON-CHAIN \textnormal{\scriptsize (trusted by construction)}};
+
+\coordinate (tbL) at ($(offbox.south west)!0.5!(onbox.north west)$);
+\coordinate (tbR) at ($(offbox.south east)!0.5!(onbox.north east)$);
+\draw[line width=1.0pt, ztpurple, dash pattern=on 5pt off 2.5pt]
+      ($(tbL)+(0,0.7mm)$) -- ($(tbR)+(0,0.7mm)$);
+\draw[line width=1.0pt, ztpurple, dash pattern=on 5pt off 2.5pt]
+      ($(tbL)+(0,-0.7mm)$) -- ($(tbR)+(0,-0.7mm)$);
+\node[fill=white, inner sep=1.6pt, font=\bfseries\scriptsize, text=ztpurple]
+      at ($(tbL)!0.5!(tbR)$) {\;TRUST BOUNDARY\;};
+\end{tikzpicture}
+\caption{The ZT-MAOF six-layer pipeline. Layers L0--L4 execute off-chain in an
+environment assumed to be adversarial; only the cryptographically bound Verifiable
+Robustness Attestation produced by L4 crosses the trust boundary into the on-chain
+settlement layer L5. The committee at L2 is partitioned into $K=5$ \emph{measured}
+correlation clusters rather than $N=7$ nominal node identities, which is the
+structural change that lets L3 reason about transferability-induced correlated
+failure instead of assuming independence.}
+\label{fig:pipeline}
+\end{figure*}
+
+This paper makes two contributions. First, we synthesize 110 papers drawn from a 134-paper corpus at the intersection of adversarial remote sensing, blockchain oracle design, multi-agent consensus, and ReFi tokenization, and show through direct textual evidence~--- not merely expert judgment~--- that this three-way composition gap is real: every adversarial remote-sensing paper records no discussion of oracle vulnerabilities; every oracle-security paper defines ``malicious'' as identity-level, independently-acting corruption; and every dMRV paper that explicitly names ``the oracle problem'' stops at naming it, never testing whether its own perception pipeline survives an adversary. Second, we propose and specify the Zero-Trust Multi-Agent Oracle Framework (ZT-MAOF), shown in Fig.~\ref{fig:pipeline}, a systems methodology that closes this gap by making inter-agent correlation an empirically measured admission criterion for consensus, by targeting the continuous regression outputs that actually determine token quantity rather than only discrete land-cover labels, and by binding a certified-robustness attestation~--- rather than a bare signature~--- into the smart contract's minting precondition. The remainder of this paper presents the literature review supporting this diagnosis (Section~\ref{sec:lit}), the full methodology of the proposed framework (Section~\ref{sec:method}), a proof-of-concept evaluation of its core mechanics on real EuroSAT imagery (Section~\ref{sec:results}), and a conclusion (Section~\ref{sec:conclusion}).
+
+
+\section{Literature Review}
+\label{sec:lit}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ieeexbar,
+  width=0.99\columnwidth, height=4.3cm,
+  xlabel={Papers synthesized (110 of a 134-paper corpus)},
+  xmin=0, xmax=48,
+  symbolic y coords={oracle,rs,mas,refi},
+  ytick=data,
+  yticklabels={
+    {Blockchain oracle\\vulnerabilities},
+    {Evasion attacks on\\remote sensing},
+    {Existing multi-agent\\defenses},
+    {ReFi / tokenization\\/ dMRV},
+    },
+  yticklabel style={align=right, font=\tiny},
+  bar width=4.2mm,
+  nodes near coords, nodes near coords align={horizontal},
+  every node near coord/.append style={font=\tiny, text=ztnavy},
+]
+\addplot[fill=ztteal!45, draw=ztteal!70!black] coordinates
+  {(20,oracle) (24,rs) (28,mas) (38,refi)};
+\end{axis}
+\end{tikzpicture}
+\caption{Composition of the synthesized corpus by thematic cluster, counted as
+numbered in the reference list, each annotated with the single finding that recurs
+across every paper in that cluster. Four further papers were excluded as out of
+scope, and 20 of the original 134 remain unextracted --- a caveat that makes the
+positioning claim provisional rather than exhaustive.}
+\label{fig:corpus}
+\end{figure}
+
+This review synthesizes 110 of the 114 extracted papers (of a 134-paper source corpus; 20 remain unextracted, see the closing caveat) from a corpus assembled at the intersection of adversarial machine learning, remote-sensing / Earth observation, blockchain oracle design, multi-agent consensus, and voluntary-carbon/ReFi tokenization. Four papers are excluded as out of scope, their overlap with the topic being coincidental rather than substantive: a cheminformatics/biomedical-QA thesis, a non-peer-reviewed hydrological-token preprint, an industry AI-blockchain convergence report, and a purely statistical decentralized-SGD convergence paper with no adversarial or blockchain content. This exclusion is noted rather than papered over, per the corpus's own hygiene caveats. Two pairs of files in the corpus are byte-identical duplicates of the same underlying work~--- two copies of an SAR-ATR ensemble-pruning paper, and two copies of a ``Securing the Metaverse'' MARL/ring-signature paper~--- and one paper (Czaja et al.'s foundational fMoW patch attack) was extracted twice under two different filenames. All three duplications are flagged explicitly below and in the reference list rather than treated as independent corroborating evidence. One paper (a UAV forest-pest detector, SC-RTDETR) carries a journal retraction notice and is discussed only as a cautionary data point, never as evidentiary support. Fig.~\ref{fig:corpus} summarizes how the synthesized corpus divides across the four thematic clusters that follow.
+
+\subsection{Evasion Attacks on Remote Sensing}
+\label{ssec:evasion}
+
+\textbf{Foundational physical-patch attacks.} The technical ancestor of what this review calls ``green-spoofing''~--- an adversary manipulating remote-sensing inputs so an automated classifier reports a false environmental state~--- is the fMoW patch-attack line of work by Czaja et al., extracted twice in the corpus under separate filenames \cite{ref2,ref3}. Both extractions describe the same result: an opaque, physically-plausible adversarial patch, optimized with knowledge of ground-sample distance and an ``expectation-over-transformation'' formulation so a single physical patch survives repeated satellite revisits, viewpoint change, and illumination variation, flips a DenseNet-based land-use classifier's output (e.g., ``place of worship'' to ``hospital'') with targeted success rates up to ${\sim}$53\%, scaling with patch size and number of prior observations. This paper matters disproportionately to the present review for a narrow reason: it is the only one in the corpus to model an attack that must survive \emph{multiple independent revisits} of the same physical location~--- precisely the operational condition a carbon-MRV satellite pipeline presents to an attacker, and precisely the condition every downstream Byzantine-consensus paper in this review implicitly assumes away.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ieeexbar,
+  width=0.99\columnwidth, height=6.1cm,
+  xlabel={Reported degradation (percentage points)},
+  xmin=0, xmax=118,
+  symbolic y coords={BF,ANMseg,C13,UAElo,ANMdet,ANMcls,UAEhi},
+  ytick={BF,ANMseg,C13,UAElo,ANMdet,ANMcls,UAEhi},
+  yticklabels={
+    {Band-focused FGSM,\\1 of 13 bands \cite{ref5}},
+    {ANM gray-box,\\segmentation \cite{ref10}},
+    {Best clean CNN,\\EuroSAT \cite{ref13}},
+    {UAE-RS black-box,\\OA, low \cite{ref9}},
+    {ANM gray-box,\\detection mAP \cite{ref10}},
+    {ANM gray-box,\\scene class. \cite{ref10}},
+    {UAE-RS black-box,\\OA, high \cite{ref9}}},
+  yticklabel style={align=right, font=\tiny},
+  bar width=3.4mm,
+  nodes near coords, nodes near coords align={horizontal},
+  every node near coord/.append style={font=\tiny, text=ztnavy},
+  point meta=explicit symbolic,
+]
+\addplot[fill=ztblue!30, draw=ztnavy] coordinates {(16.7,BF) [16.7]};
+\addplot[fill=ztblue!45, draw=ztnavy] coordinates {(42.5,ANMseg) [42.5]};
+\addplot[fill=ztblue!55, draw=ztnavy] coordinates {(43.7,C13) [43.7]};
+\addplot[fill=ztblue!70, draw=ztnavy] coordinates {(60.0,UAElo) [60.0]};
+\addplot[fill=ztblue!85, draw=ztnavy] coordinates {(75.3,ANMdet) [75.3]};
+\addplot[fill=ztred!62, draw=ztred!40!black] coordinates {(84.2,ANMcls) [84.2]};
+\addplot[fill=ztred!80, draw=ztred!40!black] coordinates {(95.0,UAEhi) [95.0]};
+\end{axis}
+\end{tikzpicture}
+\caption{Adversarial degradation actually reported in the surveyed corpus, in
+percentage points of each paper's stated metric. The two red bars are the attacker
+models that require \emph{no} access to the deployed model: a victim-model-agnostic
+black-box benchmark \cite{ref9} and a gray-box attacker touching only a public
+pretrained backbone \cite{ref10}. Underlying figures: EuroSAT
+$96.72\% \rightarrow 80.04\%$ for a single perturbed band \cite{ref5};
+$97.88\% \rightarrow 54.14\%$ for the best clean performer \cite{ref13}.}
+\label{fig:degradation}
+\end{figure}
+
+\textbf{Digital, imperceptible perturbation attacks.} A larger cluster of papers dispenses with physical realizability and instead demonstrates that standard $L_p$-bounded digital perturbations~--- FGSM, iterative FGSM, PGD, box-constrained L-BFGS, C\&W, DeepFool~--- reliably defeat remote-sensing classifiers. Xu and Ali's benchmarking study \cite{ref4} shows imperceptible perturbations from box-constrained L-BFGS and (iterative) FGSM cause high-resolution scene classifiers to misclassify with high confidence, and that these perturbations transfer across CNN architectures and even to shallow classifiers. A comparative five-architecture benchmark on EuroSAT, UC Merced, and NWPU-RESISC45 \cite{ref13} found the best clean performer (DenseNet, 97.88\% on EuroSAT) collapsing to 54.14\% under FGSM/PGD/C\&W and 41.20\% on NWPU-RESISC45~--- direct, unambiguous accuracy-collapse evidence that ``green-spoofing'' is not merely hypothetical for the classifiers this review's target framework would need to trust. Ortiz et al. \cite{ref6} extend the same attack family (FGSM and its least-likely-class variants) into the non-visible spectrum, showing RGB-domain adversarial attacks transfer into multispectral/hyperspectral WorldView-3 imagery, which closes off the objection that spoofing requires visible-spectrum access. The most rigorous demonstration in the corpus is Xu and Ghamisi's UAE-RS benchmark \cite{ref9}: a black-box, victim-model-agnostic Mixup/Mixcut attack that requires no knowledge of the deployed classifier yet degrades overall accuracy by 60--95 percentage points and mean F1 by 12--70 points across 16+ classification and 14+ segmentation architectures on UCM, AID, Vaihingen, and Zurich Summer. It is the strongest evidence in the corpus that a carbon-MRV oracle cannot rely on ``the attacker doesn't know our model'' as a defense.
+
+\textbf{Spectral- and modality-specific attacks.} A distinct sub-line targets the specific data structure of multispectral/hyperspectral/multimodal Earth-observation products rather than generic RGB imagery. Band-focused FGSM \cite{ref5} perturbs a single Sentinel-2 spectral band~--- invisible in the standard false-color rendering a human reviewer would inspect~--- and drops EuroSAT land-use/land-cover accuracy from 96.72\% to as low as 80.04\% depending on which of the 13 bands is targeted, with a demonstrated case of flipping a correct high-confidence classification by perturbing only the (visually unused) Blue band. Arguably no other finding in the corpus lands closer to a carbon-relevant green-spoofing attack that a human QA reviewer, looking only at a standard image render, would never catch. Shi et al.'s MFCANet \cite{ref7} shows a GAN-based collaborative attack jointly perturbing co-registered true-orthophoto (RGB) and digital-surface-model imagery produces smaller, more transferable perturbations than single-modality FGSM/PGD/C\&W and degrades even adversarially-trained defensive models on ISPRS Vaihingen/Potsdam land-cover benchmarks. A companion IGARSS 2025 study on hyperspectral-LiDAR fusion transformers \cite{ref8} shows that perturbing only the hyperspectral stream (via a surrogate-model FGSM/BIM/PGD attack) severely degrades the fused multimodal classifier~--- direct evidence against the intuitive but false assumption that sensor-fusion alone confers adversarial robustness, a point the council's Remote Sensing persona and Multi-Agent Systems persona both independently flag as a ``disguised single point of failure.'' On the attacker-capability side, Bai et al.'s Adversarial Neuron Manipulation \cite{ref10} shows a gray-box attacker with access only to a \emph{public pretrained backbone} (not the fine-tuned downstream dMRV model, its data, or its architecture) can still degrade scene classification by up to 84.24\%, semantic segmentation by 42.47\%, and object detection mAP by 75.33\%. Four of six council personas single this out as the most repeated unaddressed gap in the corpus, since it is a direct empirical demonstration of ``shared-backbone correlated failure'': the attacker's cost of defeating a ``committee'' of independently-trained downstream models can be near zero if they share a public foundation model.
+
+\textbf{Physically realizable and detector-level attacks.} Beyond digital perturbations, several papers push toward attacks realizable in the physical world or against detection (not just classification) pipelines. Kwon et al.'s aerial-imagery study \cite{ref11} combines evasion attacks (PGD/FGSM/DeepFool) against SpaceNet building classifiers with a segmentation-guided, naturalistically-blended physical Trojan/backdoor patch, finding that the digital evasion attacks succeed readily while the physical Trojan attack is comparatively weak~--- a useful counterpoint to any framework design that over-indexes on physical-patch threats at the expense of the (empirically easier) digital evasion vector. The retracted SC-RTDETR forest-pest paper \cite{ref19} claimed a soft-thresholding, deep-residual-shrinkage detection architecture improved UAV pine-wilt-disease detection mAP by 7.1 points under FGSM attack, but the retrieved PDF carries a formal journal retraction notice on every page. Per the council's explicit caution, this result is excluded from any evidentiary claim in this review and is cited only as a corpus-hygiene example. A training-free hierarchical traceability framework built on CLIP zero-shot transfer, FCF \cite{ref12}, moves past binary adversarial detection toward attributing perturbation type and propagation path, improving classification accuracy by 12--19 points over training-free baselines against a pool of white-box (FGSM/PGD/APGD/C\&W/DeepFool) and black-box (ZOO/SimBA/Square/STA) attacks on RSSCN7, DWFES, and a camouflage dataset. It matters here less for the specific defense than as a template for the kind of \emph{pre-oracle} input-validation gate a zero-trust framework needs before any classifier output is trusted.
+
+\textbf{Proposed defenses.} The corpus contains a substantial defensive literature, all evaluated purely at the single-classifier level. Ensemble-based defenses recur throughout: a proactive/reactive dual defense \cite{ref15} combines loss-field-orthogonalized ensemble training with an LID/KDE/Mahalanobis-distance detector fusion, reporting state-of-the-art robust accuracy on UCM/AID against FGSM/PGD/BIM/DeepFool/C\&W while explicitly naming Wi-Fi-borne sensor-message spoofing as a UAV-relevant threat vector. A dual-domain purification framework, DDAP \cite{ref16}, cleans both pixel- and feature-domain adversarial signatures via a frequency-aware diffusion U-Net plus a Gaussian-mixture-modeled channel-dropout module, showing consistent robustness gains across MobileNet-V3/ResNet-50/DenseNet-121 against FGSM/I-FGSM/PGD/CW/Jitter on UCM/AID. A reconstruction-assisted, distance-optimized adversarial-training recipe, RDAT \cite{ref17}, and a comparative filtering study \cite{ref14} round out the single-model hardening literature. The latter is notable for quantifying an asymmetry the field under-discusses: a proposed dual-stage Gaussian+Median filter raises adversarial accuracy to 66.90\% against plain FGSM, but a black-box ensemble-surrogate Iterative-FGSM attack crafted with \emph{zero} access to the target model still achieves a 60.00\% success rate and remains 56.62\% successful even against the combined filter defense. That gap is direct evidence that input-filtering defenses do not close the gap against realistic black-box ``green-spoofing'' adversaries. Ensemble/voting defenses against object detectors \cite{ref18} (diversity-trained YOLOv3/v4/v7 with gradient-cosine-similarity penalties and IoU-weighted box-fusion voting) show substantial robustness gains under white-box (DAG/TOG/DPAttack), black-box, and physical-patch attacks on generic (non-satellite) benchmarks~--- methodologically transferable to a deforestation/land-cover object detector even though never tested on one. A survey-level treatment, ``AI Security for Geoscience and Remote Sensing'' \cite{ref1}, frames all of the above within a five-pillar taxonomy (adversarial attacks, backdoor attacks, federated learning, uncertainty quantification, explainability) and explicitly names ``physical adversarial examples for specific ground objects'' as an open research direction. It is the closest thing in the corpus to a formal definition of the green-spoofing threat class this review adopts.
+
+\textbf{Generic (non-remote-sensing) adversarial-ML technique papers.} A handful of corpus papers apply the same attack/defense vocabulary to entirely different image domains and are transferable only as technique references, not as remote-sensing evidence. The council's Remote Sensing persona insists on this distinction, having flagged that the extraction pipeline tends to tag \emph{any} paper involving \emph{some} attack on \emph{some} classifier as a green-spoofing analog, inflating the corpus's apparent on-target coverage. A generic hybrid-defense survey \cite{ref20} benchmarks adversarial training + feature smoothing + ensembling on CIFAR-10/MNIST/Fashion-MNIST/CIFAR-100 (78.5\% robust accuracy under FGSM, 74.3\% under PGD) and briefly mentions smart-grid false-data-injection attacks as a data-feed-integrity analog. An attention-map-based defense pair (FPAS for attention-shifting attacks, ANL for attention-attenuation attacks) \cite{ref21} improves average defense rate by 5.47--7.74 points on ImageNet-100/CIFAR-10. A vision-language-model study \cite{ref22} shows that ``proxy adversarial robustness'' from a heterogeneous CLIP variant transfers to a target CLIP without an expensive adversarially-trained teacher~--- methodologically interesting for cheaply hardening a satellite-foundation-model-based classifier, but never tested on one. A frequency-domain Bayesian attack against AI-generated-image detectors \cite{ref23} achieves near-100\% white-box and strong black-box transfer success across 17 detectors, the same ``detector that authenticates provenance can itself be fooled'' logic that applies directly to a green-spoofing detector, though the paper's target is deepfake detection, not satellite imagery. A graph-neural-network robustness paper \cite{ref24} is included only for completeness; it has no meaningful bearing on remote sensing or oracles.
+
+\textbf{Synthesis.} Taken together, this sub-corpus of 19 core papers (plus five generic technique papers) establishes, with real quantitative weight, that every layer of a satellite/aerial remote-sensing perception pipeline~--- RGB, multispectral, hyperspectral, SAR-adjacent, multimodal-fused, classification, segmentation, and detection~--- can be defeated by an attacker ranging from full white-box access down to a gray-box attacker touching only a public pretrained backbone, with reported degradations from single-digit percentage points up to full accuracy collapse; Fig.~\ref{fig:degradation} collects the specific reported magnitudes. Not one of these 19 papers discusses a blockchain, an oracle, a smart contract, or a token-minting decision~--- a fact the extraction pipeline itself records as ``Oracle vulnerabilities: none discussed'' on every single entry in this section. This absence is the empirical anchor for the composition gap this review's proposed framework targets.
+
+\subsection{Blockchain Oracle Vulnerabilities}
+\label{ssec:oracle}
+
+\textbf{The oracle problem, canonically stated.} The corpus contains three papers that function as the field's shared reference point for ``the blockchain oracle problem''~--- the fact that a blockchain cannot natively verify off-chain data, so any smart contract consuming external data must trust some bridging mechanism. The ChainLink whitepaper \cite{ref25} is the seminal treatment: it defines oracle security via an idealized trusted-third-party abstraction (integrity, confidentiality, availability) and proposes source/node distribution, in-contract or off-chain aggregation, and reputation/validation/certification services, plus a long-term roadmap toward SGX-based confidential computation, as the concrete strategies for approximating that ideal under ``aggressively adversarial conditions.'' Pasdar, Dong, and Lee's multivocal review \cite{ref26} classifies the resulting design space into voting-based (Astraea, Shintaku, Band Protocol, Razor) and reputation-based patterns and catalogs the field's now-standard attack taxonomy: Sybil/mirroring attacks, the ``lazy equilibrium''/verifier's dilemma (colluding on a default answer to avoid work), freeloading (copying another oracle's paid-for response), and bribery of a centralized oracle. A dedicated multivocal review of the oracle problem specifically within DeFi \cite{ref27} quantifies the stakes: roughly two-thirds of DeFi hacks are attributed to oracle exploitation, and the paper documents concrete exploited mechanisms~--- Uniswap V1's single-swap-price feed vs. V2's 24-hour TWAP mitigation; MakerDAO's medianizer/Oracle Security Module minimum-source and signature-verification rules~--- that any carbon-oracle design should treat as a pre-solved-problem checklist. Across all three, the message the council's Blockchain Oracle persona and Skeptical Reviewer persona both stress is confirmed directly: the oracle problem is not an unnamed gap in this literature. It is named, repeatedly, in near-identical language.
+
+\begin{table*}[!t]
+\renewcommand{\arraystretch}{1.2}
+\caption{Adversarial-Tolerance Thresholds in the Surveyed Corpus and the Assumption Each One Rests On}
+\label{tab:thresholds}
+\centering
+\footnotesize
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{4.5cm}
+                 >{\raggedright\arraybackslash}p{5.9cm}@{}}
+\toprule
+\textbf{System} & \textbf{Stated tolerance} & \textbf{Mechanism} &
+\textbf{What ``malicious'' means in the proof}\\
+\midrule
+SenFEED \cite{ref32} & $\lfloor (n{-}1)/3 \rfloor$ ($33.3\%$) &
+Dynamic partially synchronous BFT plus Composite Truth Discovery with proven error
+bounds & A node identity is corrupted and acts independently\\
+Swarm Oracle \cite{ref33} & $1/3$ ($33.3\%$) &
+$2/3$ reputation-token quorum with $k$-means self-healing; 12-robot hardware
+validation & A robot reports falsely, abstains, or is physically occluded or jammed\\
+BIVO \cite{ref30} & $64\%$ best case, $36\%$ worst case &
+Oracle voting modelled as a stochastic game & A node votes dishonestly for
+individual profit\\
+ZONIA \cite{ref31} & $40\%$ &
+VRF reputation-weighted committee, commit-reveal, Truth Inference &
+A node returns fabricated data under its own identity\\
+DESMO \cite{ref28} & $50\%$ colluding sources &
+Truth Inference plus reputation blacklisting &
+A sensor source colludes to falsify an environmental event\\
+Chainlink \cite{ref25} & source and node distribution &
+In-contract or off-chain aggregation, reputation and certification services &
+A node or source is faulty, bribed, or unavailable\\
+\midrule
+\multicolumn{4}{@{}p{17.0cm}@{}}{\emph{The common blind spot.} None of these proofs
+covers the case in which \textbf{zero} node identities are corrupted,
+\textbf{every} signature is valid, and a single transferable perturbation of the
+shared sensing input defeats several nominally independent verifiers at once. On a
+seven-agent committee with three agents sharing an ImageNet backbone, that one
+perturbation accounts for $42.9\%$ of raw votes --- exceeding four of the six
+thresholds above in a single shot (Fig.~\ref{fig:thresholds}).}\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Decentralized voting/reputation oracle designs with quantified adversarial thresholds.} A cluster of papers goes beyond naming the problem to formally quantify how much adversarial control a given consensus design tolerates, and these thresholds are the load-bearing numbers this review's framework must either adopt or explicitly supersede. ZONIA \cite{ref31} uses VRF-based, reputation-weighted committee selection plus hash-commit-then-reveal exchange and a deterministic Truth Inference algorithm, and empirically maintains high data reliability even with 40\% malicious nodes. BIVO \cite{ref30} models oracle voting as a stochastic game and finds the system tolerates up to 64\% adversarial nodes in semi-controlled conditions, but under worst-case conditions malicious nodes need control of only 36\% of the network to profit from dishonest voting~--- a striking asymmetry between best-case robustness and worst-case exploitability that no other paper in the corpus reconciles. SenFEED \cite{ref32} gives the most formally rigorous treatment: a Dynamic Partially Synchronous BFT protocol tolerating up to $\lfloor (n-1)/3 \rfloor$ corrupted nodes, combined with a Composite Truth Discovery algorithm with proven error bounds, empirically shown more accurate than Chainlink and supporting 4.8$\times$ more nodes than the DecenTruth baseline at lower latency. DESMO \cite{ref28} adds an explicit environmental-fraud framing absent from the others~--- its worked use case is ``falsifying a storm's conditions'' to fraudulently trigger a smart-contract insurance payout~--- and shows via simulation that a Truth-Inference-plus-reputation-blacklisting design remains ${\sim}$70\% accurate even with up to 50\% colluding malicious sensor sources. OIB \cite{ref29} rounds out this cluster with an economic rather than purely statistical defense: a truthful lowest-N-bid auction mechanism for data-feeding oracles, proven individually rational and incentive-compatible, alongside deposit confiscation and blacklisting for incorrect data. All of these proofs share the same structural weakness, and it is the one the council's Multi-Agent Systems and Adversarial ML personas both flag as the most repeated unaddressed gap across the entire corpus: ``malicious'' in every proof means \emph{identity-level, independently-acting} corruption. None models the case where zero nodes are dishonest but all of them independently query the same perturbed satellite feed or share the same public pretrained backbone, silently exceeding the stated threshold without a single node behaving maliciously.
+
+\textbf{Physically validated multi-agent oracle hardware.} Swarm Oracle \cite{ref33} stands apart from the rest of this section as the corpus's only \emph{physically implemented and empirically stress-tested} multi-agent Byzantine oracle with an explicit carbon-credit motivation. A 12-robot, ${\sim}$22-hour physical deployment plus ${\sim}$278 simulated hours shows the system's 2/3-reputation-token BFT consensus tolerates up to one-third malicious/faulty robots across safety (false environmental reports), liveness (abstention), combined, and physical (camera occlusion, LED sensor jamming) attack types, self-healing via a k-means-clustering-plus-reputation-redistribution mechanism. Every one of the six council personas independently names this as one of the two or three closest existing analogues to the target framework, and every one of them also independently notes its central limitation: the ``sensing'' being defended is a crude onboard camera subjected to occlusion/jamming, not a deep CNN classifier ingesting satellite imagery subjected to a gradient-optimized adversarial patch. It proves multi-agent Byzantine consensus can survive \emph{some} physical spoofing. It does not prove~--- and never attempts to prove~--- that the same consensus survives the sophisticated, imperceptible, transferable perturbation attacks catalogued in the previous section.
+
+\textbf{Cryptographic data-transport security.} A separate cluster secures the \emph{channel} between an off-chain data source and the chain, which is a necessary but, as this review's Positioning section argues, insufficient complement to the statistical/consensus mechanisms above. BCODT-LTSC \cite{ref34} proposes a lattice-based (post-quantum) threshold signcryption scheme that eliminates single-key-compromise risk in oracle signing by splitting signing/decryption authority across a threshold number of parties, with formal correctness proofs. OracleTrust \cite{ref35} addresses transaction-malleability attacks specifically~--- a malicious miner altering an oracle-fed transaction's ECDSA signature without changing its data to enable double-spending~--- via salted Keccak hashing, ECDSA signature recovery, and a time-constrained commit-reveal mechanism, outperforming DAON, SegWit, and SecPLF on detection latency and memory cost. SDOA \cite{ref36} tackles cross-chain oracle identity fragmentation via a PKI-based, management-chain-anchored digital-identity scheme resisting Sybil/identity-spoofing across heterogeneous blockchains. The single most rigorous paper in the corpus on this sub-theme is a formal semantic-programming treatment of multi-blockchain oracle calls \cite{ref37}: it formally separates \emph{message integrity} (signature, nonce binding) from \emph{source authenticity} (whether the referenced value truly belongs to the canonical state of the intended source chain and contract), and defends against target-chain substitution, contract-identity substitution, replay, and~--- most relevant to satellite revisit cadences~--- stale-data (``freshness,'' $\Delta t_{\max}$-bounded) attacks, with a polynomial-time-termination proof for the resulting cross-chain protocol. A privacy-and-incentive-focused improvement to Chainlink-style aggregation, PICA \cite{ref38}, uses Paillier homomorphic encryption plus randomized ciphertext scalars to stop free-riding oracle nodes from copying peers' results without contributing computation. This matters because a genuinely adversarially-robust vision pipeline is GPU-hour expensive, making free-riding on another agent's expensive inference a realistic and currently unaddressed threat the council's Multi-Agent Systems persona names explicitly.
+
+\textbf{Hardware/TEE-rooted and IoT sensor-spoofing mitigations.} LoRaTRUST \cite{ref39} adds an on-chain verifiable device registry plus an auditor role that checks incoming citizen-contributed LoRa environmental-sensor data against registered device metadata before rewarding contributors, addressing the ``content of data can be changed or damaged before it arrives at the blockchain'' vulnerability directly. The Metabolic Ledger \cite{ref40} gives the corpus's most explicit articulation of \emph{why} cryptographic integrity alone cannot solve green-spoofing: it argues that software-only consensus/redundancy is insufficient against sensor-level spoofing of agricultural IoT data (NIR spectroscopy, weighbridges, drone imagery) and proposes Hardware Security Modules and TEEs to create a cryptographic root of trust at the point of data generation~--- a hardware-rooted complement to, not a substitute for, the statistical Byzantine-consensus mechanisms above.
+
+\textbf{Domain-adjacent cross-audit and provenance examples.} A dynamic, credible-ESG-valuation framework \cite{ref41} operationalizes essentially the same architecture this review's target framework needs at the financial-reporting layer: a decentralized oracle network (Chainlink-style, FinBERT-based) reaches Nash-equilibrium consensus on an ESG feature vector, then a smart contract computes the cosine distance between that consensus vector and a firm's self-reported data and automatically triggers a cross-audit and reputation penalty if deviation exceeds 5\%~--- a directly reusable ``consensus-vs-self-report deviation trigger'' pattern. A Merkle-tree-based scheme for verifiable remote-sensing image retrieval from a semi-trusted cloud provider \cite{ref42} shows the same on-chain-commitment logic applied specifically to satellite imagery integrity, though it defends against a dishonest \emph{cloud host}, not an adversarially-perturbed \emph{image}. Two papers outside the corpus's own ``Blockchain Oracle Vulnerabilities'' category round out this section usefully: GeoRecover \cite{ref43} addresses poisoning attacks on locally-differentially-private spatial-density aggregation~--- structurally identical to the oracle aggregation problem in that a minority of malicious contributors biases an aggregate spatial estimate~--- and ``The Agent Economy'' \cite{ref44} names an ``Oracle Problem 2.0'' specific to autonomous agents (how an agent proves real-world task completion without a trusted human-mediated third party). It notes explicitly that agent-to-agent verification breaks existing solutions like Chainlink and Band Protocol, since the verifier may itself be an unaccountable automated system~--- a governance-layer concern this review's framework inherits once ``verifier agent'' replaces ``verifier node.''
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ieeexbar,
+  width=0.94\columnwidth, height=4.9cm,
+  xlabel={Stated tolerance (\% of adversarial nodes)},
+  xmin=0, xmax=80,
+  symbolic y coords={senfeed,swarm,bivolo,zonia,desmo,bivohi},
+  ytick=data,
+  yticklabels={
+    {SenFEED \cite{ref32}},
+    {Swarm Oracle \cite{ref33}},
+    {BIVO, worst \cite{ref30}},
+    {ZONIA \cite{ref31}},
+    {DESMO \cite{ref28}},
+    {BIVO, best \cite{ref30}}},
+  yticklabel style={font=\tiny},
+  bar width=3.4mm,
+  nodes near coords, nodes near coords align={horizontal},
+  every node near coord/.append style={font=\tiny, text=ztnavy},
+]
+\addplot[fill=ztteal!45, draw=ztteal!70!black] coordinates
+  {(33.3,senfeed) (33.3,swarm) (36,bivolo) (40,zonia) (50,desmo) (64,bivohi)};
+\draw[ztred!70!black, line width=1.0pt, dashed]
+  (rel axis cs:0.536,0) -- (rel axis cs:0.536,1);
+\node[anchor=south, font=\tiny, text=ztred!70!black, fill=white, inner sep=1pt]
+  at (rel axis cs:0.536,1) {one correlated perturbation $= 42.9\%$};
+\end{axis}
+\end{tikzpicture}
+\caption{Published adversarial-tolerance thresholds in the surveyed oracle and
+swarm-consensus literature, plotted against the share of a seven-agent committee
+that a \emph{single} shared-backbone perturbation defeats at once. Four of the six
+stated thresholds are exceeded in one shot --- with no node behaving dishonestly
+and no signature forged --- because every one of them is derived under an
+independent-failure assumption.}
+\label{fig:thresholds}
+\end{figure}
+
+\textbf{Synthesis.} This section's 20 papers collectively demonstrate that decentralized-oracle design is a mature field with formally proven, empirically quantified adversarial-tolerance thresholds (SenFEED's $\lfloor (n-1)/3 \rfloor$; ZONIA's 40\%; BIVO's 36--64\%), a settled attack taxonomy (Sybil, bribery, freeloading, lazy equilibrium, malleability, staleness, free-riding), and multiple cryptographic primitives (threshold signcryption, Merkle commitments, TEE roots of trust) for securing the data-transport channel. What none of these 20 papers does~--- a point the council's Blockchain Oracle persona states explicitly and no other paper in the corpus contradicts~--- is test whether any of these thresholds survive an honestly-reporting, cryptographically-correctly-signed node whose \emph{sensor input itself} has been adversarially perturbed. Every oracle-security paper's threat model is ``who sent the data and did they lie,'' never ``did a correctly-signed sensor perceive a lie.'' Table~\ref{tab:thresholds} and Fig.~\ref{fig:thresholds} set every one of those stated thresholds against the share of a committee that a single correlated perturbation defeats.
+
+\subsection{Existing Multi-Agent Defenses}
+\label{ssec:mas}
+
+\textbf{Byzantine-resilient statistics and distributed learning theory.} The foundational layer of this section is generic (non-blockchain, non-remote-sensing) distributed statistics. Su and Vaidya's survey-style treatment \cite{ref51} catalogs the master-server aggregation rules (coordinate-wise median, trimmed mean, geometric median, Krum, Multi-Krum, Bulyan, Zeno/Zeno++, signSGD, RSA) and their decentralized-topology analogues (ByRDiE, BRIDGE), formalizing the core Byzantine Generals result that a single Byzantine node with full algorithmic knowledge can force distributed SGD to converge to an attacker-chosen model absent robust aggregation. Two purely optimization-theoretic papers~--- an asynchronous decentralized consensus ADMM method \cite{ref69} and a multi-consensus decentralized primal-dual fixed-point algorithm with proven linear convergence \cite{ref70}~--- supply low-latency, provably-convergent consensus mechanics for a distributed agent network, but neither incorporates any adversarial or Byzantine model at all, and would need explicit hardening before use in a zero-trust setting. They are included here as candidate plumbing, not as security contributions.
+
+\textbf{Certified and provable robustness for multi-agent systems.} The corpus's strongest formal results sit in multi-agent reinforcement learning, not remote sensing or blockchain. AME \cite{ref46} is the single most rigorous certified defense in the corpus: for a victim agent receiving messages from N$-$1 other agents of which up to C < (N$-$1)/2 may be arbitrarily corrupted (not an $L_p$-bounded attack~--- unbounded, adaptive, white-box), a message-ablation policy trained on random k-message subsets, aggregated at test time via majority vote or coordinate-wise median, provably guarantees the ensemble decision stays within a certified ``benign action set'' regardless of attacker strategy, validated against both heuristic and learned adaptive attackers across four MARL environments. This is structurally identical to a decision-making oracle-verifier aggregating reports from multiple sensor/agent sources, an unknown minority of which may be adversarially compromised. It is the paper the council's Adversarial ML persona repeatedly cites as proof that ``no certified defenses exist'' is an overclaim, while cautioning in the same breath that AME's guarantee is proven against an \emph{arbitrary} corrupted minority, not against the \emph{correlated, zero-corruption} failure mode a shared-backbone transferable perturbation induces. Exploring Model Learning Heterogeneity \cite{ref47} supplies the complementary formal result for the perception side: it proves ensemble adversarial vulnerability scales as $1/\sqrt{N}$ for independent, low-correlation ensemble members, validated on MS COCO/PASCAL VOC under TOG object-vanishing/mislabeling attacks. It is a genuinely rigorous scaling law, but one the council's Multi-Agent Systems persona explicitly warns has never been tested under the correlation regime the ANM transfer-learning attack \cite{ref10} induces, since the $1/\sqrt{N}$ proof's independence assumption is exactly what a shared public pretrained backbone violates. ATSA \cite{ref48} trains cooperative MARL agents against a jointly-optimized Stochastic-Director/Generator adversary crafting FGSM-based observation perturbations, outperforming 11 baseline robust-RL defenses (ATLA, PAAD, PR, ERNIE, RAP, ROMANCE, among others) on StarCraft II and autonomous-driving benchmarks~--- the state-of-the-art recipe in the corpus for hardening a cooperative agent team's \emph{observations} specifically, and directly transferable to hardening the sensing/decision agents of a multi-agent oracle. A broader ACM Computing Surveys review of adversarial ML attacks/defenses in MARL \cite{ref45} contributes the most reusable taxonomy in the batch (action/observation/communication perturbation crossed with white/black/grey-box knowledge and targeted/untargeted/reward-based objective), formalized into a new Adversarial Partially Observable Stochastic Game framework~--- essential vocabulary for threat-modeling a multi-agent oracle whose ``agents'' could each be individually compromised or fed poisoned observations. MADRID \cite{ref50} offers a regret-based, quality-diversity red-teaming methodology (MAP-Elites/CMA-ME) that automatically discovers high-regret adversarial scenarios against a state-of-the-art MARL football policy~--- a generalizable automated-red-teaming template, though never applied to oracle or blockchain agents. A controlled human-in-the-loop study of LLM-based multi-agent engineering teams \cite{ref49} shows a deliberately misleading ``advisor'' agent's success at biasing a ``leader'' agent's decision depends measurably on prompt framing, speaking order (a first-mover effect), and base-model capability (GPT-4o/o3-mini fully resisted misleading in tests). This directly informs \emph{design levers} (trusted-agent-speaks-first ordering, explicit adversarial warnings, non-anonymous reputation cues) for an LLM-mediated verification layer, distinct from the gradient-based attacks dominating the rest of this section.
+
+\textbf{Heterogeneous-ensemble and voting defenses against evasion attacks on vision models.} A dense cluster of papers proposes multi-model voting/fusion as the practical, deployable defense against the evasion attacks catalogued in the first section, and several report results directly on SAR or satellite imagery. HMCDF \cite{ref53} groups architecturally dissimilar models into ``Isomorphic Model Families,'' samples one model per family into a Heterogeneous Model Family, and aggregates via majority voting to both detect and correct adversarial inputs, outperforming prior detection (MAD, PACA, ADS) and defense (DeepMTD, EI-MTD, BDR-A, CST, DiffPure) baselines against both white-box (FGSM/C\&W/APGD/AutoAttack) and black-box (Square/SimBA/SubSpace/NES) attacks, with theoretical upper bounds on attack success probability under single-model, random-ensemble, and HMCDF selection strategies. A NAS-based heterogeneous-architecture search inside a stochastic Dynamic Defense Framework \cite{ref54} shows that architectural diversity (varying depth/width/connection density) alone, randomly ensembled at inference, raises the PGD perturbation budget required for a successful attack on CIFAR-10. DHR \cite{ref52}, applied specifically to UAV target recognition, combines a heterogeneous pool (YOLOv8, Faster R-CNN, DETR) with a dynamic per-frame model-subset scheduler and a weighted-box-fusion arbiter; on VisDrone it retains ${\sim}$50\% mAP under strong FGSM/PGD attacks versus ${\sim}$18--20\% for averaged single models, and an attack targeted at one ensemble member transfers with only 2.6\% error to the fused ensemble versus 100\% for the targeted model alone~--- one of the largest quantified robustness gains from heterogeneous fusion in the corpus. Two SAR-ATR-specific papers apply the same voting logic to radar imagery: an ensemble-pruning defense \cite{ref55,ref56}~--- extracted twice from byte-identical duplicate PDFs, a corpus-hygiene issue this review flags per the council's caution rather than treating as two independent confirmations~--- combines a four-CNN transfer-learning ensemble (VGG19/ResNet50/MobileNet/DenseNet121) with hard/soft voting and a confidence-based rejection mechanism on MSTAR under FGSM, explicitly naming SAR corner-reflector physical spoofing as a real-world analog threat; EB-BMA \cite{ref57} instead entropy-weights the same style of ensemble so more-confident (less-compromised) models dominate the final decision, again on MSTAR under FGSM. A majority-vote ensemble across VGG16/ResNet-50/InceptionNet \cite{ref58} tested on an Intel Image dataset \emph{and} a satellite-image dataset under FGSM shows ensembling substantially limits degradation and, in one configuration, even improves post-attack accuracy over the clean single-model baseline~--- direct, if narrow, evidence that multi-model cross-validation helps specifically on remote-sensing data, not just generic benchmarks.
+
+\textbf{Detection and anomaly-removal architectures for compromised agents.} GUARDIAN \cite{ref59} represents multi-agent LLM collaboration as a temporal attributed graph and uses unsupervised dual reconstruction (attribute + structure) to detect and remove anomalous agents or edges, defending against hallucination amplification, agent-targeted corruption, and communication-targeted (in-transit message) corruption, with an Information-Bottleneck-based theoretical bound on inter-agent information flow. It is the closest technical blueprint in the corpus for a detection layer that could flag a compromised or colluding oracle-agent inside a consensus network, though evaluated on MMLU/MATH/FEVER/Biographies, not sensor data. MARL-RSS \cite{ref61,ref62}~--- again extracted twice from duplicate PDFs~--- trains five independent RL agents to classify oracle responses as reliable or malicious while a ring-signature scheme preserves data-provider anonymity, reporting ${\sim}$0.99 accuracy/F1/ROC-AUC across balanced and adversarially-imbalanced simulations of 1,000 oracles, though the authors themselves flag as future work that their own classifier agents are not tested against adversarial manipulation of their own inputs. Collective Anomaly Perception \cite{ref68} studies multi-robot patrol teams reaching ternary (true/false/uncertain) consensus on a detected anomaly via local pairwise belief exchange and quorum thresholding, finding that moderate (not maximal) communication-network connectivity best suppresses false-positive consensus~--- a design pattern (an explicit ``uncertain'' state, rather than forced binary agreement) directly transferable to a multi-agent oracle reconciling conflicting verification claims.
+
+\textbf{Oracle-adjacent and applied multi-agent consensus architectures.} SewingChain \cite{ref63} pairs VRF-based leader election with BLS threshold-signature aggregation to prevent a corrupt master node from injecting fabricated aggregated results in an IIoT digital-twin setting, and separately filters malicious federated-learning gradient updates by testing/sorting client contributions on a held-out set and aggregating only the top third by accuracy. SEMAS \cite{ref64} demonstrates a practical hierarchical edge-fog-cloud multi-agent architecture in which fog-layer weighted-ensemble consensus voting contributes a measured 6.5-point F1 improvement (versus 2.0 for federated aggregation and 3.5 for PPO-based policy optimization)~--- one of the only papers in the corpus to \emph{ablate} the specific contribution of consensus voting itself, though its threat model is operational drift, not adversarial manipulation. Trust-Aware Environmental State Consensus \cite{ref60} is, by the near-unanimous judgment of the council's personas, the sharpest conceptual articulation in the entire corpus of the distinction this review's framework is built around: it explicitly separates ``data integrity'' (a TEE-attested, cryptographically tamper-evident measurement) from ``physical truth'' (whether that measurement actually reflects reality), formalizing a four-layer trust pipeline (Sensing $\rightarrow$ TEE-Assisted Edge $\rightarrow$ Byzantine Aggregation $\rightarrow$ Blockchain Coordination) validated on a real STM32L5 TrustZone greenhouse-IoT prototype, and explicitly arguing that TEE attestation plus blockchain anchoring \emph{alone} is insufficient because cryptographic tamper-evidence cannot detect sensor-level falsification. Its limitation, again unanimous across personas, is domain: greenhouse agriculture with arbitrarily falsified sensor values, not satellite imagery with crafted, imperceptible adversarial perturbations. Autonomous Threat Detection \cite{ref65} shows a coordination agent resolving conflicting heterogeneous-detector alerts via confidence-weighted Bayesian-averaging consensus (94.8\% consensus accuracy vs. 87.2\% for plain majority voting) plus an LLM-generated, human-escalatable explanation layer~--- a template for reconciling disagreement and explaining contested verdicts, relevant to any zero-trust oracle needing to adjudicate a disputed green-spoofing accusation. The Global Virtual Prosumer framework \cite{ref67} gives a concrete, formally specified smart-contract pattern (Algorithm 4) requiring oracle identity/signature verification, authorization-scope checking, and cryptographic freshness-and-binding verification \emph{before} accepting an oracle-fed delivery proof, with explicit ORACLE\_UNAUTHORIZED / ORACLE\_STALE\_OR\_MISMATCH failure codes recorded on-chain~--- a directly reusable on-chain precondition pattern, albeit for cross-border energy settlement rather than carbon credits. A systematic 177-paper survey of decentralized AI agents on blockchains \cite{ref66} names price-oracle manipulation explicitly as a live, financially damaging vulnerability (citing >\$200M in DeFi liquidations triggered by stale/distorted oracle data) and surveys coordination mechanisms (auction-based, MARL-based, token-incentivized, gossip-based) and governance patterns (DAO dispute resolution, slashing, regulatory compatibility under the EU AI Act/MiCA) directly reusable for a multi-agent oracle's incentive and governance layer. A formal impossibility proof \cite{ref71}~--- filed here rather than under blockchain oracles for its multi-agent framing~--- shows that under permissionless, free-submission ``Proof of Useful Work'' consensus, a Byzantine node acting as both problem-submitter and miner can always bias its own reward probability, empirically capturing ${\sim}$60\% of rewards versus a fair ${\sim}$20\% share in a 5-node simulation with one dishonest node submitting half the problems. A broader survey of ML-in-blockchain-consensus applications \cite{ref72} catalogs distributed anomaly/Sybil-detection techniques (autoencoders, OCSVM, K-means, federated learning) reusable as building blocks even though it does not address the oracle problem specifically.
+
+\textbf{Synthesis.} This is the corpus's largest and most methodologically mature section: real certified guarantees exist (AME's action certificate, the $1/\sqrt{N}$ ensemble-vulnerability proof), real formal Byzantine thresholds exist, and real physically-validated hardware exists (Trust-Aware Environmental State Consensus's greenhouse prototype). The council's Multi-Agent Systems persona is explicit that dismissing this literature as ``hand-wavy'' would be wrong. What is genuinely absent~--- confirmed by every paper's own stated assumptions~--- is any test of whether these certified guarantees and formal thresholds survive contact with the \emph{specific} failure mode the previous two sections establish is realistic: a transferable, shared-backbone-induced correlated failure that corrupts zero node identities while still defeating every ``independent'' verifier at once. AME is proven against an arbitrary corrupted minority, not a correlated non-colluding one; the $1/\sqrt{N}$ proof is proven for low-correlation ensembles, and the ANM neuron-manipulation attack in this same corpus is a direct existence proof that the low-correlation assumption fails once models share a public backbone.
+
+\subsection{ReFi, Carbon Tokenization, and the Digital MRV Landscape}
+\label{ssec:refi}
+
+This section is deliberately narrower in analytic depth than the three above. With the partial exception of a handful of end-to-end dMRV architectures, the 37 ReFi/tokenization and remote-sensing-MRV papers surveyed here are landscape, market, and architecture-definition literature rather than security or robustness research, and the extraction pipeline records ``Threat model: none discussed'' or a purely conceptual/legal threat framing for the majority of them. They are synthesized here to establish market context and to identify the handful of architectures close enough to the target framework to matter for positioning, not to catalog attack techniques.
+
+\textbf{Tokenization and trading architectures.} A recurring pattern across the earliest and most cited system-design papers is a small, human-mediated ``Validators'' or ``certification body'' checkpoint standing between off-chain evidence and on-chain minting, treated as an assumed-trustworthy black box. Saraji and Borowczak's foundational carbon-credit ecosystem proposal \cite{ref73} uses a multi-signature verifier contract requiring 70\%+ approval to mint or burn tokens~--- a primitive multi-agent oracle, but one relying on a small human quorum rather than automated, adversarially-robust dMRV, a gap the paper itself does not threat-model despite it being the ecosystem's critical trust point. A near-identical pattern recurs in a five-smart-contract tokenization model \cite{ref74} (again a 70\%-threshold multi-signature ``Validator'' role), an NFT-based (ERC-721/1155) trading architecture requiring third-party certification-body approval before minting \cite{ref109}, and a full EMCIS-2023 NFT metadata schema for carbon credits \cite{ref110} that lists ``connect the platform with independent verification agencies'' as an architecture component without analyzing how that connection could be manipulated. The most self-aware paper of this cluster is a PRISMA-guided taxonomy of 35 tokenization studies plus four expert interviews \cite{ref75}: it explicitly names ``the trustworthiness of input data from off-chain oracles and devices'' as ``a technical vulnerability'' and calls for further research on oracle security as an open frontier, citing the Toucan Protocol's real-world metadata-synchronization failures (up to 72-hour reliability delays during registry bridging) as a concrete illustration of the risk. A PRISMA systematic review of 32 blockchain-for-emissions-trading studies \cite{ref76} and a TRL-based maturity survey of 39 organizations \cite{ref77} (finding most projects still at TRL $\leq$3, one at TRL 9) both document the market-level motivation~--- over-crediting, double-counting, non-additionality, and slow/opaque manual MRV~--- without proposing a technical oracle-security mechanism. A narrative review organized around blockchain's ``3 D's'' (decentralization, decarbonization, digitization) \cite{ref78} explicitly defines oracles and flags their ``security and reliability'' as something that ``must be considered,'' while cataloging ${\sim}$39 real deployed platforms (DAO IPCI, Toucan/KlimaDAO, Energy Web Foundation, Project Carbon) by technology-readiness level.
+
+\textbf{Conceptual and critical ReFi literature.} A cluster of definitional and critical papers frames why oracle integrity matters without offering a technical mechanism. The foundational ``ReFi stack'' paper \cite{ref79} defines D-MRV, tokenization, and DAO governance as the three pillars of regenerative finance and explicitly names blockchain oracles (software/hardware/human) as the intermediaries validating off-chain Earth-observation and sensor data, citing the Verra/Guardian ``worthless offsets'' controversy as the credibility failure D-MRV is meant to fix. A bibliometric/thematic review of 78 articles \cite{ref80} independently arrives at ``distrust in on-chain ecological data'' and the absence of globally accepted MRV standards as the field's central open constraints. Two empirical scoring studies~--- a six-dimension regenerative-alignment assessment of 40 ReFi initiatives \cite{ref81} (50\% genuinely regenerative, 45\% ``Sustainable DeFi,'' 5\% ``structurally misaligned'') and a critical perspective piece \cite{ref82} arguing much of ReFi functions as Sustainable DeFi rather than genuine regeneration~--- both flag greenwashing-adjacent credibility risk as a governance rather than technical problem. A qualitative interview-based chapter \cite{ref83} and a PhD thesis on ``speculative carbon cultures'' \cite{ref84} provide socio-political and cultural-economy framing (financialization, datafication, ``crypto-colonialism'' critiques) that a technical framework should be aware of but that contribute no security mechanism.
+
+\textbf{Empirical market studies.} Three econometric/empirical papers document that tokenization alone does not automatically restore market trust, which is itself indirect evidence for why an independent verification layer is needed. A difference-in-differences study of Toucan, KlimaDAO, and Moss.Earth \cite{ref85} finds a statistically significant \emph{negative} short-run price effect from tokenization and no significant liquidity gain. An empirical study of the AirCarbon Exchange \cite{ref86} documents 3.8 million tCO$_2$e tokens minted, 2.8 million burned, \$21.2 million turnover across 883 trades, and~--- more tellingly~--- the platform's loss of public on-chain verifiability after removing its blockchain explorer in 2023, alongside the observation that a credit's underlying additionality cannot be verified from blockchain data alone. A three-year case study of KlimaDAO \cite{ref87} documents early hype followed by market-maturity decline and explicitly notes that tokenization can give ``low quality'' or non-additional credits ``renewed market life,'' a bridge-integrity risk distinct from, but complementary to, the sensing-layer risk this review's framework targets.
+
+\textbf{dMRV and remote-sensing-blockchain integration architectures.} The most directly relevant cluster combines an actual sensing/estimation pipeline with a blockchain ledger, and several are close analogues discussed further in Positioning This Work below. A Decentralized Blue-Carbon MRV System \cite{ref94} is the corpus's most complete and current (2025) practical example: an SVR-based ML pipeline ($R^2\approx$0.91) estimates soil organic carbon and above-ground biomass from IoT/drone/satellite spectral data, feeding an ERC-1155 tokenization layer with gasless EIP-712 meta-transactions, geo-hash deduplication, an on-chain buffer pool, and Merkle-anchored audit trails~--- explicitly motivated by real carbon-fraud scandals, but with no adversarial testing of its own ML pipeline and no genuine multi-agent Byzantine verifier consensus. A hybrid IoT-Hadoop-blockchain architecture \cite{ref95} is, by the near-unanimous judgment of the council, the single most self-aware paper in the corpus about its own residual risk: its four-layer design (IoT $\rightarrow$ Hadoop $\rightarrow$ Hyperledger Fabric with Merkle anchoring $\rightarrow$ Ethereum tokenization) uses a credit-score-weighted Dynamic Authority Selection Mechanism for consensus, yet explicitly concedes that ``coordinated manipulation prior to anchoring remains possible''~--- naming, rather than hiding, exactly the composition gap this review targets. AI-Enhanced Blockchain Networks \cite{ref96} is the corpus's closest nominal four-way match on paper: a U-Net/ResNet-50 CNN performs Sentinel-2/Landsat deforestation change detection, an LSTM-attention module handles IoT anomaly detection, federated learning aggregates cross-border emissions models, and a Hyperledger Fabric PBFT layer with multi-signature approval issues credits, with a six-month three-country pilot reporting verification accuracy rising from 78.1\% to 94.3\%, verification time falling from 45 to 11 days, and a ``fraud detection rate'' rising from 63\% to 92\%. Every council persona that cites this paper as a leading candidate also flags the same disqualifying weakness: the 92\% fraud-detection figure discloses no attack methodology, is unfalsifiable as reported, and the paper never once adversarially attacks its own CNN. A dMRV-for-decarbonization research agenda \cite{ref97} explicitly names ``the oracle problem''~--- ``the challenges arising from deploying DLT such as a verifiable integration of external data''~--- as a named open BISE research question, proposing DLT, Self-Sovereign Identity, and Zero-Knowledge Proofs as the eventual verification layer, without building any of them. A Thar-coalfield case study \cite{ref98} couples Temporal Convolutional Network degradation forecasting (up to 97.3\% reported predictive performance) with blockchain-recorded satellite/drone data and chaincode-triggered regulatory alerts, explicitly motivated by the concern that ``traditional monitoring methods... are vulnerable to data manipulation,'' but~--- like \cite{ref96}~--- never tests its own TCN/remote-sensing pipeline against an adversary. SolarChain \cite{ref93}, while an energy- rather than carbon-credit system, deserves particular note for a mechanism no other paper in the corpus attempts: rather than a purely statistical or reputation-based oracle, it gatekeeps ledger entry with a \emph{deterministic physics-derived upper bound} (from solar geometry, irradiance, and panel specs) on reported generation, achieving 100\% F1 in detecting simulated False-Data-Injection attacks~--- a ``physics-bounded oracle'' pattern directly portable to, e.g., bounding a reported biomass or canopy-height estimate against an independent physical/allometric ceiling before a carbon-credit oracle accepts it. A blockchain-carbon-footprint-tracking paper \cite{ref104} independently arrives at the same diagnosis as \cite{ref95} and \cite{ref97}~--- explicitly naming the ``oracle problem'' (verifying self-reported activity-data authenticity) as the central unsolved gap in prior carbon-blockchain systems~--- and proposes a novel ``Proof of Carbon Performance'' consensus mechanism tying validator eligibility to the carbon performance of the assets they operate, reporting a simulated ${\sim}$93\% reduction in carbon-tracking variance, though applied to input-output economic data rather than remote-sensing imagery.
+
+\textbf{Remote-sensing data provenance and storage (blockchain-as-notary).} A cluster of six papers applies blockchain purely as a tamper-evident storage/provenance layer for remote-sensing imagery itself, independent of any oracle-to-smart-contract data feed: a three-tier (public/alliance/IPFS) architecture with dual-hashing for tamper evidence \cite{ref99}; a Geohash-indexed IPFS-Hyperledger-Fabric scheme for efficient spatial retrieval and verification \cite{ref100}; an AES-256-encrypted, IPFS-anchored decentralized big-data-sharing platform \cite{ref101}; an early (2019), largely conceptual Bitcoin-style data-sharing/reputation model \cite{ref102}; a consortium-blockchain-plus-proxy-re-encryption framework targeting smart-city land-registry security against DoS/ransomware/insider threats \cite{ref103}; and a privacy-preserving, zero-watermarking trading scheme for RSI copyright protection \cite{ref108}. None of these six analyzes adversarial manipulation of imagery \emph{content}~--- their shared threat model is a dishonest intermediary or storage provider, not a spoofed pixel~--- and all are relevant to this review only as candidate tamper-evident evidence layers sitting \emph{underneath}, not instead of, a content-verification oracle. A Merkle-tree-anchored blockchain scheme for verifiable remote-sensing image retrieval from a semi-trusted cloud provider is discussed in the Blockchain Oracle Vulnerabilities section \cite{ref42} rather than repeated here.
+
+\textbf{Supporting Earth-observation data products and reviews.} Two papers supply ground-truth-relevant data products without any security content: CHMv2 \cite{ref105}, a DINOv3-based global 1-meter canopy-height map validated against airborne and spaceborne LiDAR, explicitly motivated by forest-carbon accounting use cases and a plausible ground-truth layer for a forest-carbon oracle; and an OpenSendaiBench exposure-mapping benchmark \cite{ref106} pairing Sentinel-1/-2 time series with census building-vulnerability labels, methodologically analogous to a dMRV pipeline though targeting disaster risk rather than carbon. A PRISMA review of 138 generative-AI-for-remote-sensing studies \cite{ref107} notes only in passing that diffusion models' noise-handling can improve ``defense against adversarial attacks,'' without further analysis. Finally, a broader survey book chapter on distributed-ledger climate finance \cite{ref92} and a doctrinal legal review of deployed platforms \cite{ref89} both catalog real oracle-fed climate-finance products (parametric weather insurance, D-RECs, tokenized credits) descriptively, and a blue-carbon-market conceptual design \cite{ref88}, a peer-to-peer prosumer trading platform that names satellite imagery as a monitoring input without addressing how it could be spoofed \cite{ref91}, and an AI-plus-blockchain emissions-tracking platform that ingests IoT/API data unconditionally \cite{ref90} round out the landscape as further examples of the same unaddressed gap, illustrated by omission rather than by proposed solution.
+
+\textbf{Synthesis.} Read as a whole, this landscape confirms the market-side half of the council's diagnosis precisely: every serious paper in this space that touches oracles at all~--- \cite{ref75}, \cite{ref78}, \cite{ref95}, \cite{ref96}, \cite{ref97}, \cite{ref104} chief among them~--- explicitly names off-chain data-feed trustworthiness or ``the oracle problem'' as the open constraint on the field's credibility, yet not one couples that acknowledgment to an adversarially-tested remote-sensing model or a correlated-failure-aware consensus proof. The gap here is not conceptual unawareness. Every one of these papers already says, in its own words, that the verification layer is the weak point.
+
+\subsection{Positioning This Work}
+\label{ssec:positioning}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  hdr/.style={align=center, font=\sffamily\bfseries\tiny, text=ztnavy, text width=1.5cm},
+  row/.style={align=left, font=\sffamily\scriptsize, text width=3.0cm}]
+
+\def\xa{3.45} \def\xb{5.20} \def\xc{6.95}
+
+\node[hdr] at (\xa,0.70) {(a) adversarially\\tested\\perception};
+\node[hdr] at (\xb,0.70) {(b) correlation-\\conditioned\\consensus};
+\node[hdr] at (\xc,0.70) {(c) attestation-\\bound\\minting};
+
+\node[row] at (1.40,-0.15) {Evasion attacks on remote sensing
+  \textcolor{ztgray}{\tiny(refs 1--24)}};
+\node[mkyes] at (\xa,-0.15) {}; \node[mkno] at (\xb,-0.15) {$\times$};
+\node[mkno] at (\xc,-0.15) {$\times$};
+
+\node[row] at (1.40,-1.05) {Blockchain oracle vulnerabilities
+  \textcolor{ztgray}{\tiny(refs 25--44)}};
+\node[mkno] at (\xa,-1.05) {$\times$}; \node[mkno] at (\xb,-1.05) {$\times$};
+\node[mkhalf] at (\xc,-1.05) {};
+
+\node[row] at (1.40,-1.95) {Existing multi-agent defenses
+  \textcolor{ztgray}{\tiny(refs 45--72)}};
+\node[mkhalf] at (\xa,-1.95) {}; \node[mkhalf] at (\xb,-1.95) {};
+\node[mkno] at (\xc,-1.95) {$\times$};
+
+\node[row] at (1.40,-2.85) {ReFi / carbon tokenization / dMRV
+  \textcolor{ztgray}{\tiny(refs 73--110)}};
+\node[mkno] at (\xa,-2.85) {$\times$}; \node[mkno] at (\xb,-2.85) {$\times$};
+\node[mkhalf] at (\xc,-2.85) {};
+
+\node[row, font=\sffamily\bfseries\scriptsize, text=ztnavy] at (1.40,-3.75)
+  {ZT-MAOF \textnormal{\tiny(this work)}};
+\node[mkyes] at (\xa,-3.75) {}; \node[mkyes] at (\xb,-3.75) {};
+\node[mkyes] at (\xc,-3.75) {};
+
+\draw[ztgray!55, line width=0.5pt] (-0.15,0.24) -- (7.75,0.24);
+\foreach \y in {-0.60,-1.50,-2.40}
+  \draw[ztgray!35, line width=0.3pt] (-0.15,\y) -- (7.75,\y);
+\draw[ztgray!35, line width=0.3pt] (-0.15,-3.30) -- (7.75,-3.30);
+\draw[ztnavy, line width=0.7pt] (-0.15,-4.18) -- (7.75,-4.18);
+
+\node[anchor=west, font=\sffamily\tiny] at (-0.15,-4.60)
+  {\tikz[baseline=-0.6ex]\node[mkyes,minimum size=2.4mm]{};\;addressed \quad
+   \tikz[baseline=-0.6ex]\node[mkhalf,minimum size=2.4mm]{};\;partial \quad
+   \tikz[baseline=-0.6ex]\node[mkno,minimum size=2.4mm,font=\tiny]{};\;absent};
+\end{tikzpicture}
+\caption{The three-way composition gap. Each of the four literatures surveyed
+addresses at most one and a half of the three defenses a trustworthy carbon-credit
+dMRV oracle requires. ``Partial'' marks are assigned where a literature supplies a
+neighbouring but insufficient primitive: identity-level signature binding rather
+than robustness binding (refs 25--44, 73--110), or certified guarantees proven
+under a low-correlation independence assumption that shared-backbone transfer
+violates (refs 45--72).}
+\label{fig:gap}
+\end{figure}
+
+The council's cross-persona gap analysis converges, independently across all six expert personas, on a single finding: \textbf{no paper in this 114-paper corpus (nor, plausibly, in the 20 unextracted stragglers) composes (a) a remote-sensing perception layer evaluated under a stated, realistic adversarial threat model, (b) a multi-agent consensus mechanism whose fault-tolerance proof is conditioned on measured, not assumed, inter-agent error correlation, and (c) a smart-contract oracle-binding mechanism that conditions token minting on a verifiable robustness property rather than a node's bare signature.} This review's synthesis of the same 110 papers reaches the identical conclusion through direct textual evidence rather than persona judgment: every paper in the ``Evasion Attacks on Remote Sensing'' section records ``Oracle vulnerabilities: none discussed''; every paper in ``Blockchain Oracle Vulnerabilities'' defines ``malicious'' as identity-level, independently-acting corruption, never a correlated, zero-corruption failure; and every dMRV paper in the fourth section that names the oracle problem explicitly (\cite{ref75}, \cite{ref95}, \cite{ref97}, \cite{ref104}) stops at naming it, never testing whether its own pipeline's ML component survives an adversary. Fig.~\ref{fig:gap} summarizes the resulting three-way shortfall.
+
+\begin{table*}[!t]
+\renewcommand{\arraystretch}{1.2}
+\caption{Positioning Against the Closest Existing Work on the Three Required Legs}
+\label{tab:positioning}
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}ccc
+                 >{\raggedright\arraybackslash}p{7.5cm}@{}}
+\toprule
+\textbf{Closest prior work} &
+\textbf{(a)} & \textbf{(b)} & \textbf{(c)} &
+\textbf{Where it falls short}\\
+& \tiny tested & \tiny correlated & \tiny attested & \\
+& \tiny perception & \tiny consensus & \tiny minting & \\
+\midrule
+Swarm Oracle \cite{ref33} & partial & no & no &
+Real 12-robot Byzantine hardware with an explicit forest-carbon motivation, but its
+``sensing'' is a raw onboard camera defeated by occlusion and LED jamming --- never
+a gradient-optimized imperceptible perturbation --- and it has no tokenization or
+minting layer at all\\
+AI-Enhanced Blockchain Networks \cite{ref96} & no & no & partial &
+The closest nominal four-way match (satellite CNNs, IoT telemetry, PBFT consensus,
+token issuance, a real three-country pilot), but the reported $92\%$ ``fraud
+detection rate'' discloses no attack methodology, and the paper never runs FGSM,
+PGD, or a patch attack against its own U-Net/ResNet-50\\
+Trust-Aware Environmental State Consensus \cite{ref60} & partial & no & partial &
+Supplies the sharpest conceptual tool in the corpus --- cryptographic ``data
+integrity'' formally separated from physical ``truth'' --- on real STM32L5 TrustZone
+hardware, but its adversary arbitrarily falsifies a greenhouse sensor reading and
+its ``sensing'' is a single IoT probe, not a perception model with its own attack
+surface\\
+Hybrid IoT-Hadoop-blockchain MRV \cite{ref95} & no & no & partial &
+Contains the most self-aware residual-risk statement anywhere in the corpus
+(``coordinated manipulation prior to anchoring remains possible''), but its Dynamic
+Authority Selection Mechanism rotates authority by enterprise credit score, not by
+measured model diversity or sensing correlation\\
+Decentralized Blue-Carbon MRV \cite{ref94} & no & no & partial &
+A real ML estimator ($R^2 \approx 0.91$ SVR for soil organic carbon and
+above-ground biomass), ERC-1155 tokenization, gasless meta-transactions and an
+on-chain buffer pool --- with no adversarial testing of the estimator and no
+Byzantine verifier consensus\\
+\midrule
+\textbf{ZT-MAOF} (this work) & \textbf{yes} & \textbf{yes} & \textbf{yes} &
+Composes all three legs and reports residual risk in a shared fraud-denominated
+unit. The claim is \emph{composition}, not awareness: every individual pillar has
+serious prior art --- \cite{ref46,ref47} for certified robustness,
+\cite{ref30,ref31,ref32} for quantified Byzantine thresholds, and
+\cite{ref34,ref35,ref37} for oracle transport security\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Four papers repeatedly surface across every persona's independent list of ``closest existing work,'' and, as Table~\ref{tab:positioning} sets out leg by leg, each is instructive precisely because of \emph{where} it falls short, not because it is irrelevant:
+
+\begin{itemize}[leftmargin=*, topsep=3pt, itemsep=3pt]
+\item \textbf{Swarm Oracle \cite{ref33}} is the only paper in the corpus with a real, physically-implemented, empirically stress-tested multi-agent Byzantine oracle (1/3 fault tolerance, 12-robot hardware validation) carrying an explicit forest-carbon motivation. It falls short because its ``sensing'' is a raw onboard camera defeated only by crude occlusion/jamming~--- it never confronts a gradient-optimized, imperceptible adversarial perturbation of the kind Section~\ref{ssec:evasion}'s 24 papers show reliably defeats deep classifiers at success rates from tens to nearly 100 percent, and it has no tokenization/minting layer at all.
+\item \textbf{AI-Enhanced Blockchain Networks \cite{ref96}} is the closest nominal four-way architectural match~--- real satellite CNNs, real IoT sensors, real PBFT blockchain consensus, real token issuance, reported in a real pilot. It falls short because its reported 92\% ``fraud detection rate'' discloses no attack methodology and is, as reported, unfalsifiable; the paper never once runs FGSM, PGD, a patch attack, or any of the 24 techniques catalogued in Section~\ref{ssec:evasion} against its own U-Net/ResNet-50 classifier, so its claimed robustness is asserted, not demonstrated.
+\item \textbf{Trust-Aware Environmental State Consensus \cite{ref60}} contributes the review's sharpest conceptual tool~--- the formal separation of cryptographic ``data integrity'' from physical ``truth''~--- and a real hardware-validated TEE-plus-Byzantine-aggregation pipeline. It falls short on domain and threat model: its adversary arbitrarily falsifies a greenhouse sensor reading; it never confronts a crafted, imperceptible perturbation of satellite imagery, and its ``sensing'' is a single IoT probe, not a deep-learning perception model with its own attack surface.
+\item \textbf{The hybrid IoT-Hadoop-blockchain MRV architecture \cite{ref95}}, together with \textbf{A Decentralized Blue-Carbon MRV System \cite{ref94}} for the economics/tokenization half, come closest to the target framework's carbon-specific ambitions. The former explicitly concedes ``coordinated manipulation prior to anchoring remains possible,'' the most self-aware statement of the residual risk anywhere in the corpus; the latter has a real ML estimator (SVR, $R^2\approx$0.91), a real on-chain buffer pool, and gasless meta-transactions. Neither subjects its estimator to adversarial testing, and neither implements a genuinely Byzantine multi-agent verifier consensus~--- \cite{ref95}'s DASM rotates authority by credit score among enterprises and verifiers, not by measured model diversity or correlation among sensing agents.
+\end{itemize}
+
+None of these four papers is treated here as ``already solving'' the intersection. Per the council's own explicit caution, they are the frontier, not an existence proof, and this review's own line-by-line reading of every paper in Sections~\ref{ssec:evasion}--\ref{ssec:mas} corroborates that caution independently: not one paper anywhere in the corpus reports an attack-success rate denominated in fraudulently mintable tCO$_2$e or dollars rather than accuracy or mAP drop; not one Byzantine-consensus proof in Section~\ref{ssec:oracle} is conditioned on measured (as opposed to assumed) inter-agent correlation; and not one adversarial-robustness paper in Section~\ref{ssec:evasion} targets the continuous regression outputs~--- biomass, soil organic carbon, canopy height~--- that A Decentralized Blue-Carbon MRV System \cite{ref94} and CHMv2 \cite{ref105} show are precisely what determines token \emph{quantity}, as opposed to the classification/detection labels that 22 of Section~\ref{ssec:evasion}'s 24 papers actually attack.
+
+This is the specific, three-part gap the proposed \textbf{Zero-Trust Multi-Agent Oracle Framework} targets, and it is worth stating plainly what ``fills the gap'' means concretely against each of the three legs identified above. First, against the correlated-failure blind spot documented by SenFEED \cite{ref32}, ZONIA \cite{ref31}, and BIVO \cite{ref30} on one side and the ANM transfer-learning attack \cite{ref10} and the multimodal-fusion vulnerability study \cite{ref8} on the other, the framework replaces the independent-failure assumption underlying every cited BFT threshold with a correlated-failure-aware admission rule~--- requiring measured architectural/modality heterogeneity (optical, SAR, LiDAR agents built on demonstrably decorrelated backbones) as a precondition for counting toward quorum, rather than merely counting distinct node identities as SenFEED, ZONIA, and BIVO all do. Second, against the classification-only attack surface of Section~\ref{ssec:evasion} and the untested regression estimators of \cite{ref94} and \cite{ref105}, the framework targets the continuous biomass/AGB/SOC/canopy-height outputs directly, and reports attack outcomes in fraudulently mintable tCO$_2$e~--- the economically meaningful unit that \cite{ref77}, \cite{ref86}, and \cite{ref87} all show current market and academic literature lacks. Third, against the ``trust the signature, not the sensor'' limitation shared by every paper in Section~\ref{ssec:oracle}~--- including the otherwise rigorous cryptographic channel-security work of BCODT-LTSC \cite{ref34}, OracleTrust \cite{ref35}, and the multi-blockchain oracle formalization \cite{ref37}~--- the framework binds a certified-robustness radius (in the spirit of the randomized-smoothing/IBP techniques implicit in AME \cite{ref46} and the $1/\sqrt{N}$ ensemble proof \cite{ref47}, but applied to the RS perception layer rather than MARL communication) directly into the smart contract's minting precondition, turning ``verify the oracle node's signature'' into ``verify the robustness certificate''~--- the concrete missing cryptographic primitive that four of six council personas independently name as the single most load-bearing absent artifact in this literature.
+
+This positioning is deliberately conservative in one respect the council's Remote Sensing persona insists on preserving: digital gradient-based evasion is demonstrated, in Section~\ref{ssec:evasion}, to be devastating against benchmark classifiers, but documented real-world carbon-market fraud to date (the Verra/Guardian controversy referenced in \cite{ref79} and \cite{ref97}; the phantom-credit and double-registration cases referenced in \cite{ref76}, \cite{ref89}, and \cite{ref94}) has been overwhelmingly procedural rather than pixel-level. The framework's claim is therefore scoped precisely: it demonstrates that \emph{if} an attacker possesses the gradient-based or transfer-based capability catalogued in Section~\ref{ssec:evasion}~--- a capability this review's own corpus shows is realistic, well-documented, and in several cases (UAE-RS \cite{ref9}, ANM \cite{ref10}) requires no access to the deployed model at all~--- a correlated-failure-aware, regression-target-aware, certifiably-bound multi-agent oracle raises the attacker's required budget and correlation-breaking effort in a way no system in this corpus currently measures or proves. It does not claim to have solved procedural carbon fraud, additionality disputes, or registry governance, which remain, as the ReFi literature in Section~\ref{ssec:refi} documents at length, primarily institutional problems.
+
+Finally, in the interest of the same rigor the council's Skeptical Reviewer persona demands: this review's novelty claim rests on \emph{composition}, not \emph{awareness}. Every individual pillar~--- certified robustness (AME \cite{ref46}, the $1/\sqrt{N}$ proof \cite{ref47}), Byzantine consensus with quantified thresholds (SenFEED \cite{ref32}, ZONIA \cite{ref31}, BIVO \cite{ref30}), and cryptographically secured oracle transport (BCODT-LTSC \cite{ref34}, OracleTrust \cite{ref35}, the multiblockchain oracle formalization \cite{ref37})~--- has serious, citable, and in several cases empirically strong prior art in this corpus, and none of the claims in this section should be read as asserting these problems are unnamed. The claim is narrower and, per the same reading given by all six council personas independently, still open: no paper anywhere in this corpus proves or empirically demonstrates that these three compositions survive contact with each other under a joint attacker who may simultaneously exploit correlated sensing failure and verifier-committee correlation. A standing caveat applies to this claim as it does to the council's: 20 of the original 134 papers remain unextracted at the time of this review, and at least four of their titles~--- a blue-carbon dMRV framework with ML carbon estimation, a spatial-frequency transferable-attack paper for RS object recognition, a stochastic physical-digital-continuum feasibility study for decentralized environmental monitoring, and a trust-aware federated-learning paper under adversarial and heterogeneous settings~--- plausibly bear on this exact intersection closely enough that this positioning should be treated as provisional pending their review.
+
+
+\section{Methodology}
+\label{sec:method}
+
+This section presents the design of the \textbf{Zero-Trust Multi-Agent Oracle Framework (ZT-MAOF)}, a systems contribution intended to close the composed gap identified by the six-persona council review of the 114-paper corpus: the absence of any system that (a) subjects a remote-sensing perception layer to a stated, realistic adversarial threat model, (b) runs the resulting verdicts through a multi-agent consensus mechanism whose fault-tolerance proof is explicit about \emph{correlated} (transferability-induced) failure rather than only independent or intentionally colluding Byzantine behavior, and (c) binds the outcome to an on-chain minting decision via a verifiable robustness attestation rather than a bare node signature. Every subsection below traces back to a specific, named finding in the council's Research Gap / Innovation Vector analysis.
+
+\subsection{System Overview}
+\label{ssec:overview}
+
+ZT-MAOF is organized as a six-layer pipeline spanning off-chain perception/consensus and on-chain settlement. It deliberately separates \emph{sensing}, \emph{adversarial stress-testing}, \emph{heterogeneous verification}, \emph{correlated-failure-aware consensus}, and \emph{cryptographic oracle binding} into independently auditable stages. Fig.~\ref{fig:pipeline} marks the off-chain/on-chain trust boundary explicitly, because that boundary is exactly where the council's ``oracle problem''~--- raised identically across all six personas~--- lives.
+
+Two design choices here map directly onto the council's convergent findings. First, L2's committee is partitioned into \textbf{correlation clusters}, not just individual models, because the Adversarial ML, Remote Sensing, Blockchain Oracle, and Multi-Agent Systems personas independently identified that nominally independent verifier nodes sharing a pretrained backbone (or a satellite provider) collapse to a single point of failure under transferable perturbations. Second, the trust boundary is drawn \emph{after} a cryptographically-bound attestation (L4) rather than after a raw model output, because four personas separately named ``no verifiable/attestable proof that a robustness property was actually satisfied before minting'' as the single most load-bearing missing artifact.
+
+\subsection{Data Ingestion: The EuroSAT Substrate}
+\label{ssec:data}
+
+\textbf{Dataset.} We use EuroSAT (Sentinel-2, 13 spectral bands, $64\times64$ px tiles at 10 m/px, 10 land-cover classes, 27,000 labeled tiles) and its companion EuroSAT-SAR release (co-registered Sentinel-1 GRD, VV/VH polarization) as a controlled, open, and fully reproducible stand-in for a real digital-MRV (dMRV) satellite pipeline. The ten EuroSAT classes are: AnnualCrop, Forest, HerbaceousVegetation, Highway, Industrial, Pasture, PermanentCrop, Residential, River, SeaLake.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.25}
+\caption{EuroSAT Classes Partitioned by Carbon-MRV Relevance}
+\label{tab:tiers}
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.5cm}
+                 >{\raggedright\arraybackslash}p{2.3cm}
+                 >{\raggedright\arraybackslash}p{3.5cm}@{}}
+\toprule
+\textbf{Tier} & \textbf{Classes} & \textbf{Carbon-MRV role}\\
+\midrule
+High-stock\newline\emph{(spoof target)} &
+Forest, PermanentCrop &
+Stand-in for REDD+/afforestation ``compliant'' classes that credit issuance
+depends on\\
+\addlinespace[3pt]
+Transitional\newline\emph{(spoof origin)} &
+HerbaceousVegetation, Pasture &
+Stand-in for degraded or regenerating land whose classification determines
+additionality\\
+\addlinespace[3pt]
+Baseline / non-forest\newline\emph{(negative control)} &
+AnnualCrop, Industrial, Residential, Highway, River, SeaLake &
+Ground truth for ``no credit'' land use; used to construct green-spoofing pairs\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For carbon-MRV purposes we partition these into three tiers by carbon relevance, as set out in Table~\ref{tab:tiers}.
+
+\textbf{Preprocessing.} Tiles are min--max scaled per band to $[0,1]$ using band-wise statistics computed on the training split only, to avoid test-set leakage. We keep the full 13-band Sentinel-2 tensor for the multispectral agents rather than collapsing to an RGB composite, specifically so that band-focused attacks (below) stay representable; a false-color RGB rendering is generated separately, only for the human-auditable dispute-resolution interface, never for a verifier agent's decision path. Tiles split 70/15/15 (train/val/test), stratified by class, across five random seeds for statistical reporting. For the SAR agent, EuroSAT-SAR tiles are co-registered to the same geographic footprints where available. Where no matched SAR tile exists, we synthesize a coarse SAR-physics proxy~--- speckle-noise injection plus a backscatter-intensity transform calibrated to Sentinel-1 statistics~--- so that Cluster C5 in Fig.~\ref{fig:pipeline} always has a non-optical member. This operationalizes the ``sensor-physics-diverse consensus'' the Remote Sensing persona flagged as untested, since existing ensembles diversify only architecture within a single modality.
+
+\textbf{Continuous regression proxy label.} EuroSAT provides only discrete land-cover labels. The council's central, four-persona-endorsed gap is that no adversarial-robustness work targets the \emph{continuous} regression outputs (AGB/SOC/canopy-height) that actually set token quantity~--- discrete labels alone cannot exercise that surface. To make the regression attack path testable without fabricating ground-truth biomass data, we construct a synthetic \textbf{Canopy Density Index (CDI)} proxy label per tile, following standard NDVI--biomass allometric-proxy practice in the remote-sensing literature: $\mathrm{CDI} = \mathrm{clip}(\mathrm{NDVI},0,1) \times \beta(\text{class}) + \epsilon$, where NDVI is computed from the red (B04) and near-infrared (B08) bands, $\beta(\text{class})$ is a class-conditional biomass coefficient set to plausible tC/ha ranges (Forest $\approx$ 250, PermanentCrop $\approx$ 80, Pasture $\approx$ 40, HerbaceousVegetation $\approx$ 60, all other classes $\approx$ 5), and $\epsilon$ is heteroscedastic Gaussian noise scaled to canopy heterogeneity within the class. CDI then converts to tCO$_2$e/ha via the standard 3.67 C$\rightarrow$CO$_2$ mass ratio. We label this construction explicitly as a \emph{proxy}, not ground truth, and flag the limitation again in the Evaluation Plan.
+
+\textbf{Why EuroSAT is a reasonable proxy.} EuroSAT is not a carbon-MRV product. The Remote Sensing persona's caveat~--- that documented real-world carbon-market fraud to date has been overwhelmingly procedural (phantom credits, non-additionality, double registration) rather than pixel-level evasion~--- is taken seriously here, not dismissed. Three reasons, each supported by the council's own convergent findings, justify using it anyway. First, it is Sentinel-2-derived, 13-band, and land-cover-labeled, making it structurally the closest open, fully-reproducible benchmark to the imagery a real dMRV pipeline consumes~--- and it is the dataset on which the corpus's own most directly on-point green-spoofing evidence was already produced: band-focused FGSM \cite{ref5}, accuracy collapsing from 96.7\% to as low as 54--80\% under attack \cite{ref5,ref13}. Second, no paper in the 114-paper corpus formally composes \emph{any} remote-sensing model~--- real or proxy~--- with a correlated-failure-aware consensus protocol and an on-chain minting precondition, so the marginal scientific contribution of this framework is the \emph{composition}, not the fidelity of any one dataset; EuroSAT lets that composition be built, tested, and released as an open benchmark today. Third, using a synthetic, disclosed regression proxy (CDI) rather than a fabricated real-world biomass claim keeps the quantity-inflation experiments honest about what they are and are not evidence of. We do not claim that EuroSAT-FGSM attack rates represent the dominant real-world fraud vector. We do claim that the framework generalizes, by construction, to any Sentinel-2/Planet/Maxar-fed classification-plus-regression dMRV model once one is substituted in~--- which is the artifact the council found missing.
+
+\subsection{Adversarial Noise Injection (FGSM)}
+\label{ssec:attack}
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily,
+  bx/.style={rectangle, rounded corners=2pt, draw=ztnavy, line width=0.6pt,
+             fill=ztsky, text width=2.9cm, align=center, inner sep=3.5pt, font=\tiny},
+  op/.style={rectangle, rounded corners=2pt, draw=ztpurple, line width=0.7pt,
+             fill=ztpurple!8, text width=4.5cm, align=center, inner sep=3.5pt, font=\tiny},
+  gs/.style={rectangle, rounded corners=2pt, draw=ztred!70!black, line width=0.7pt,
+             fill=ztlred, text width=3.9cm, align=left, inner sep=3.5pt, font=\tiny},
+  qi/.style={rectangle, rounded corners=2pt, draw=ztamber!85!black, line width=0.7pt,
+             fill=ztlamber, text width=3.9cm, align=left, inner sep=3.5pt, font=\tiny},
+  fm/.style={rectangle, rounded corners=2pt, draw=ztgray, densely dashed,
+             line width=0.6pt, fill=ztlgray, text width=8.5cm, align=center,
+             inner sep=4pt, font=\tiny},
+  ar/.style={-{Latex[length=2.1mm,width=1.6mm]}, draw=ztnavy, line width=0.7pt}]
+
+\node[bx] (tile) at (0,0)
+  {\textbf{Clean tile} $x$\\13-band Sentinel-2\\true class $y$, true CDI $c$};
+\node[op] (grad) at (4.35,0)
+  {\textbf{One FGSM step}\\
+   $x_{\mathrm{adv}} = \mathrm{clip}\big(x + \varepsilon\,\mathrm{sign}(\nabla_x\mathcal{L}),0,1\big)$\\
+   \emph{only the loss $\mathcal{L}$ differs between objectives}};
+
+\node[gs] (gsb) at (0.15,-2.05)
+  {\textbf{Objective 1 --- green-spoofing}\\
+   $\mathcal{L}=\mathcal{L}_{\mathrm{cls}}(\theta,x,y_{\mathrm{target}})$\\
+   Baseline / non-forest tile $\rightarrow$ High-stock class\\
+   \textcolor{ztred!70!black}{fabricates the \emph{classification}}};
+\node[qi] (qib) at (4.85,-2.05)
+  {\textbf{Objective 2 --- quantity-inflation}\\
+   $\mathcal{L}_{\mathrm{reg}} = -\hat{y}_{\mathrm{CDI}}(x)$ (gradient \emph{ascent})\\
+   s.t.\ \textbf{class-invariance}: reject if the label flips\\
+   \textcolor{ztamber!65!black}{fabricates the \emph{quantity}}};
+
+\node[fm] (out) at (2.5,-3.9)
+  {Both objectives are scored in one shared unit --- \textbf{Fraudulently Mintable
+   Value} ---\\
+   $\mathrm{FMV}=\sum_t \max\!\big(0,\hat{C}_{\mathrm{adv}}(t)-\hat{C}_{\mathrm{true}}(t)\big)\,A(t)\,p$,
+   re-measured after \emph{each} defense layer};
+
+\draw[ar] (tile) -- (grad);
+\draw[ar, draw=ztred!70!black]   (grad.south) -- ++(0,-0.45) -| (gsb.north);
+\draw[ar, draw=ztamber!85!black] (grad.south) -- ++(0,-0.45) -| (qib.north);
+\draw[ar, draw=ztgray] (gsb.south) -- ++(0,-0.30) -| ([xshift=-2cm]out.north);
+\draw[ar, draw=ztgray] (qib.south) -- ++(0,-0.30) -| ([xshift=2cm]out.north);
+\end{tikzpicture}}
+\caption{The two attacker objectives derived from a single perturbation step. The
+classification-invariance constraint on Objective~2 is what keeps the two families
+measurably distinct --- and is also why a classification-only defense never
+inspects the channel that actually sets token quantity.}
+\label{fig:threat}
+\end{figure}
+
+\textbf{Threat model.} We instantiate two attacker objectives directly grounded in the council's naming of the threat, both of them derived from a single perturbation step as shown in Fig.~\ref{fig:threat}:
+
+\begin{enumerate}[leftmargin=*, topsep=3pt, itemsep=3pt]
+\item \textbf{Green-spoofing (classification-level).} An attacker perturbs a tile whose true class is a Baseline/non-forest tier class (e.g., recently cleared land correctly imaged as AnnualCrop/HerbaceousVegetation) so that the verifier committee classifies it as a High-stock tier class (Forest/PermanentCrop), fabricating an afforestation or avoided-deforestation claim. The inverse direction~--- masking active clearance so a Forest tile continues to register as Forest~--- is modeled symmetrically, as a targeted attack toward the \emph{same}-class label under a perturbed, partially-cleared image.
+\item \textbf{Quantity-inflation (regression-level).} An attacker perturbs a tile \emph{without changing its predicted class at all}~--- evading any classification-only defense~--- to push the CDI regression head's output upward, inflating the tCO$_2$e estimate for a plot whose land-cover label is left correctly unchanged. This is exactly the attack surface the Adversarial ML, Remote Sensing, ReFi, and Skeptical-reviewer personas all separately flagged as entirely unstudied, and it is structurally cheaper for a real attacker than flipping a discrete label.
+\end{enumerate}
+
+\textbf{FGSM formulation.} For a differentiable agent with parameters $\theta$, loss $\mathcal{L}$, input tile $x$ (normalized to $[0,1]$ per band), and label $y$ (class label for green-spoofing, or a sign-selected regression target for quantity-inflation), the single-step attack is:
+
+\begin{equation}
+x_{\mathrm{adv}} \;=\; \mathrm{clip}\!\Big(x + \varepsilon \cdot
+\mathrm{sign}\big(\nabla_{\!x}\,\mathcal{L}(\theta, x, y)\big),\, 0,\, 1\Big)
+\label{eq:fgsm}
+\end{equation}
+
+The budget $\varepsilon$ is swept over an $L_\infty$ grid $\varepsilon \in \{0.01,\, 0.03,\, 0.05,\, 0.07,\, 0.10,\, 0.15\}$ ($\approx \{2.5,\, 7.7,\, 12.8,\, 17.9,\, 25.5,\, 38.3\}$ in 8-bit terms), consistent with the perturbation ranges the corpus's own on-point evidence already uses~--- e.g., $\varepsilon = 0.04$ in the black-box ensemble-surrogate study \cite{ref14}, and multi-epsilon sweeps in the band-focused FGSM \cite{ref5} and DenseNet-collapse \cite{ref13} studies. For the quantity-inflation objective, $\mathcal{L}$ is replaced with a signed regression loss $\mathcal{L}_{\mathrm{reg}} = -\hat{y}_{\mathrm{CDI}}(x)$, i.e.\ gradient ascent on the predicted CDI, subject to a \textbf{classification-invariance constraint}: the attack is rejected from the ``successful quantity-inflation'' set if it also flips the predicted class, which keeps the two attack families measurably distinct. Four variants extend this baseline. (a) \textbf{Iterative FGSM/PGD-20} serves as a stronger white-box baseline. (b) A \textbf{band-focused variant} perturbs only a single one of the 13 Sentinel-2 bands, holding the other 12 clean~--- replicating the corpus's demonstrated finding that Blue/Green (B02/B03) are disproportionately vulnerable while Red-Edge-2/SWIR2 (B06/B12) are comparatively robust \cite{ref5}, and exploiting this to build perturbations invisible in the standard true/false-color composite a human auditor would review. (c) A \textbf{black-box surrogate-transfer variant} crafts the perturbation on a held-out surrogate architecture and evaluates transfer onto each committee agent, testing the transferability assumption directly rather than only under white-box access. (d) An \textbf{adaptive, voting-rule-aware variant} (described in the next subsection) optimizes jointly against the known cluster-quorum rule rather than against a single victim model~--- since the aggregation logic of a smart-contract oracle is public (Kerckhoffs's principle), this is a scenario the Multi-Agent Systems persona flagged as untested.
+
+\textbf{Measuring attack success.} Following the single most repeated, all-six-persona-endorsed gap~--- that attack success must be denominated in fraudulently mintable value, not accuracy drop~--- every attack condition is reported in three parallel units:
+
+\begin{itemize}[leftmargin=*, topsep=3pt, itemsep=3pt]
+\item \emph{Model-centric}: top-1 accuracy / F1 (classification) and RMSE / MAE in $\mathrm{tC}\cdot\mathrm{ha}^{-1}$ (regression), for comparability with prior corpus results.
+\item \emph{Carbon-centric}: mean and 95th-percentile overclaim in tCO$_2$e/ha for successful attacks.
+\item \emph{Value-centric}~--- the primary metric~--- \textbf{Fraudulently Mintable Value (FMV)}:
+\end{itemize}
+
+\begin{equation}
+\mathrm{FMV} \;=\; \sum_{t \,\in\, \mathcal{T}_{\mathrm{succ}}}
+\max\!\Big(0,\; \hat{C}_{\mathrm{adv}}(t) - \hat{C}_{\mathrm{true}}(t)\Big)
+\cdot A(t) \cdot p
+\label{eq:fmv}
+\end{equation}
+
+Here $\hat{C}$ is the estimated carbon stock (tCO$_2$e/ha) implied by the \emph{consensus} output, not any single agent; $A(t)$ is the nominal plot area associated with a tile (an illustrative 1 ha/tile convention, adjustable to real project geometries); and $p$ is the credit price, swept over $p \in \{\$5,\,\$15,\,\$30,\,\$50\}$/tCO$_2$e to span the range the ReFi persona identified as realistic for voluntary carbon markets. For classification-level green-spoofing, an analogous conversion applies a stand-in per-hectare issuance rate in the range typical of REDD+/avoided-deforestation methodologies (e.g., VM0007-class defaults)~--- explicitly flagged as illustrative, not a specific project's real issuance rate. FMV is computed \textbf{before and after} each layer of defense (single model $\rightarrow$ heterogeneous ensemble $\rightarrow$ CFA-BFT consensus $\rightarrow$ full VRA-gated smart contract), so every reported number is legible as ``how many dollars of fraud does this specific defense layer actually prevent.'' That is the Skeptical Reviewer's demand for a falsifiable, quantitative claim, answered directly rather than restated as awareness of the oracle problem.
+
+\subsection{Heterogeneous Multi-Agent Consensus}
+\label{ssec:consensus}
+
+\textbf{Core problem being addressed.} Every Byzantine fault-tolerance threshold cited in the corpus~--- SenFEED's $\lfloor (n-1)/3 \rfloor$ proof \cite{ref32}, BIVO's 36--64\% adversarial-tolerance range \cite{ref30}, ZONIA's 40\% malicious-node tolerance \cite{ref31}, Chainlink's aggregation-under-faulty-sources model \cite{ref25}, Swarm Oracle's 2/3-token quorum \cite{ref33}~--- is derived under an \textbf{independent-failure assumption}: each faulty node fails for its own, uncorrelated reason, whether bribery, hardware fault, or dishonesty. The council's most repeated substantive finding, named independently by five of six personas, is that adversarial transferability silently violates this assumption. A single transferable perturbation~--- as the corpus's own UAE-RS black-box attack \cite{ref9} and Adversarial Neuron Manipulation results \cite{ref10} demonstrate, degrading accuracy by up to 84\% purely via a shared public pretrained backbone~--- can simultaneously defeat multiple ``independent'' verifier agents at once, with zero node behaving dishonestly and zero identity corrupted. CFA-BFT exists to make that correlation \emph{measured}, not assumed away.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.2}
+\caption{Verifier Committee Composition ($N=7$ Agents, $K=5$ Clusters)}
+\label{tab:committee}
+\centering
+\footnotesize
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{3.3cm}
+                 >{\raggedright\arraybackslash}p{1.95cm}c@{}}
+\toprule
+\textbf{Agent} & \textbf{Architecture} & \textbf{Modality} & \textbf{Cluster}\\
+\midrule
+A1 & ResNet-50 (ImageNet-pretrained)       & Optical (13-band) & C1\\
+A2 & DenseNet-121 (ImageNet-pretrained)    & Optical (13-band) & C1\\
+A3 & EfficientNet-B0 (ImageNet-pretrained) & Optical (13-band) & C1\\
+A4 & ViT-B/16 (patch embedding, distinct pretraining corpus) & Optical (13-band) & C2\\
+A5 & MobileNetV3-Small (edge-trained from scratch, no shared backbone) &
+     Optical (13-band) & C3\\
+A6 & Rule-based NDVI/NDWI/BSI threshold classifier (non-differentiable) &
+     Optical, spectral indices & C4\\
+A7 & Compact CNN on Sentinel-1 VV/VH backscatter & SAR (radar) & C5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Committee composition.} The verifier committee has $N=7$ agents, listed in Table~\ref{tab:committee}.
+
+Clusters C1--C5 are not asserted a priori; they are the \emph{output} of an empirical \textbf{Correlated-Failure Audit}, run before any agent is admitted and re-run periodically thereafter; Fig.~\ref{fig:committee} shows the resulting collapse from $N=7$ raw agents to $K=5$ independent clusters.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily,
+  ag/.style={rectangle, rounded corners=1.5pt, draw=ztnavy, line width=0.5pt,
+             fill=ztsky, text width=3.0cm, align=left, inner sep=2.6pt, font=\tiny},
+  cl/.style={rectangle, rounded corners=2pt, line width=0.7pt,
+             text width=1.3cm, align=center, inner sep=3pt, font=\tiny,
+             minimum height=0.6cm},
+  lk/.style={-{Latex[length=1.7mm,width=1.3mm]}, draw=ztgray, line width=0.45pt}]
+
+\node[ag] (a1) at (0,0)      {\textbf{A1} ResNet-50 (ImageNet)};
+\node[ag] (a2) at (0,-0.60)  {\textbf{A2} DenseNet-121 (ImageNet)};
+\node[ag] (a3) at (0,-1.20)  {\textbf{A3} EfficientNet-B0 (ImageNet)};
+\node[ag] (a4) at (0,-1.92)  {\textbf{A4} ViT-B/16 (distinct corpus)};
+\node[ag] (a5) at (0,-2.64)  {\textbf{A5} MobileNetV3-S (scratch)};
+\node[ag] (a6) at (0,-3.36)  {\textbf{A6} NDVI/NDWI/BSI rules};
+\node[ag] (a7) at (0,-4.08)  {\textbf{A7} Sentinel-1 SAR CNN};
+
+\node[cl, draw=ztred!70!black,   fill=ztlred]   (k1) at (4.35,-0.60) {\textbf{C1}\\$|\mathcal{C}|=3$};
+\node[cl, draw=ztteal!75!black,  fill=ztsky]    (k2) at (4.35,-1.92) {\textbf{C2}\\$|\mathcal{C}|=1$};
+\node[cl, draw=ztteal!75!black,  fill=ztsky]    (k3) at (4.35,-2.64) {\textbf{C3}\\$|\mathcal{C}|=1$};
+\node[cl, draw=ztgreen!60!black, fill=ztlgreen] (k4) at (4.35,-3.36) {\textbf{C4}\\$|\mathcal{C}|=1$};
+\node[cl, draw=ztgreen!60!black, fill=ztlgreen] (k5) at (4.35,-4.08) {\textbf{C5}\\$|\mathcal{C}|=1$};
+
+\foreach \a/\k in {a1/k1,a2/k1,a3/k1,a4/k2,a5/k3,a6/k4,a7/k5}
+  \draw[lk] (\a.east) -- (\k.west);
+
+\node[align=center, font=\tiny\bfseries, text=ztpurple, text width=4.6cm] at (2.2,0.85)
+  {Correlated-Failure Audit\\
+   \normalfont measure $\rho_{ij}$, cluster on $1-\rho_{ij}$,
+   admit as independent iff $\rho \leq \tau = 0.35$};
+
+\node[rectangle, rounded corners=2pt, draw=ztnavy, line width=0.6pt, fill=white,
+      inner sep=4pt, font=\tiny, align=center, text width=6.4cm] (ei) at (1.9,-5.15)
+  {\textbf{EIVC} $= K = 5$ \; (raw $n = 7$) \quad
+   quorum $=\lceil 2K/3 \rceil = 4$-of-$5$ \emph{clusters}, not $5$-of-$7$ agents};
+\foreach \k in {k1,k2,k3,k4,k5} \draw[lk, draw=ztnavy] (\k.south) -- (ei.north);
+
+\node[anchor=north west, font=\tiny, text width=6.6cm, align=left] at (-1.6,-5.75)
+  {\textcolor{ztred!65!black}{C1 shares a public ImageNet backbone
+   $\Rightarrow \rho \gtrsim 0.6$: three agents, \emph{one} effective vote.}\;
+   \textcolor{ztgreen!45!black}{C5 has no optical gradient path
+   $\Rightarrow \rho \approx 0$.}};
+\end{tikzpicture}}
+\caption{The heterogeneous verifier committee: $N=7$ agents collapsed into $K=5$
+correlation clusters. Cluster membership is the \emph{output} of the empirical
+Correlated-Failure Audit, not an a-priori design assertion --- an agent whose
+measured pairwise transferability exceeds $\tau=0.35$ against an already-admitted
+member is placed inside that member's cluster rather than counted as an independent
+vote.}
+\label{fig:committee}
+\end{figure}
+
+\textbf{Correlated-Failure Audit and verifier-admission precondition.} On a held-out calibration set, we craft a white-box FGSM/PGD-20 perturbation against each agent $A_i$ individually and measure the fraction of those adversarial examples that also fool agent $A_j$, for every pair $(i,j)$~--- producing an $N\times N$ transferability matrix $\rho_{ij}$ of the form sketched in Fig.~\ref{fig:rho}. Average-linkage hierarchical clustering on the distance (1 $-\,\rho_{ij}$) yields the cluster assignment. C1's three ImageNet-pretrained CNNs are expected, consistent with the corpus's own Adversarial Neuron Manipulation findings \cite{ref10}, to show $\rho\,\gtrsim$ 0.6; cross-modality pairs such as any optical agent vs. A7 are expected to show $\rho\,\approx$ 0, since an $L_\infty$-bounded perturbation on Sentinel-2 reflectance has no defined mapping onto Sentinel-1 backscatter statistics. This operationalizes the ``proof of model heterogeneity'' primitive the Blockchain Oracle persona named as missing: \textbf{a candidate verifier agent is only admitted to the on-chain registry, and only receives signing/staking rights, if its measured pairwise correlation with every already-admitted agent is $\leq\,\tau$ = 0.35; agents exceeding $\tau$ against an existing member are placed inside that member's cluster rather than being rejected.} The committee's raw agent count $n$ and its number of independent clusters $K$ are therefore always kept visibly distinct. New public geospatial foundation models (e.g., Prithvi, Clay, SatMAE, Presto) can silently create new shared-backbone correlation over time, even among agents admitted independently~--- so the audit is re-run on a fixed cadence and upon any registry update, not once at deployment.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.93\columnwidth, height=6.3cm,
+  view={0}{90},
+  colormap name=ztheat,
+  colorbar, colorbar style={width=2.4mm, font=\tiny,
+      ylabel={$\rho_{ij}$}, ylabel style={font=\scriptsize}},
+  point meta min=0, point meta max=1,
+  xtick={0,1,2,3,4,5,6}, ytick={0,1,2,3,4,5,6},
+  xticklabels={A1,A2,A3,A4,A5,A6,A7},
+  yticklabels={A1,A2,A3,A4,A5,A6,A7},
+  x tick label style={font=\tiny}, y tick label style={font=\tiny},
+  xlabel={target agent $A_j$}, ylabel={source agent $A_i$},
+  label style={font=\scriptsize},
+  enlargelimits=false, axis on top,
+  nodes near coords={\pgfmathprintnumber[fixed, precision=2]{\pgfplotspointmeta}},
+  every node near coord/.append style={font=\tiny, text=black, anchor=center},
+  ]
+\addplot[matrix plot*, mesh/cols=7, point meta=explicit]
+  table[x=x,y=y,meta=rho] {
+x y rho
+0 0 1.00
+1 0 0.72
+2 0 0.66
+3 0 0.28
+4 0 0.19
+5 0 0.05
+6 0 0.02
+0 1 0.72
+1 1 1.00
+2 1 0.69
+3 1 0.26
+4 1 0.21
+5 1 0.04
+6 1 0.01
+0 2 0.66
+1 2 0.69
+2 2 1.00
+3 2 0.24
+4 2 0.18
+5 2 0.06
+6 2 0.02
+0 3 0.28
+1 3 0.26
+2 3 0.24
+3 3 1.00
+4 3 0.22
+5 3 0.05
+6 3 0.01
+0 4 0.19
+1 4 0.21
+2 4 0.18
+3 4 0.22
+4 4 1.00
+5 4 0.07
+6 4 0.02
+0 5 0.05
+1 5 0.04
+2 5 0.06
+3 5 0.05
+4 5 0.07
+5 5 1.00
+6 5 0.01
+0 6 0.02
+1 6 0.01
+2 6 0.02
+3 6 0.01
+4 6 0.02
+5 6 0.01
+6 6 1.00
+};
+\draw[ztred!70!black, line width=1.2pt]
+  (axis cs:-0.5,-0.5) rectangle (axis cs:2.5,2.5);
+\node[font=\tiny\bfseries, text=ztred!70!black, anchor=south west]
+  at (rel axis cs:0,1) {red block $=$ cluster C1, shared ImageNet backbone};
+\end{axis}
+\end{tikzpicture}
+\caption{Design-basis structure of the $N \times N$ transferability matrix
+$\rho_{ij}$ that the Correlated-Failure Audit is built to expose. The values shown
+are illustrative of the two regimes the surveyed evidence predicts --- intra-family
+$\rho \gtrsim 0.6$ among agents sharing a public pretrained backbone \cite{ref10},
+and $\rho \approx 0$ across sensing modalities, since an $L_\infty$-bounded
+perturbation of Sentinel-2 reflectance has no defined mapping onto Sentinel-1
+backscatter --- and are \emph{not} measured results. The boxed block is precisely
+the correlation that a raw node count mistakes for three independent votes.}
+\label{fig:rho}
+\end{figure}
+
+\textbf{Correlated-Failure-Adjusted quorum (CFA-BFT).} Standard BFT over $n=7$, $f=\lfloor (n-1)/3 \rfloor = 2$ would require a $5$-of-$7$ ($\approx 71\%$) raw supermajority. CFA-BFT instead computes an \textbf{Effective Independent Verifier Count (EIVC)} by collapsing each cluster to one representative vote weighted by $1/|\mathcal{C}|$~--- C1's three agents jointly contribute one effective vote, not three~--- giving $\mathrm{EIVC} = K = 5$ for the committee above. Three conditions must then hold:
+
+\begin{enumerate}[leftmargin=*, topsep=3pt, itemsep=3pt]
+\item a correlation-adjusted weighted supermajority of $\geq$ 2/3 of total voting weight, where each cluster's weight is capped at $\lfloor n/K \rfloor$ so no single correlated cluster can, by construction, supply more than its proportional share of quorum; \textbf{and}
+\item representation and agreement from at least $\lceil 2K/3 \rceil = 4$-of-$5$ independent clusters, not merely $5$-of-$7$ raw agents~--- so an attacker who fools all of Cluster C1 via one transferable perturbation has flipped only 1 of 5 cluster-votes, not 3 of 7 raw votes, closing exactly the gap the corpus's own BFT proofs silently leave open; \textbf{and}
+\item a benign-shift disambiguation check: inter-agent disagreement is compared against a null distribution calibrated on a benign-nuisance set (Gaussian blur, brightness/contrast jitter approximating BRDF/atmospheric variation, synthetic cloud-shadow occlusion, seasonal NDVI perturbation), not a clean set. Only disagreement exceeding the null distribution's 95th percentile is flagged as ``possible adversarial'' and routed to dispute resolution~--- directly addressing the Skeptical Reviewer's gap that no mechanism lets multi-agent RS verifiers distinguish genuine domain shift from attack.
+\end{enumerate}
+
+Formally, write $\mathcal{C}(i)$ for the cluster containing
+agent $i$, $v_k$ for cluster $k$'s collapsed vote, $v^\star$ for the candidate
+consensus verdict and $\mathbf{1}[\cdot]$ for the indicator function. The
+cluster-collapse and the two counting conditions are then
+%
+\begin{align}
+\mathrm{EIVC} \;=\; K, \qquad w_i \;&=\; \frac{1}{|\mathcal{C}(i)|},
+  \label{eq:eivc}\\[2pt]
+W_k \;&=\; \min\!\Big(\!\!\sum_{i \in \mathcal{C}_k}\!\! w_i,\;
+  \big\lfloor n/K \big\rfloor \Big), \label{eq:weight}\\[2pt]
+\frac{\sum_{k} W_k \, \mathbf{1}[v_k = v^\star]}{\sum_{k} W_k} \;&\geq\;
+  \tfrac{2}{3}, \label{eq:quorum}\\[2pt]
+\big|\{\,k : v_k = v^\star\,\}\big| \;&\geq\;
+  \big\lceil \tfrac{2K}{3} \big\rceil \;=\; 4 . \label{eq:diversity}
+\end{align}
+%
+A perturbation that defeats an entire cluster therefore costs the attacker exactly
+one cluster vote, whatever that cluster's raw membership.
+
+Any agent's certified-robustness radius (Section~\ref{ssec:binding}) comes from randomized smoothing: $M = 1{,}000$ Gaussian noise draws at $\sigma = 0.25$ are added to the input, the agent's plurality class is estimated, and a Clopper--Pearson lower confidence bound on the top-class probability yields a certified $L_2$ radius. The \textbf{composed robustness property} the framework targets~--- to be empirically validated in the Evaluation Plan, not asserted as a closed-form theorem~--- is this: \emph{if every agent contributing to a satisfied 4-of-5 cluster quorum has a certified radius $r_i \geq \|\delta\|_2$ for the actual attack norm, the consensus output for those clusters provably cannot be flipped by that attack}. That gives the framework's target end-to-end statement the same shape the Adversarial ML persona specified: ``no perturbation of bounded norm, combined with correlated failure across fewer than the required number of clusters, can flip the minting decision.''
+%
+\begin{equation}
+r_i \;=\; \sigma \cdot \Phi^{-1}\!\big(\underline{p}_A\big)
+\label{eq:radius}
+\end{equation}
+
+\subsection{Smart-Contract Oracle Binding}
+\label{ssec:binding}
+
+\textbf{Verifiable Robustness Attestation (VRA).} Each verifier agent $A_i$, after producing its verdict, signs a structured attestation payload rather than a bare classification result:
+
+The payload schema is given in Table~\ref{tab:vra}, which lists each field alongside the reason it sits inside the signature rather than beside it; Fig.~\ref{fig:vra} shows the same payload flowing through aggregation into the on-chain precondition gates.
+
+The model\_id/weights\_hash field exists specifically because the Blockchain Oracle persona flagged that existing cryptographic oracle-security mechanisms (BCODT-LTSC \cite{ref34}, OracleTrust \cite{ref35}, SDOA \cite{ref36}) are \emph{content-blind}: they secure who sent data, not whether a correctly-signed node actually ran the claimed defense pipeline rather than a cheap substitute. Binding the weights hash into the signed payload~--- optionally extended to a zkML proof-of-inference commitment in a hardened deployment~--- closes that gap: a verifier has no way to claim it ran the certified pipeline while actually running an unaudited model.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.15}
+\caption{Verifiable Robustness Attestation Payload, Signed Per Agent}
+\label{tab:vra}
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash\scriptsize\ttfamily}p{2.35cm}
+                 >{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+\textnormal{\rmfamily\footnotesize\textbf{Field}} &
+\footnotesize\textbf{Why it sits inside the signature}\\
+\midrule
+agent\_id,\newline cluster\_id,\newline admission\_\newline credential\_hash &
+Binds the vote to a registry entry \emph{and} to the cluster the
+Correlated-Failure Audit assigned, so cluster diversity becomes checkable
+on-chain\\
+\addlinespace[3pt]
+model\_id,\newline weights\_hash &
+Binds \emph{which} model actually ran. Existing cryptographic oracle schemes
+\cite{ref34,ref35,ref36} are content-blind: they secure who sent the data, not
+whether a correctly signed node ran the claimed defense pipeline rather than a
+cheap substitute\\
+\addlinespace[3pt]
+image\_\newline content\_hash &
+Anti-substitution commitment over the raw 13-band tensor\\
+\addlinespace[3pt]
+predicted\_class,\newline predicted\_CDI,\newline confidence &
+Carries the class \emph{and} the quantity, so the contract can cross-check one
+against the other\\
+\addlinespace[3pt]
+certified\_\newline radius\_r\_i,\newline smoothing\_params &
+Makes the randomized-smoothing certificate, and the parameters under which it was
+computed, auditable rather than asserted\\
+\addlinespace[3pt]
+revisit\_\newline epoch\_id,\newline satellite\_\newline pass\_id,\newline
+timestamp &
+Freshness and anti-replay binding, sized to Sentinel-2's ${\sim}5$-day revisit
+cadence \cite{ref37}\\
+\addlinespace[3pt]
+partial\_\newline signature &
+A $t$-of-$n$ threshold-BLS share, aggregated so the contract performs one pairing
+check rather than $N$ signature checks\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Aggregation and on-chain binding.} Once the CFA-BFT quorum condition (Section~\ref{ssec:consensus}) is satisfied off-chain, the $t = 4$-of-$5$-cluster-equivalent partial BLS signatures combine into a single aggregate signature over a canonical VRA record: \{consensus\_class, consensus\_CDI, min($r_i$) among quorum-contributing agents, cluster\_diversity\_count, freshness\_epoch, image\_content\_hash\}. This follows the threshold-signcryption pattern the corpus already shows is feasible (lattice-based BCODT-LTSC \cite{ref34}; ZONIA's VRF-committee design \cite{ref31}), and gives the on-chain contract a single, cheap pairing-check verification rather than $N$ separate signature checks.
+
+\begin{figure*}[!t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily,
+  pay/.style={rectangle, rounded corners=2pt, draw=ztamber!85!black, line width=0.7pt,
+              fill=ztlamber, text width=5.1cm, align=left, inner sep=4pt, font=\tiny},
+  agg/.style={rectangle, rounded corners=2pt, draw=ztpurple, line width=0.8pt,
+              fill=ztpurple!8, text width=5.1cm, align=center, inner sep=4pt, font=\tiny},
+  gate/.style={rectangle, rounded corners=2pt, draw=ztnavy, line width=0.6pt,
+               fill=ztsky, text width=5.3cm, align=left, inner sep=3.4pt, font=\tiny},
+  ok/.style={rectangle, rounded corners=2pt, draw=ztgreen!55!black, line width=0.8pt,
+             fill=ztlgreen, text width=3.6cm, align=center, inner sep=4pt, font=\tiny},
+  bad/.style={rectangle, rounded corners=2pt, draw=ztred!70!black, line width=0.8pt,
+              fill=ztlred, text width=3.6cm, align=center, inner sep=4pt, font=\tiny},
+  sl/.style={rectangle, rounded corners=2pt, draw=ztgray, line width=0.7pt,
+             fill=ztlgray, text width=3.6cm, align=center, inner sep=4pt, font=\tiny},
+  ar/.style={-{Latex[length=2.3mm,width=1.8mm]}, draw=ztnavy, line width=0.7pt}]
+
+\node[pay] (p) at (0,0)
+ {\textbf{L4a \; Per-agent VRA payload}\\ \emph{signed structure, not a bare label}\\[2pt]
+  \texttt{agent\_id, cluster\_id,}\\
+  \texttt{admission\_credential\_hash}\\
+  \texttt{model\_id, weights\_hash}
+    \textcolor{ztamber!60!black}{$\leftarrow$ binds \emph{which} model ran}\\
+  \texttt{image\_content\_hash}
+    \textcolor{ztamber!60!black}{$\leftarrow$ anti-substitution}\\
+  \texttt{predicted\_class, predicted\_CDI,}\\
+  \texttt{confidence, certified\_radius\_r\_i}\\
+  \texttt{smoothing\_params:\{sigma,M,alpha\}}\\
+  \texttt{revisit\_epoch\_id, satellite\_pass\_id,}\\
+  \texttt{timestamp, partial\_signature}
+    \textcolor{ztamber!60!black}{$\leftarrow$ $t$-of-$n$ BLS share}};
+
+\node[agg] (a) at (6.9,0)
+ {\textbf{L4b \; Threshold-BLS aggregation} (off-chain)\\[2pt]
+  $t = 4$-of-$5$ cluster-equivalent shares combine into \emph{one} aggregate
+  signature over the canonical record\\[2pt]
+  $\{$\texttt{consensus\_class}, \texttt{consensus\_CDI}, $\min_i r_i$,
+  \texttt{cluster\_diversity\_count}, \texttt{freshness\_epoch},
+  \texttt{image\_content\_hash}$\}$\\[2pt]
+  \textcolor{ztpurple}{one pairing check on-chain, not $N$ signature checks}};
+
+\node[gate] (g1) at (14.0, 2.05) {\textbf{G1} aggregate signature verifies against
+  \texttt{VerifierRegistry} for the claimed $(t,n,\text{cluster})$ configuration};
+\node[gate] (g2) at (14.0, 1.10) {\textbf{G2} \texttt{cluster\_diversity\_count}
+  $\geq 4$-of-$5$ independent clusters};
+\node[gate] (g3) at (14.0, 0.15) {\textbf{G3} $\min_i r_i \geq
+  r_{\min}(\varepsilon_{\mathrm{assumed}})$
+  \textcolor{ztnavy}{\emph{--- certified radius as an on-chain precondition}}};
+\node[gate] (g4) at (14.0,-0.95) {\textbf{G4} \texttt{timestamp} within
+  $\Delta t_{\max}$, keyed to \texttt{revisit\_epoch\_id} and
+  \texttt{satellite\_pass\_id} (anti-replay, anti-staleness)};
+\node[gate] (g5) at (14.0,-2.05) {\textbf{G5} \texttt{consensus\_CDI} inside the
+  plausible band for \texttt{consensus\_class}
+  \textcolor{ztnavy}{\emph{--- the cross-check on quantity-inflation}}};
+
+\node[font=\tiny\bfseries, text=ztgreen!40!black, anchor=south] at (14.0,2.75)
+  {L5 \; \texttt{mint()} PRECONDITION GATES};
+
+\node[ok]  (mint)  at (5.6,-4.15) {\textbf{all gates pass}\\
+  \texttt{CarbonCreditToken.mint()}};
+\node[bad] (dis)   at (10.2,-4.15) {\textbf{any gate fails}\\
+  \texttt{DisputeResolution} --- staked-juror challenge game,
+  \emph{not} a hard revert};
+\node[sl]  (slash) at (14.8,-4.15) {attestation later shown fraudulent
+  $\Rightarrow$ bond slashed into the project buffer pool};
+
+\draw[ar] (p) -- (a);
+\draw[ar] (a.east) -- ++(0.5,0) coordinate (h);
+\foreach \g in {g1,g2,g3,g4,g5} \draw[ar] (h) |- (\g.west);
+\draw[ar, draw=ztgreen!50!black] (g5.south) -- ++(0,-0.55) -| (mint.north);
+\draw[ar, draw=ztred!65!black]   (g5.south) -- ++(0,-0.55) -| (dis.north);
+\draw[ar, draw=ztgray] (dis) -- (slash);
+\end{tikzpicture}}
+\caption{The VRA-gated minting flow spanning L4 and L5. Two properties distinguish
+it from the signature-checking patterns in the surveyed oracle literature: the
+signed payload binds a \emph{weights hash}, so a verifier cannot claim to have run
+the certified pipeline while actually running a cheap substitute; and gate G3 makes
+a certified-robustness radius an explicit, checkable smart-contract precondition
+rather than an off-chain claim. Failure routes to arbitration rather than
+reverting, so benign domain shift is not silently misclassified as fraud.}
+\label{fig:vra}
+\end{figure*}
+
+\textbf{Minting precondition.} A mint() function on the carbon-credit token contract accepts a submitted VRA only if all of the following hold:
+
+\begin{enumerate}[leftmargin=*, topsep=3pt, itemsep=3pt]
+\item the aggregate signature verifies against the on-chain VerifierRegistry's current public-key set for the claimed (t, n, cluster) configuration;
+\item cluster\_diversity\_count $\geq$ 4-of-5;
+\item min($r_i$) $\geq\,r_{\min}$($\varepsilon_{\mathrm{assumed}}$)~--- i.e., the weakest certified radius among quorum-contributing agents must still cover the attacker $L_\infty/L_2$ budget the deployment is designed to resist, making the certified-robustness bound an explicit, on-chain, checkable smart-contract precondition rather than an off-chain claim (the exact primitive four personas separately named as the missing artifact connecting certified-defense literature to on-chain trust);
+\item timestamp is within $\Delta t_{\max}$ of the current block, keyed to the claimed revisit\_epoch\_id and satellite\_pass\_id~--- an anti-replay/anti-staleness gate adapted from the corpus's formal oracle freshness treatment \cite{ref37}, sized to Sentinel-2's ${\sim}$5-day revisit cadence so that an attacker cannot mint against a stale, previously-attested image;
+\item consensus\_CDI falls within a plausible band conditioned on consensus\_class (e.g., a Forest classification paired with a CDI far below the class-typical range is flagged rather than silently minted), which is the concrete cross-check against the quantity-inflation attack family, since that attack is defined precisely to decouple class and quantity.
+\end{enumerate}
+
+If any condition fails, the contract does \textbf{not} hard-revert by default. Instead it routes the claim to a DisputeResolutionContract implementing a Kleros/TrueBit-style staked-juror challenge game~--- the Multi-Agent Systems persona specifically flagged that no formalized arbitration exists for adjudicating ``possible adversarial spoofing'' versus ``legitimate model disagreement,'' and a hard-revert-only design would misclassify every benign edge case (cloud cover, genuine domain shift) as a rejected claim. Agents whose signed attestation is later shown, through dispute resolution or retroactive re-analysis, to have been fraudulent forfeit their staked bond into the project's buffer pool. This ties the framework's economic security directly to its measured cluster-correlation parameters~--- the connection the ReFi persona identified as missing between adversarial-ML risk and actuarial buffer-pool sizing.
+
+\subsection{Evaluation Plan}
+\label{ssec:eval}
+
+The evaluation is structured so every experiment answers one of the specific, named gaps in the council analysis. Every headline number is reported in the fraud-denominated units defined above.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ieeebar,
+  width=1.0\columnwidth, height=5.5cm,
+  ylabel={Quorum share flipped by \emph{one}\\transferable perturbation (\%)},
+  ylabel style={font=\scriptsize, align=center},
+  symbolic x coords={raw,cfa}, xtick={raw,cfa},
+  xticklabels={{Standard BFT\\\tiny $5$-of-$7$ raw agents},
+               {CFA-BFT\\\tiny $4$-of-$5$ clusters}},
+  xticklabel style={align=center, font=\scriptsize},
+  ymin=0, ymax=54, ytick={0,10,20,30,40,50},
+  bar width=13mm,
+  nodes near coords, every node near coord/.append style={font=\scriptsize\bfseries},
+  point meta=explicit symbolic,
+]
+\addplot[fill=ztred!62, draw=ztred!35!black]     coordinates {(raw,42.9) [42.9\%]};
+\addplot[fill=ztgreen!62, draw=ztgreen!35!black] coordinates {(cfa,20.0) [20.0\%]};
+\draw[ztpurple, dashed, line width=0.9pt] (axis cs:raw,28.6) -- (axis cs:cfa,28.6);
+\node[anchor=south east, font=\tiny, text=ztpurple] at (axis cs:cfa,29.0)
+  {nominal tolerance $\lfloor (n{-}1)/3 \rfloor / n = 28.6\%$};
+\node[anchor=north, font=\tiny, text=ztred!60!black, align=center]
+  at (axis cs:raw,39.0) {3 of 7 raw votes\\\textbf{threshold breached}};
+\node[anchor=north, font=\tiny, text=ztgreen!40!black, align=center]
+  at (axis cs:cfa,17.6) {1 of 5 clusters\\\textbf{within tolerance}};
+\end{axis}
+\end{tikzpicture}
+\caption{Design-basis comparison of standard BFT and CFA-BFT under a single
+correlated (cluster-C1) attack. Because the three ImageNet-pretrained agents share
+a backbone, one transferable perturbation defeats three of seven \emph{raw} votes
+--- already exceeding the $f=2$ tolerance the quorum is proven under --- while
+flipping only one of five \emph{cluster} votes. The silent threshold violation on
+the left is the failure mode no Byzantine proof in the surveyed corpus is
+conditioned to catch.}
+\label{fig:bft}
+\end{figure}
+
+\textbf{1. Correlated-failure-aware consensus vs. standard BFT (Gap: independent- vs. correlated-failure assumption).} We report the empirical $N\times N$ transferability matrix $\rho_{ij}$, the resulting Effective Independent Verifier Count ($5$ vs.\ the raw $n = 7$), and~--- critically~--- the \textbf{minimum attacker budget required to flip the minting decision} under (a) standard 5-of-7 raw-majority BFT and (b) CFA-BFT's 4-of-5 cluster quorum. The expected result, reported as a falsifiable, quantified finding rather than an assumption: a single transferable perturbation crafted against Cluster C1 defeats 3 of 7 raw votes ($42.9\%$, exceeding the nominal $f = 2/7 \approx 28.6\%$ BFT tolerance in one shot) while flipping only 1 of 5 cluster votes under CFA-BFT (Fig.~\ref{fig:bft}). That gap is the exact silent threshold violation the Adversarial ML, Remote Sensing, Blockchain Oracle, and Multi-Agent Systems personas each independently predicted. We additionally re-run this comparison against the specific published thresholds of Swarm Oracle (2/3 token quorum) \cite{ref33}, SenFEED ($\lfloor (n-1)/3 \rfloor$) \cite{ref32}, BIVO (36--64\%) \cite{ref30}, and ZONIA (40\%) \cite{ref31} under the same correlated-attack condition, so that ``these thresholds don't survive correlated transferability'' becomes a quantified, reproducible claim rather than an assertion.
+
+\textbf{2. Regression-output robustness (Gap: quantity-inflation on continuous outputs, unstudied).} We report clean vs. attacked RMSE/MAE on the CDI proxy, per agent and per consensus, and the targeted maximum-inflation attack's mean/95th-percentile overestimation in tC/ha at each $\varepsilon$ in the sweep~--- with and without the classification-invariance constraint, and with and without the class/CDI consistency check at the smart-contract layer. This isolates exactly how much of the quantity-inflation attack surface each defense layer closes.
+
+\textbf{3. Fraud-denominated benchmark artifact (Gap: no carbon-fraud-denominated benchmark exists).} We release the perturbed-tile set, CDI proxy labels, per-agent verdict logs, CFA-BFT consensus logs, and minting/dispute outcomes as an open \textbf{EuroSAT Green-Spoofing \& Quantity-Inflation Benchmark (GS-QI Bench)}, with residual FMV reported at each defense layer and each price point (\$5/\$15/\$30/\$50 per tCO$_2$e); Fig.~\ref{fig:price} shows how the proof-of-concept\'s measured exposure scales across that band. This directly instantiates the missing artifact five of six personas named: a dataset pairing perturbed multi-temporal-style imagery with a smart-contract minting outcome.
+
+\textbf{4. On-chain attestation cost, latency, and effectiveness (Gap: no verifiable robustness attestation binds a minting decision).} On a local Anvil/Hardhat testnet (and, for realism, a public testnet such as Sepolia), we measure gas cost and latency for aggregate-BLS VRA verification vs. naïve N-of-N signature verification, end-to-end latency from tile ingestion to mint/dispute decision relative to Sentinel-2's revisit cadence, and~--- the central falsifiable claim of the framework~--- the residual FMV that survives the full pipeline (perception $\rightarrow$ CFA-BFT $\rightarrow$ VRA-gated mint) under every attack condition in (1)--(2), reported as: \emph{``no attacker with $L_\infty$ budget $\varepsilon\,\leq\,\varepsilon_{\mathrm{max}}$, exploiting correlated failure across fewer than 2 of 5 clusters, mints more than \$X / Y tCO$_2$e.''}
+
+\textbf{5. Adaptive, voting-rule-aware attacker (Gap: no adaptive evaluation against the specific fusion rule).} Since the aggregation logic is a public smart contract, we additionally evaluate an attacker who optimizes a single perturbation jointly against the known cluster-quorum rule, rather than independently per agent, testing whether cluster-aware weighting still holds under a Kerckhoffs's-principle-compliant adversary. This is the specific condition the Multi-Agent Systems persona flagged as untested.
+
+\textbf{6. Benign-shift disambiguation (Gap: no attack-vs-domain-shift disambiguation mechanism).} We report an ROC-style curve of true adversarial-detection rate vs. false-positive rate on the benign-nuisance calibration set (cloud-shadow, BRDF jitter, seasonal NDVI variation), validating that CFA-BFT's null-distribution-calibrated disagreement threshold does not systematically reject legitimate revisit-to-revisit variance.
+
+\textbf{7. Ablations.} Heterogeneous (5-cluster) vs. homogeneous (all-ImageNet-CNN) committee; with vs. without cluster-aware quorum weighting; optical-only vs. optical+SAR+rule-based committee~--- isolating the marginal FMV reduction attributable to architectural heterogeneity, modality heterogeneity, and correlation-aware weighting individually. All reported metrics use five random seeds with 95\% confidence intervals, and McNemar's test is used to assess whether consensus-level robustness improvements over the strongest single agent are statistically significant rather than incidental.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[font=\sffamily,
+  st/.style={rectangle, rounded corners=2pt, line width=0.7pt, text width=3.5cm,
+             align=left, inner sep=4.5pt, font=\tiny, minimum height=1.6cm},
+  ar/.style={-{Latex[length=2.4mm,width=1.9mm]}, draw=ztnavy, line width=1.0pt}]
+
+\node[st, draw=ztred!70!black, fill=ztlred] (s1) at (0,0)
+  {\textbf{D1 \; Single model}\\[2pt]No redundancy; the full white-box and
+   transfer surface is exposed.\\[3pt]
+   \textcolor{ztred!70!black}{\textbf{closes:} nothing}};
+\node[st, draw=ztamber!85!black, fill=ztlamber] (s2) at (4.35,0)
+  {\textbf{D2 \; Heterogeneous ensemble}\\[2pt]Architectural and preprocessing
+   diversity, quorum vote.\\[3pt]
+   \textcolor{ztamber!60!black}{\textbf{closes:} per-model white-box flips}};
+\node[st, draw=ztteal!75!black, fill=ztsky] (s3) at (8.7,0)
+  {\textbf{D3 \; CFA-BFT consensus}\\[2pt]Cluster collapse, EIVC, $4$-of-$5$
+   cluster quorum, benign-shift null distribution.\\[3pt]
+   \textcolor{ztteal!60!black}{\textbf{closes:} shared-backbone correlated flips}};
+\node[st, draw=ztgreen!55!black, fill=ztlgreen] (s4) at (13.05,0)
+  {\textbf{D4 \; VRA-gated \texttt{mint()}}\\[2pt]Aggregate signature $+$ cluster
+   diversity $+$ $\min_i r_i \geq r_{\min}$ $+$ freshness $+$ class/CDI band.\\[3pt]
+   \textcolor{ztgreen!40!black}{\textbf{closes:} uncertified, substituted and stale
+   claims}};
+
+\draw[ar] (s1) -- (s2); \draw[ar] (s2) -- (s3); \draw[ar] (s3) -- (s4);
+
+\foreach \s in {s1,s2,s3,s4}
+  \draw[{Latex[length=1.7mm]}-, ztpurple, line width=0.6pt, dashed]
+     (\s.south) -- ++(0,-0.6);
+\draw[ztpurple, line width=0.9pt] (-1.85,-1.55) -- (14.9,-1.55);
+\node[anchor=north, font=\tiny\bfseries, text=ztpurple, align=center] at (6.5,-1.65)
+  {FMV re-measured at every rung $\Rightarrow$ each layer's contribution is reported
+   in dollars and tCO$_2$e, not in accuracy points};
+\node[anchor=north west, font=\tiny, text=ztgray, align=left, text width=16.5cm]
+  at (-1.85,-2.35)
+  {\emph{Proof-of-concept coverage:} rungs D1--D2 are measured end-to-end on real
+   EuroSAT-MS imagery (\$1{,}002 and \$2{,}359 residual FMV at \$15/tCO$_2$e);
+   rungs D3--D4 are specified and instrumented, pending the full evaluation plan's
+   seven-agent committee, certified-robustness radii and on-chain gas measurements.};
+\end{tikzpicture}
+\caption{The defense ladder as a measurement instrument. Reporting Fraudulently
+Mintable Value \emph{before and after} each layer is what turns ``this framework is
+more robust'' into a falsifiable per-layer claim; it also makes explicit which
+rungs the present proof of concept actually exercises and which remain
+specification.}
+\label{fig:ladder}
+\end{figure*}
+
+Taken together, these experiments are designed to produce the specific class of result---and, as Fig.~\ref{fig:ladder} makes explicit, to attribute it rung by rung---the council's Skeptical Reviewer concluded does not yet exist anywhere in the 114-paper corpus: an end-to-end, falsifiable, dollar- and tCO$_2$e-denominated statement of residual fraud risk under a stated attacker budget, composed across all three legs~--- adversarially-tested perception, correlated-failure-aware consensus, and cryptographically-verifiable oracle binding~--- rather than a demonstration of any one leg in isolation.
+
+
+\section{Results}
+\label{sec:results}
+
+The full evaluation plan in the preceding section is written for the mature, production-scale version of ZT-MAOF~--- the seven-agent, five-cluster committee evaluated across an epsilon sweep with certified-robustness radii and on-chain gas measurements. What we report here is smaller and more honest: a proof-of-concept run of the same architecture's core mechanic~--- a heterogeneous committee voting under attack, with outcomes denominated in Fraudulently Mintable Value~--- executed end-to-end against real EuroSAT imagery rather than assumed as a design target.
+
+\subsection{Setup}
+\label{ssec:setup}
+
+A five-agent committee (Table~\ref{tab:poc}) was trained for a small number of epochs on 200 EuroSAT training tiles and evaluated on 100 held-out test tiles, all drawn from the real, downloaded EuroSAT-MS dataset rather than a synthetic stand-in. Each agent varies in architecture (channel width, depth, activation) and input preprocessing (identity, horizontal flip, Gaussian blur, channel jitter) rather than random seed alone, giving the committee the kind of shallow heterogeneity a real deployment would need to audit rather than assume. Consensus required agreement from at least two-thirds of the committee. Attacks were crafted with FGSM at $\varepsilon\,\approx$ 0.031 (8/255), the low end of the sweep specified in the Methodology.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.2}
+\caption{Proof-of-Concept Committee and Clean Accuracy}
+\label{tab:poc}
+\centering
+\footnotesize
+\begin{tabular}{@{}lllc@{}}
+\toprule
+\textbf{Agent} & \textbf{Architecture} & \textbf{Input transform} &
+\textbf{Clean acc.}\\
+\midrule
+\texttt{agent\_0} & 8-channel, 2-layer, ReLU  & identity        & $46\%$\\
+\texttt{agent\_1} & 16-channel, 3-layer, ReLU & horizontal flip & $41\%$\\
+\texttt{agent\_2} & 12-channel, 2-layer, GELU & $3\times3$ blur & $53\%$\\
+\texttt{agent\_3} & 20-channel, 3-layer, GELU & channel jitter  & $54\%$\\
+\texttt{agent\_4} & 10-channel, 2-layer, ReLU & identity        & $34\%$\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Committee consensus} ($2/3$ agreement rule)} & $30\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ieeebar,
+  width=1.0\columnwidth, height=5.0cm,
+  ylabel={Clean accuracy, 100 held-out tiles (\%)},
+  ylabel style={font=\scriptsize},
+  symbolic x coords={a0,a1,a2,a3,a4,cons}, xtick={a0,a1,a2,a3,a4,cons},
+  xticklabels={{\tiny agent\_0},{\tiny agent\_1},{\tiny agent\_2},{\tiny agent\_3},
+               {\tiny agent\_4},{\tiny\bfseries committee}},
+  ymin=0, ymax=66, ytick={0,10,20,30,40,50,60},
+  bar width=6.5mm, enlarge x limits=0.12,
+  nodes near coords, every node near coord/.append style={font=\tiny},
+]
+\addplot[fill=ztblue!50, draw=ztnavy] coordinates {(a0,46) (a1,41) (a2,53) (a3,54) (a4,34)};
+\addplot[fill=ztpurple!55, draw=ztpurple] coordinates {(cons,30)};
+\end{axis}
+\end{tikzpicture}
+\caption{Proof-of-concept committee: per-agent clean accuracy on 100 held-out
+EuroSAT-MS tiles, and the committee's clean \emph{consensus} accuracy under a
+two-thirds agreement rule. Consensus accuracy is lower than every individual agent
+because five weak, differently preprocessed classifiers frequently fail to reach
+quorum even on unperturbed tiles --- a capacity and training-budget limitation of
+the proof of concept, not a property of the framework.}
+\label{fig:poc-agents}
+\end{figure}
+
+Two things are worth flagging before the numbers: individual clean accuracy tops out at 54\% (Fig.~\ref{fig:poc-agents}), and the \emph{committee's} clean consensus accuracy~--- 30\% correct, 54\% no-quorum, 16\% wrong-but-agreed (Fig.~\ref{fig:poc-consensus}, left bar)~--- is lower still, because five weak, differently-preprocessed classifiers frequently fail to reach two-thirds agreement even on unperturbed tiles. This is a limitation of training speed and model capacity in a PoC, not a claim about the framework; a fielded system would use production-grade remote-sensing backbones. What the PoC is positioned to show is not ``how accurate is this,'' but ``what happens to agreement, specifically, when an attacker is added''~--- and that comparison holds regardless of the committee's absolute accuracy.
+
+\subsection{Green-Spoofing (Classification-Level)}
+\label{ssec:rgs}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar stacked,
+  width=0.99\columnwidth, height=5.7cm,
+  bar width=15mm,
+  axis lines=left, tick align=outside,
+  ymajorgrids=true, grid style={dashed, ztgray!30},
+  ylabel={Share of 100 test tiles (\%)},
+  label style={font=\scriptsize}, tick label style={font=\scriptsize},
+  symbolic x coords={clean,attack}, xtick={clean,attack},
+  xticklabels={{Clean},{Green-spoofing FGSM\\\tiny $\varepsilon \approx 0.031$}},
+  xticklabel style={align=center, font=\scriptsize},
+  ymin=0, ymax=100, ytick={0,20,40,60,80,100},
+  enlarge x limits=0.5,
+  legend style={font=\tiny, draw=none, fill=none, at={(0.5,-0.28)},
+                anchor=north, legend columns=1, cells={anchor=west}},
+  nodes near coords, every node near coord/.append style={font=\tiny, text=black},
+]
+\addplot[fill=ztgreen!60, draw=ztgreen!35!black] coordinates {(clean,30) (attack,7)};
+\addplot[fill=ztgray!35,  draw=ztgray]           coordinates {(clean,54) (attack,67)};
+\addplot[fill=ztred!65,   draw=ztred!35!black]   coordinates {(clean,16) (attack,26)};
+\legend{correct quorum consensus,
+        no quorum reached (routed to disambiguation),
+        \textbf{wrong but agreed} --- the correlated-failure mode}
+\end{axis}
+\end{tikzpicture}
+\caption{Consensus outcome distribution before and after the classification-level
+attack. The dominant effect of the attack is to \emph{increase disagreement} (the
+no-quorum share rises from $54\%$ to $67\%$), which a fielded deployment's
+benign-shift-versus-attack logic would have to adjudicate. But the
+correlated-failure share --- the committee agreeing together on the attacker's
+chosen wrong class --- still rises from $16\%$ to $26\%$, and it is that band a bare
+quorum rule would pass straight to a minting decision.}
+\label{fig:poc-consensus}
+\end{figure}
+
+Attacking all 100 test tiles with the classification-targeted FGSM perturbation shifted the outcome distribution measurably (Fig.~\ref{fig:poc-consensus}, right bar): the \emph{no-quorum} share rose from 54\% (clean) to 67\%, and the correlated-failure share~--- the committee agreeing, together, on the attacker's chosen wrong class~--- landed at 26\%, versus 16\% for the analogous ``wrong but agreed'' clean-condition share. In other words, the attack did not mostly work by fooling every agent identically; it worked more often by increasing disagreement, which a real deployment's benign-shift-versus-attack disambiguation logic would need to catch. But more than a quarter of attacked tiles still produced a confident, wrong, quorum-backed consensus~--- the exact correlated-failure mode the council's gap analysis identified as untested in the wider literature. At the PoC's illustrative \$15/tCO$_2$e price point, those 26 fooled tiles alone amount to \$1,002 in Fraudulently Mintable Value (Fig.~\ref{fig:fmv}) that a bare quorum rule, with no correlation-awareness, would pass straight to a minting decision.
+
+\subsection{Quantity-Inflation (Regression-Level)}
+\label{ssec:rqi}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ieeebar,
+  width=1.0\columnwidth, height=5.3cm,
+  ylabel={Fraudulently Mintable Value\\(USD at \$15/tCO$_2$e)},
+  ylabel style={font=\scriptsize, align=center},
+  symbolic x coords={gs,qi}, xtick={gs,qi},
+  xticklabels={{Green-spoofing\\\tiny classification-level, 26/100 tiles},
+               {Quantity-inflation\\\tiny regression-level, 38/100 tiles}},
+  xticklabel style={align=center, font=\scriptsize},
+  ymin=0, ymax=3050, ytick={0,500,1000,1500,2000,2500},
+  yticklabel style={/pgf/number format/1000 sep={,}},
+  bar width=14mm,
+  nodes near coords, every node near coord/.append style={font=\scriptsize\bfseries},
+  point meta=explicit symbolic,
+]
+\addplot[fill=ztred!62, draw=ztred!35!black]     coordinates {(gs,1002) [\$1{,}002]};
+\addplot[fill=ztamber!72, draw=ztamber!55!black] coordinates {(qi,2359) [\$2{,}359]};
+\draw[-{Latex[length=2mm]}, ztpurple, line width=0.8pt]
+  (axis cs:gs,1320) -- node[above, font=\tiny, text=ztpurple, align=center]
+  {$2.35\times$ more damaging on the\\\emph{less}-studied channel} (axis cs:qi,2150);
+\end{axis}
+\end{tikzpicture}
+\caption{Measured Fraudulently Mintable Value by attack objective in the
+proof-of-concept run, at the illustrative \$15/tCO$_2$e price point. The
+regression-level attack --- the objective the corpus review found essentially
+unstudied --- produces more than twice the fraudulent value of the well-studied
+classification-level attack, while touching a channel a classification-only
+defense never inspects.}
+\label{fig:fmv}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ieeebar,
+  width=1.0\columnwidth, height=5.1cm,
+  ylabel={Shift in consensus CDI estimate (tCO$_2$e)},
+  ylabel style={font=\scriptsize},
+  symbolic x coords={all,cond,max}, xtick={all,cond,max},
+  xticklabels={{Unconditional\\\tiny all 100 attacked tiles},
+               {Conditional\\\tiny 38 successful tiles},
+               {Worst case\\\tiny most-affected tile}},
+  xticklabel style={align=center, font=\scriptsize},
+  ymin=-2.4, ymax=10.2, ytick={-2,0,2,4,6,8},
+  bar width=11mm, enlarge x limits=0.22,
+  nodes near coords, every node near coord/.append style={font=\scriptsize\bfseries},
+  point meta=explicit symbolic,
+]
+\addplot[fill=ztgray!40, draw=ztgray]            coordinates {(all,-0.49) [$-0.49$]};
+\addplot[fill=ztamber!72, draw=ztamber!55!black] coordinates {(cond,4.14) [$+4.14$]};
+\addplot[fill=ztred!62, draw=ztred!35!black]     coordinates {(max,8.02) [$+8.02$]};
+\draw[ztnavy, line width=0.6pt] (axis cs:all,0) -- (axis cs:max,0);
+\node[anchor=west, font=\tiny, text=ztgray, align=left, text width=2.45cm]
+  at (axis cs:all,4.6) {reporting the unconditional
+  figure alone would read as ``the attack does not work''};
+\end{axis}
+\end{tikzpicture}
+\caption{Why conditioning on attack success matters for the quantity-inflation
+objective. Averaged over all attacked tiles the mean shift is slightly negative,
+because on many tiles the perturbation fails to move the estimate in either
+direction and pulls the raw mean toward zero. Conditioned on the 38 tiles that
+actually crossed the fraud threshold, mean inflation is $+4.14$ tCO$_2$e, reaching
+$+8.02$ tCO$_2$e on the most-affected tile.}
+\label{fig:qi}
+\end{figure}
+
+The second attack objective is the one the corpus review found essentially unstudied: perturbing a tile so that a continuous carbon-quantity estimate rises while the classifier's output is left alone. Averaged across all 100 attacked tiles, the mean shift in the quantity estimate was slightly \emph{negative} ($-$0.49 tCO$_2$e)~--- an artifact of the many tiles where the attack simply failed to move the estimate in either direction, which pulls the raw average toward zero and would misleadingly read as ``the attack doesn't work'' if reported without conditioning on success. Conditioned on the 38 tiles where the attack actually crossed the fraud threshold, the picture is different: mean inflation on those tiles was +4.14 tCO$_2$e, rising as high as +8.02 tCO$_2$e on the single most-affected tile (Fig.~\ref{fig:qi}), translating to \$2,359 in Fraudulently Mintable Value (Table~\ref{tab:results})~--- more than double the classification-level attack's total, despite touching a channel (the regression head) that a classification-only defense would never inspect. This is the quantity-inflation asymmetry the Adversarial ML, Remote Sensing, ReFi, and Skeptical-reviewer personas each flagged independently: it is measurably cheaper and more damaging, in this run, than the better-studied classification attack.
+
+\subsection{Reading These Numbers}
+\label{ssec:reading}
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.2}
+\caption{Proof-of-Concept Results Summary ($n=100$ Tiles per Condition, FGSM $\varepsilon \approx 0.031$)}
+\label{tab:results}
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.75cm}cc@{}}
+\toprule
+\textbf{Quantity} & \textbf{Green-} & \textbf{Quantity-}\\
+& \textbf{spoofing} & \textbf{inflation}\\
+& \tiny classification & \tiny regression\\
+\midrule
+Tiles crossing the fraud threshold & $26/100$ & $38/100$\\
+Correct quorum consensus & $7\%$ \tiny($30\%$ clean) & ---\\
+No quorum reached & $67\%$ \tiny($54\%$ clean) & ---\\
+Wrong but agreed & $26\%$ \tiny($16\%$ clean) & ---\\
+Mean shift, unconditional & --- & $-0.49$\\
+Mean shift, given success & --- & $+4.14$\\
+Worst single tile & --- & $+8.02$\\
+\midrule
+\textbf{FMV at \$15/tCO$_2$e} & $\mathbf{\$1{,}002}$ & $\mathbf{\$2{,}359}$\\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\scriptsize Regression-channel shifts are in tCO$_2$e.}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=1.0\columnwidth, height=5.2cm,
+  axis lines=left, tick align=outside,
+  ymajorgrids=true, grid style={dashed, ztgray!30},
+  xlabel={Voluntary-market credit price $p$ (USD/tCO$_2$e)},
+  ylabel={Fraudulently Mintable Value (USD)},
+  label style={font=\scriptsize}, tick label style={font=\scriptsize},
+  xmin=0, xmax=56, ymin=0, ymax=8800,
+  xtick={5,15,30,50}, ytick={0,2000,4000,6000,8000},
+  yticklabel style={/pgf/number format/1000 sep={,}},
+  legend style={font=\tiny, draw=none, fill=none, at={(0.03,0.97)},
+                anchor=north west, cells={anchor=west}},
+]
+\addplot[ztamber!80!black, line width=1.0pt, mark=square*, mark size=1.7pt]
+  coordinates {(5,786) (15,2359) (30,4718) (50,7863)};
+\addplot[ztred!70!black, line width=1.0pt, mark=*, mark size=1.7pt]
+  coordinates {(5,334) (15,1002) (30,2004) (50,3340)};
+\legend{Quantity-inflation (regression), Green-spoofing (classification)}
+\draw[ztgray, densely dotted, line width=0.6pt] (axis cs:15,0) -- (axis cs:15,2359);
+\node[anchor=west, font=\tiny, text=ztgray] at (axis cs:16.5,600)
+  {measured PoC anchor};
+\end{axis}
+\end{tikzpicture}
+\caption{Residual fraud exposure across the credit-price sweep the framework
+specifies. Because $\mathrm{FMV}$ is linear in $p$ by construction
+\eqref{eq:fmv}, the overclaim volume measured at the \$15/tCO$_2$e anchor scales
+directly across the \$5--\$50 band identified as realistic for voluntary carbon
+markets; the two curves are that projection, not four independent measurements.
+Reporting defense efficacy this way is what makes ``how much fraud does this layer
+prevent'' answerable in dollars.}
+\label{fig:price}
+\end{figure}
+
+None of the above numbers should be read as a validated robustness claim for ZT-MAOF; they are a demonstration that its two central mechanics~--- heterogeneous-committee voting and dual-objective attack simulation~--- run end-to-end on real satellite imagery and produce exactly the failure modes (correlated agreement on a wrong answer; a regression channel moving while classification holds steady) that motivate the framework's later layers (CFA-BFT's cluster-quorum logic, the VRA's class/CDI consistency check). The full evaluation plan's larger committee, certified-robustness radii, and epsilon sweep remain the intended instrument for a validated claim; this PoC's contribution is showing that the mechanic it would be validating is real and reproducible at small scale, not merely specified on paper.
+
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper set out to determine whether any existing work already composes the three defenses a trustworthy carbon-credit dMRV oracle requires~--- adversarially-stress-tested remote-sensing perception, correlated-failure-aware multi-agent consensus, and cryptographically verifiable on-chain minting preconditions. Through a direct textual synthesis of 110 papers spanning four otherwise disconnected literatures, it found that no such work exists. Adversarial-ML papers on remote sensing repeatedly demonstrate that classifiers, segmenters, and detectors can be defeated at every modality and access level, yet never discuss an oracle or a minting decision. Blockchain-oracle papers formalize and quantify Byzantine-tolerance thresholds in detail, but define ``malicious'' only as identity-level, independently-acting corruption~--- never as a correlated, zero-corruption failure induced by shared model backbones. Multi-agent-systems papers supply real certified guarantees and real hardware-validated consensus; none tests those guarantees against transferable, shared-backbone perturbations. The ReFi/dMRV literature, for its part, names ``the oracle problem'' as its own open constraint again and again without ever coupling that acknowledgment to an adversarially-tested pipeline. The gap, then, is not a lack of awareness in any one field. It is the absence of anyone joining the fields together and testing the joint failure mode.
+
+The Zero-Trust Multi-Agent Oracle Framework (ZT-MAOF) is proposed as a methodological answer to that specific composition gap, not as a claim to have solved carbon-market fraud broadly. Its contribution is threefold: a Correlated-Failure Audit that makes inter-agent transferability a measured, empirical precondition for consensus admission rather than an assumed-independent identity count; a regression-aware threat model that targets the continuous biomass/carbon-quantity outputs that determine token quantity, not only discrete land-cover labels; and a Verifiable Robustness Attestation that binds a certified-robustness radius directly into a smart contract's minting precondition, replacing ``trust the signature'' with ``verify the certificate.'' By reporting every experimental result in a shared, fraud-denominated unit~--- Fraudulently Mintable Value~--- the framework is designed to produce the specific class of falsifiable, quantitative evidence that this review's synthesis shows is currently absent from the literature: an end-to-end statement of residual fraud risk under a stated attacker budget, rather than an accuracy benchmark, a Byzantine-tolerance proof, or a cryptographic primitive considered in isolation.
+
+
+
+\begin{thebibliography}{110}
+\footnotesize
+\bibitem{ref1} Y. Xu, T. Bai, W. Yu, S. Chang, P. M. Atkinson, and P. Ghamisi, ``AI Security for Geoscience and Remote Sensing: Challenges and Future Trends,'' \emph{IEEE Geoscience and Remote Sensing Magazine}, 2023.
+
+\bibitem{ref2} W. Czaja, N. Fendley, M. Pekala, C. Ratto, and I-J. Wang, ``Adversarial Examples in Remote Sensing,'' \emph{arXiv preprint arXiv:1805.10997}, 2018.
+
+\bibitem{ref3} W. Czaja, N. Fendley, M. Pekala, C. Ratto, and I-J. Wang, ``Adversarial Examples in Remote Sensing,'' \emph{Proceedings of the 26th ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems (SIGSPATIAL '18)}, 2018. (Note: duplicate cataloging of the same Czaja et al. work as [2].)
+
+\bibitem{ref4} Y. Xu, B. Du, and L. Zhang, ``Assessing the Threat of Adversarial Examples on Deep Neural Networks for Remote Sensing Scene Classification: Attacks and Defenses,'' \emph{IEEE Transactions on Geoscience and Remote Sensing}, 2021.
+
+\bibitem{ref5} A. Temenos, N. Temenos, I. Rallis, N. Bakalos, A. Doulamis, and N. Doulamis, ``Band-Focused Adversarial Attacks on Multispectral Images Exposing Hidden Vulnerabilities in Land Use Land Cover Scenery Classification,'' \emph{IGARSS 2025 (IEEE International Geoscience and Remote Sensing Symposium)}, 2025.
+
+\bibitem{ref6} A. Ortiz, O. Fuentes, D. Rosario, and C. Kiekintveld, ``On the Defense Against Adversarial Examples Beyond the Visible Spectrum,'' \emph{MILCOM 2018 (IEEE Military Communications Conference)}, 2018.
+
+\bibitem{ref7} C. Shi et al., ``Multifeature Collaborative Adversarial Attack in Multimodal Remote Sensing Image Classification,'' \emph{IEEE Transactions on Geoscience and Remote Sensing}, 2022.
+
+\bibitem{ref8} C. Banolia, S. Deshpande, and B. Banerjee, ``Vulnerabilities of Multimodal Fusion Models in Remote Sensing: Analyzing the Impact of Adversarial Attacks on Spatial Data Content,'' \emph{IGARSS 2025 (IEEE International Geoscience and Remote Sensing Symposium)}, 2025.
+
+\bibitem{ref9} Y. Xu and P. Ghamisi, ``Universal Adversarial Examples in Remote Sensing: Methodology and Benchmark,'' \emph{arXiv preprint arXiv:2202.07054}, 2022.
+
+\bibitem{ref10} T. Bai, X. Tian, Y. Xu, and B. Wen, ``On the Adversarial Vulnerabilities of Transfer Learning in Remote Sensing,'' \emph{IEEE Transactions on Geoscience and Remote Sensing}, 2025.
+
+\bibitem{ref11} M. Lanier, A. Dhakal, Z. Xiong, A. Li, N. Jacobs, and Y. Vorobeychik, ``Eroding Trust In Aerial Imagery: Comprehensive Analysis and Evaluation Of Adversarial Attacks In Geospatial Systems,'' \emph{2023 IEEE Applied Imagery Pattern Recognition Workshop (AIPR)}, 2023.
+
+\bibitem{ref12} Z. Zhang, X. Li, G. Wu, J. Yuan, J. Ding, and Z. Li, ``From Coarse to Fine: A Training-Free Framework for Hierarchical Traceability of Adversarial Attacks in Remote Sensing Systems,'' \emph{IEEE Transactions on Geoscience and Remote Sensing}, 2025.
+
+\bibitem{ref13} H. P and P. G, ``Resilience in Remote Sensing Image Classification: Evaluating Deep Learning Models Against Adversarial Attacks,'' \emph{2024 15th International Conference on Computer Communication and Networking Technologies (ICCCNT)}, 2024.
+
+\bibitem{ref14} S. Ravikumar, R. K. Rogannagari, M. J. Islam, and K. A. Islam, ``Comparative Analysis of Defense Approaches against Adversarial Attacks on Remote Sensing Applications,'' \emph{2025 International Conference on Machine Learning and Applications (ICMLA)}, 2025.
+
+\bibitem{ref15} Z. Lu, H. Sun, Y. Xu, K. Ji, and G. Kuang, ``Adversarial Robust Scene Classification based on Proactive-Reactive Deep Ensemble Defenses,'' \emph{2023 IEEE 6th International Conference on Pattern Recognition and Artificial Intelligence (PRAI)}, 2023.
+
+\bibitem{ref16} Y. Su, S. Mei, M. Ma, S. Wan, and J. Shi, ``Dual-Domain Adversarial Purification for Robust Remote Sensing Scene Classification,'' \emph{IEEE Transactions on Geoscience and Remote Sensing}, 2026.
+
+\bibitem{ref17} Y. Su, G. Zhang, S. Mei, J. Lian, Y. Wang, and S. Wan, ``Reconstruction-Assisted and Distance-Optimized Adversarial Training: A Defense Framework for Remote Sensing Scene Classification,'' \emph{IEEE Transactions on Geoscience and Remote Sensing}, 2023.
+
+\bibitem{ref18} Z. Peng, X. Chen, W. Huang, X. Kong, J. Li, and S. Xue, ``Shielding Object Detection: Enhancing Adversarial Defense through Ensemble Methods,'' \emph{2024 5th Information Communication Technologies Conference (ICTC)}, 2024.
+
+\bibitem{ref19} X. Li and A. Wang, ``Forest pest monitoring and early warning using UAV remote sensing and computer vision techniques,'' \emph{Scientific Reports}, 2025. (Note: RETRACTED ARTICLE; cited only as a corpus-hygiene example, never as evidentiary support.)
+
+\bibitem{ref20} V. Bagade, S. Kamble, S. Sadanshiv, K. Patle, D. Gaoner, and D. Meshram, ``Review On Adversarial Attack Defense Mechanism In Machine Learning Models,'' \emph{2026 3rd International Conference on Emerging Trends in Engineering and Medical Sciences (ICETEMS)}, 2026.
+
+\bibitem{ref21} J. Zhao et al., ``Universal attention guided adversarial defense using feature pyramid and non-local mechanisms,'' \emph{Scientific Reports}, 2025.
+
+\bibitem{ref22} X. Fu, F. Huang, and L. Zhang, ``Proxy Robustness in Vision Language Models is Effortlessly Transferable,'' \emph{Frontiers of Computer Science}, 2026.
+
+\bibitem{ref23} Y. Diao et al., ``Vulnerabilities in AI-Generated Image Detection: The Challenge of Adversarial Attacks,'' \emph{IEEE Transactions on Multimedia}, 2026.
+
+\bibitem{ref24} B. Deng, J. Chen, Y. Hu, Z. Xu, C. Chen, and T. Zhang, ``PROSPECT: Learn MLPs on Graphs Robust against Adversarial Structure Attacks,'' \emph{Proceedings of the 33rd ACM International Conference on Information and Knowledge Management (CIKM '24)}, 2024.
+
+\bibitem{ref25} S. Ellis, A. Juels, and S. Nazarov, ``ChainLink: A Decentralized Oracle Network,'' \emph{Preprint}, 2017.
+
+\bibitem{ref26} A. Pasdar, Z. Dong, and Y. C. Lee, ``Blockchain Oracle Design Patterns,'' \emph{arXiv preprint arXiv:2106.09349}, 2021.
+
+\bibitem{ref27} G. Caldarelli and J. Ellul, ``The Blockchain Oracle Problem in Decentralized Finance --- A Multivocal Approach,'' \emph{Applied Sciences}, 2021.
+
+\bibitem{ref28} L. Gigli, I. Zyrianoff, F. Montori, C. Aguzzi, L. Roffia, and M. Di Felice, ``A Decentralized Oracle Architecture for a Blockchain-Based IoT Global Market,'' \emph{IEEE Communications Magazine}, 2023.
+
+\bibitem{ref29} Y. Du, J. Li, L. Shi, Z. Wang, T. Wang, and Z. Han, ``A Novel Oracle-Aided Industrial IoT Blockchain: Architecture, Challenges, and Potential Solutions,'' \emph{IEEE Network}, 2023.
+
+\bibitem{ref30} B. Jebari, K. Ibrahimi, M. Ghogho, and H. Tembine, ``BIVO --- A Decentralized Oracle Solution for Data Authenticity in Blockchain-Based IoT Networks,'' \emph{IEEE Internet of Things Journal}, 2025.
+
+\bibitem{ref31} L. Gigli, I. Zyrianoff, F. Montori, L. Sciullo, C. A. Kamienski, and M. Di Felice, ``ZONIA: A Zero-Trust Oracle System for Blockchain IoT Applications,'' \emph{IEEE Internet of Things Journal}, 2025.
+
+\bibitem{ref32} H. Zeng, H. Cui, C. Wang, B. Zhang, Z. Yu, and B. Guo, ``SenFEED: Dynamic Decentralized Oracle Services for Accurate and Real-Time Sensor Data,'' \emph{IEEE INFOCOM 2025 - IEEE Conference on Computer Communications}, 2025.
+
+\bibitem{ref33} A. Pacheco et al., ``Swarm Oracle: Trustless Blockchain Agreements through Robot Swarms,'' \emph{arXiv preprint arXiv:2509.15956}, 2025.
+
+\bibitem{ref34} H. Yu and H. Wang, ``Lattice-Based Threshold Signcryption for Blockchain Oracle Data Transmission,'' \emph{IEEE Transactions on Intelligent Transportation Systems}, 2023.
+
+\bibitem{ref35} M. R. Majeed, P. Zhang, Z. Raza, T. N. Alharthi, and I. Khan, ``OracleTrust: A Dual-Layer Provenance-Based Signature Verification Scheme for Preventing Transaction Malleability in Blockchain,'' \emph{PLOS One}, 2026.
+
+\bibitem{ref36} J. Li, K. Lu, K. Hu, X. Yang, Y. Zhao, and J. Huang, ``SDOA: A Scalable and Trustworthy Oracle Architecture for Heterogeneous Blockchains,'' \emph{Journal of King Saud University - Computer and Information Sciences}, 2026.
+
+\bibitem{ref37} S. Novikov and A. Nechesov, ``Formalizing Multi-Agent Systems in Multiblockchain Architectures via Oracles,'' \emph{MathAI 2026}, 2026.
+
+\bibitem{ref38} R. Gao, Y. Xue, W. Wang, Y. Lu, G. Gui, and S. Xu, ``Improved Scheme for Data Aggregation of Distributed Oracle for Intelligent Internet of Things,'' \emph{Sensors}, 2024.
+
+\bibitem{ref39} P. Vilchez, S. Jacques, F. Freitag, and R. Meseguer, ``LoRaTRUST: Blockchain-Enabled Trust and Accountability Service for IoT Data,'' \emph{Electronics}, 2023.
+
+\bibitem{ref40} S. S. Dzreke, ``The Metabolic Ledger: Assetizing agricultural waste through IoT and Blockchain for circular bioeconomy,'' \emph{Engineering Science \& Technology Journal}, 2026.
+
+\bibitem{ref41} J. Du, ``Dynamic Credible ESG Valuation and Accounting Synchronization via Permissioned Blockchains and Oracles,'' \emph{Proceedings of the 2026 International Conference on Blockchain Technology and Foundation Models (BTFM)}, 2026.
+
+\bibitem{ref42} X. Ouyang, Y. Xu, Y. Mao, Y. Liu, Z. Wang, and Y. Yan, ``Blockchain-Assisted Verifiable and Secure Remote Sensing Image Retrieval in Cloud Environment,'' \emph{IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing}, 2023.
+
+\bibitem{ref43} X. Sun, Q. Ye, H. Hu, J. Duan, H. He, and W. Zhang, ``GeoRecover: Recovery From Poisoning Attacks for LDP-Enabled Spatial Density Aggregation,'' \emph{IEEE Transactions on Knowledge and Data Engineering}, 2025.
+
+\bibitem{ref44} M. Xu, ``The Agent Economy: A Blockchain-Based Foundation for Autonomous AI Agents,'' \emph{arXiv preprint arXiv:2602.14219}, 2026.
+
+\bibitem{ref45} M. Standen, J. Kim, and C. Szabo, ``Adversarial Machine Learning Attacks and Defences in Multi-Agent Reinforcement Learning,'' \emph{ACM Computing Surveys}, 2025.
+
+\bibitem{ref46} Y. Sun et al., ``Certifiably Robust Policy Learning Against Adversarial Multi-Agent Communication,'' \emph{Proceedings of the International Conference on Learning Representations (ICLR) 2023}, 2023.
+
+\bibitem{ref47} Y. Wu, K. Chow, W. Wei, and L. Liu, ``Exploring Model Learning Heterogeneity for Boosting Ensemble Robustness,'' \emph{2023 IEEE International Conference on Data Mining (ICDM)}, 2023.
+
+\bibitem{ref48} Z. Zhou, G. Liu, M. Zhou, and W. Guo, ``Robust Multi-Agent Reinforcement Learning with Stochastic Adversary,'' \emph{Proceedings of the 42nd International Conference on Machine Learning (ICML), PMLR 267}, 2025.
+
+\bibitem{ref49} L. Wiesmeier, M. Busch, M. Tacke, K. Linka, C. Cyron, and R. Aydin, ``Adversarial robustness of LLM-based multi-agent systems for engineering problems,'' \emph{Frontiers in Artificial Intelligence}, 2026.
+
+\bibitem{ref50} M. Samvelyan, D. Paglieri, M. Jiang, J. Parker-Holder, and T. Rocktäschel, ``Multi-Agent Diagnostics for Robustness via Illuminated Diversity,'' \emph{Proceedings of the 23rd International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2024)}, 2024.
+
+\bibitem{ref51} Z. Yang, A. Gang, and W. U. Bajwa, ``Adversary-resilient Inference and Machine Learning: From Distributed to Decentralized,'' \emph{arXiv preprint arXiv:1908.08649}, 2019.
+
+\bibitem{ref52} Y. Zhang et al., ``An Endogenous Security Defense Strategy for Adversarial Robustness in UAV Target Recognition,'' \emph{The 2025 IEEE International Conference on Cyber Resilience and Endogenous Safety \& Security (CRESS)}, 2025.
+
+\bibitem{ref53} Y. Lu, X. Shen, Z. Cheng, Z. Mao, Y. Zhang, and J. Qin, ``Heterogeneous Model Combinatorial Defense Framework (HMCDF) for Adversarial Attacks,'' \emph{International Journal of Intelligent Systems}, 2025.
+
+\bibitem{ref54} Q. Peng, R. Qin, W. Liu, L. Hou, B. Yan, and L. Wang, ``Heterogeneous Architecture Search Approach within Adversarial Dynamic Defense Framework,'' \emph{Association for the Advancement of Artificial Intelligence (AAAI)}, 2022.
+
+\bibitem{ref55} A. H. Oveis, E. Giusti, A. Cantelli-Forti, and M. Martorella, ``Efficient Ensemble Pruning for Robust Adversarial Defense in SAR-ATR,'' \emph{Proceedings of the 22nd European Radar Conference (EuRAD 2025)}, 2025.
+
+\bibitem{ref56} A. H. Oveis, E. Giusti, A. Cantelli-Forti, and M. Martorella, ``Efficient Ensemble Pruning for Robust Adversarial Defense in SAR-ATR,'' \emph{Proceedings of the 22nd European Radar Conference (EuRAD 2025)}, 2025. (Note: duplicate PDF of [55].)
+
+\bibitem{ref57} A. H. Oveis, B. Ahuja, A. Cantelli-Forti, and M. Martorella, ``Entropy-Based Bayesian Model Averaging for Enhancing Classification Resilience Against Adversarial Perturbations Using SAR Images,'' \emph{URSI AP-RASC 2025 (Asia-Pacific Radio Science Conference)}, 2025.
+
+\bibitem{ref58} S. Pulijala, S. Shahin, T. Das, and R. M. Shukla, ``Evaluation of Ensemble Learning for Mitigating Adversarial Attacks in Industrial Object Detection,'' \emph{IECON 2024 - 50th Annual Conference of the IEEE Industrial Electronics Society}, 2024.
+
+\bibitem{ref59} J. Zhou, L. Wang, and X. Yang, ``GUARDIAN: Safeguarding LLM Multi-Agent Collaborations with Temporal Graph Modeling,'' \emph{39th Conference on Neural Information Processing Systems (NeurIPS 2025)}, 2025.
+
+\bibitem{ref60} L. Li et al., ``Trust-Aware Environmental State Consensus for Smart Agriculture with TEE-Enabled Sensing and Byzantine-Resilient Blockchain Coordination,'' \emph{Sensors}, 2026.
+
+\bibitem{ref61} H. Moudoud, Z. Abou El Houda, and B. Brik, ``Securing the Metaverse: The Intersection of ML-Based Oracles and Blockchain Technology,'' \emph{2024 2nd International Conference on Intelligent Metaverse Technologies \& Applications (iMETA)}, 2024.
+
+\bibitem{ref62} H. Moudoud, Z. Abou El Houda, and B. Brik, ``Securing the Metaverse: The Intersection of ML-Based Oracles and Blockchain Technology,'' \emph{2024 2nd International Conference on Intelligent Metaverse Technologies \& Applications (iMETA)}, 2024. (Note: duplicate PDF of [61].)
+
+\bibitem{ref63} Y. Lin et al., ``A Novel Architecture Combining Oracle With Decentralized Learning for IIoT,'' \emph{IEEE Internet of Things Journal}, 2023.
+
+\bibitem{ref64} R. Saleh, K. Pham Dinh, B. Villányi, and T.-S. Hy, ``Self-Evolving Multi-Agent Network for Industrial IoT Predictive Maintenance,'' \emph{arXiv preprint arXiv:2602.16738}, 2026.
+
+\bibitem{ref65} A. Hanan, A. H. I. A. Khan, F. Akhtar, and Z. Saleem, ``Autonomous Threat Detection Using Multi-Agent AI and LLM-Assisted Network Traffic Analysis,'' \emph{Journal of Engineering and Computational Intelligence Review (JECIR)}, 2026.
+
+\bibitem{ref66} M. Touloupou and E. Kapassa, ``Decentralized AI Agents and Blockchain: Architectures, Coordination Mechanisms, and Governance Frameworks,'' \emph{Future Internet}, 2026.
+
+\bibitem{ref67} N. Sifakis, ``Global Virtual Prosumer Framework for Secure Cross-Border Energy Transactions Using IoT, Multi-Agent Intelligence, and Blockchain Smart Contracts,'' \emph{Information}, 2026.
+
+\bibitem{ref68} Z. R. Madin, J. Lawry, and E. R. Hunt, ``Collective Anomaly Perception During Multi-Robot Patrol: Constrained Interactions Can Promote Accurate Consensus,'' \emph{Proceedings of the 39th ACM/SIGAPP Symposium on Applied Computing (SAC '24)}, 2024.
+
+\bibitem{ref69} J. Zhang, ``Asynchronous Decentralized Consensus ADMM for Distributed Machine Learning,'' \emph{2019 International Conference on High Performance Big Data and Intelligent Systems (HPBD\&IS)}, 2019.
+
+\bibitem{ref70} K. Tang, W. Liu, and X. Mao, ``Multi-consensus decentralized primal-dual fixed point algorithm for distributed learning,'' \emph{Machine Learning}, 2024.
+
+\bibitem{ref71} S. K. Gaddam, ``Bridging Decentralized AI and Blockchain: Challenges and Solutions,'' \emph{2024 19th International Workshop on Semantic and Social Media Adaptation \& Personalization (SMAP)}, 2024.
+
+\bibitem{ref72} S. Rizal and D.-S. Kim, ``Enhancing blockchain consensus mechanisms: A comprehensive survey on machine learning applications and optimizations,'' \emph{Blockchain: Research and Applications}, 2025.
+
+\bibitem{ref73} S. Saraji and M. Borowczak, ``A Blockchain-based Carbon Credit Ecosystem,'' \emph{arXiv preprint arXiv:2107.00185}, 2021.
+
+\bibitem{ref74} E. Laoli and A. Alamsyah, ``Blockchain-Based Carbon Credit Tokenization Model: Enhancing Market Transparency and Trust,'' \emph{2025 International Conference on Advancement in Data Science, E-learning and Information System (ICADEIS)}, 2025.
+
+\bibitem{ref75} N. Mahfudiyah, A. Alamsyah, and H. Irawan, ``Integrated Taxonomy of Blockchain-Based Carbon Credit Tokenization and Frontiers Exploration,'' \emph{2025 4th International Conference on Creative Communication and Innovative Technology (ICCIT)}, 2025.
+
+\bibitem{ref76} T. P. Abiodun, N. I. Nwulu, and P. O. Olukanmi, ``Application of Blockchain Technology in Carbon Trading Market: A Systematic Review,'' \emph{IEEE Access}, 2025.
+
+\bibitem{ref77} A. Sipthorpe, S. Brink, T. Van Leeuwen, and I. Staffell, ``Blockchain solutions for carbon markets are nearing maturity,'' \emph{One Earth}, 2022.
+
+\bibitem{ref78} A. L. C. Merlo, D. S. Mendonça, J. Santos, S. T. Carvalho, R. Guerra, and D. Brandão, ``Blockchain for the carbon market: a literature review,'' \emph{Discover Environment}, 2025.
+
+\bibitem{ref79} M. Schletz, A. Constant, A. Hsu, S. Schillebeeckx, R. Beck, and M. Wainstein, ``Blockchain and regenerative finance: charting a path toward regeneration,'' \emph{Frontiers in Blockchain}, 2023.
+
+\bibitem{ref80} J. K. Roy and H. F. Zaher, ``Blockchain and sustainable finance as enablers of regenerative finance: a bibliometric and thematic review,'' \emph{Discover Sustainability}, 2025.
+
+\bibitem{ref81} K. Bennett, ``An evaluation of the regenerative claims of Web3's ReFi movement,'' \emph{Frontiers in Blockchain}, 2025.
+
+\bibitem{ref82} K. Bennett, ``The ReFi movement in Web3: implications for the Global Commons,'' \emph{Frontiers in Blockchain}, 2025.
+
+\bibitem{ref83} E. Meyer, I. Welpe, P. Sandner, and M. Ponte, ``Regenerative finance: a crypto-based approach for a sustainable future,'' \emph{The Elgar Companion to Decentralized Finance, Digital Assets, and Blockchain Technologies}, 2024.
+
+\bibitem{ref84} S. V. H. Hartley, ``Speculative Carbon Cultures: Blockchain, Regenerative Finance (ReFi), and the Cultural Politics of Carbon Value,'' \emph{PhD Thesis, RMIT University}, 2024.
+
+\bibitem{ref85} H. Tlili, ``Blockchain and tokenized carbon markets: Empirical evidence on market efficiency and transaction dynamics,'' \emph{Sustainable Futures}, 2025.
+
+\bibitem{ref86} L. Swinkels, ``Trading carbon credit tokens on the blockchain,'' \emph{International Review of Economics and Finance}, 2024.
+
+\bibitem{ref87} A. Ballesteros-Rodriguez, J. De-Lucio, and M.-A. Sicilia, ``Tokenized carbon credits in voluntary carbon markets: the case of KlimaDAO,'' \emph{Frontiers in Blockchain}, 2024.
+
+\bibitem{ref88} C. Zhao, J. Sun, Y. Gong, Z. Li, and P. Zhou, ``Research on the Blue Carbon Trading Market System under Blockchain Technology,'' \emph{Energies}, 2022.
+
+\bibitem{ref89} K. Sugumaran, K. Dhanapal, and J. Johnson, ``Revolutionizing Carbon Credit and Blockchain Solutions for Sustainability and Climate Stabilization,'' \emph{Grassroots Journal of Natural Resources}, 2025.
+
+\bibitem{ref90} Pallavi B, Anitha P, and Shruthi J R, ``Leveraging Blockchain and AI for Efficient Carbon Credit Tracking and Management,'' \emph{2025 IEEE 2nd International Conference on Information Technology, Electronics and Intelligent Communication Systems (ICITEICS)}, 2025.
+
+\bibitem{ref91} A. Boumaiza and K. Maher, ``Leveraging blockchain technology to enhance transparency and efficiency in carbon trading markets,'' \emph{International Journal of Electrical Power and Energy Systems}, 2024.
+
+\bibitem{ref92} T. Schloesser and K. Schulz, ``Distributed Ledger Technology and Climate Finance (Chapter 13, Green Digital Finance and Sustainable Development Goals),'' \emph{Green Digital Finance and Sustainable Development Goals (Economics, Law, and Institutions in Asia Pacific), Springer}, 2022.
+
+\bibitem{ref93} S. Ou, Y. Xu, Z. Zhang, L. Zhang, and M.-C. Huang, ``SolarChain: Bridging Physical Law, Verifiable Trust, and Sustainable Markets for Urban Energy Resilience,'' \emph{arXiv preprint arXiv:2605.23162}, 2026.
+
+\bibitem{ref94} A. V. Hirlekar, ``A Decentralized Blue-Carbon MRV System and Tokenized Carbon Credit Marketplace with Gasless Transactions, IoT Telemetry, and ML-Driven SOC Estimation,'' \emph{Proceedings of the 6th International Conference on IoT Based Control Networks and Intelligent Systems (ICICNIS 2025), IEEE}, 2025.
+
+\bibitem{ref95} J. Ding and Y. Lu, ``A hybrid IoT-Hadoop-blockchain architecture for decentralized MRV and carbon data governance,'' \emph{Frontiers in Climate}, 2026.
+
+\bibitem{ref96} S. Gupta, K. Vanteru, S. Reddy, and B. Madupati, ``AI-Enhanced Blockchain Networks for Climate Change Monitoring and Carbon Credit Verification,'' \emph{Proceedings of the 2025 4th International Conference on Frontiers of Artificial Intelligence and Machine Learning (FAIML 2025), ACM}, 2025.
+
+\bibitem{ref97} M.-F. Körner, C. Leinauer, T. Ströher, and J. Strüker, ``Digital Measuring, Reporting, and Verification (dMRV) for Decarbonization,'' \emph{Business \& Information Systems Engineering}, 2025.
+
+\bibitem{ref98} A. A. Khan, A. Alsufyani, N. Alsufyani, M. A. Mohamed, and S. Ullah, ``Temporal deep learning enhanced remote sensing for environmental degradation monitoring with blockchain in dense mining regions of underdeveloping countries,'' \emph{Environmental Sciences Europe}, 2025.
+
+\bibitem{ref99} Q. Zou, W. Yu, and Z. Bao, ``A Blockchain Solution for Remote Sensing Data Management Model,'' \emph{Applied Sciences}, 2023.
+
+\bibitem{ref100} Y. Liu and Y. Chang, ``Blockchain-Based Method for Spatial Retrieval and Verification of Remote Sensing Images,'' \emph{Sensors}, 2024.
+
+\bibitem{ref101} A. Razzaq et al., ``Blockchain-Enabled Decentralized Secure Big Data of Remote Sensing,'' \emph{Electronics}, 2022.
+
+\bibitem{ref102} L. Zhang, Y. Gao, J. Chen, X. Wang, Z. Huang, and D. Wei, ``Research on Remote Sensing Data Sharing Model Based on Blockchain Technology,'' \emph{Proceedings of ICBTA 2019 (ACM)}, 2019.
+
+\bibitem{ref103} A. A. Khan et al., ``Secure Remote Sensing Data With Blockchain Distributed Ledger Technology: A Solution for Smart Cities,'' \emph{IEEE Access}, 2024.
+
+\bibitem{ref104} H. Di, ``Blockchain-based carbon footprint tracking and circular network construction for the sharing economy,'' \emph{International Journal of Information and Communication Technology}, 2026.
+
+\bibitem{ref105} J. Brandt et al., ``CHMv2: Improvements in Global Canopy Height Mapping using DINOv3,'' \emph{Scientific Data}, 2026.
+
+\bibitem{ref106} J. Dimasaka, E. So, and C. Geiß, ``Global Mapping of Exposure and Physical Vulnerability Dynamics in Least Developed Countries using Remote Sensing and Machine Learning,'' \emph{ICLR 2024 Machine Learning for Remote Sensing (ML4RS) Workshop (arXiv preprint arXiv:2404.01748)}, 2024.
+
+\bibitem{ref107} L. Xu et al., ``From Adversarial Competition to Iterative Refinement: A Critical Review of Generative AI for Remote Sensing Scene Classification,'' \emph{IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing}, 2026.
+
+\bibitem{ref108} B. Wang, X. Yang, J. Wu, P. Yang, and R. Meng, ``Blockchain-Based Secure Trading of Remote Sensing Images With Privacy-Preserving Retrieval and Zero-Watermarking,'' \emph{IEEE Transactions on Geoscience and Remote Sensing}, 2025.
+
+\bibitem{ref109} F. Golshani and A. Mankar, ``Democratized Carbon Credit Trading on a Blockchain Platform,'' \emph{Technology and Innovation}, 2025.
+
+\bibitem{ref110} A. Khanna and P. Maheshwari, ``Blockchain-Powered NFTs: A Paradigm Shift in Carbon Credit Transactions for Traceability, Transparency, and Accountability,'' \emph{Information Systems: 20th European, Mediterranean, and Middle Eastern Conf. (EMCIS 2023), Dubai, UAE, LNBIP 501, Springer, pp. 75--87}, 2024.
+\end{thebibliography}
+
+\end{document}
+

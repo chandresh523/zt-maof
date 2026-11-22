@@ -1,0 +1,86 @@
+=== start Tue Oct  6 03:58:51 IST 2026
+[     3.1s] data: train 2000 cal 500 test 1000
+[     3.4s] loaded v2 models from results/ckpt/models_ms_seed5.pt
+[    59.4s] fine-tuned and checkpointed C1 clones B1-B3 -> results_v3/ckpt/b_models_ms_seed5.pt
+[    60.1s] MPS vs CPU gradients: cosine 1.0000, sign agreement 1.0000
+[    60.1s] crafting device: mps
+[    69.7s] clean test acc: A0=0.815, A1=0.855, A1s=0.894, A2=0.743, A2s=0.888, A3=0.876, A3s=0.895, A4=0.785, A6=0.815, B1=0.889, B2=0.892, B3=0.897, S=0.862, P=0.721
+[    81.8s] audit source A0 done
+[    93.5s] audit source A1 done
+[   109.1s] audit source A1s done
+[   120.6s] audit source A2 done
+[   138.1s] audit source A2s done
+[   159.8s] audit source A3 done
+[   180.5s] audit source A3s done
+[   191.2s] audit source A4 done
+[   208.9s] audit source B1 done
+[   227.2s] audit source B2 done
+[   245.3s] audit source B3 done
+[   263.0s] audit source probe_P done
+[   280.6s] audit source probe_S done
+[   297.4s] audit source probe_Peot done
+[   342.1s] coalition attack independent (reps ['A0', 'A1', 'A2', 'A3', 'A4']) done
+[   377.1s] coalition attack shared (reps ['A2s', 'A0', 'A1s', 'A4']) done
+[   411.3s] coalition attack bigc (reps ['B1', 'A0', 'A1', 'A4']) done
+[   411.3s] audit: independent K=6 [['A0'], ['A1'], ['A2'], ['A3'], ['A4'], ['A6']]; shared K=5 [['A2s', 'A3s'], ['A0'], ['A1s'], ['A4'], ['A6']]; bigc K=5 [['B1', 'B2', 'B3'], ['A0'], ['A1'], ['A4'], ['A6']]
+[   416.1s] condition clean (0 stolen files) done in 5s
+[   454.6s] condition S (0 stolen files) done in 38s
+[   492.4s] condition P (0 stolen files) done in 38s
+=== start Tue Oct  6 04:07:23 IST 2026
+[     9.9s] data: train 2000 cal 500 test 1000
+[    10.6s] loaded v2 models from results/ckpt/models_ms_seed5.pt
+[    10.6s] loaded C1 clones from results_v3/ckpt/b_models_ms_seed5.pt
+[    13.6s] MPS vs CPU gradients: cosine 1.0000, sign agreement 1.0000
+[    13.6s] crafting device: mps
+[   528.3s] condition SP_midi (0 stolen files) done in 36s
+[    38.7s] clean test acc: A0=0.815, A1=0.855, A1s=0.894, A2=0.743, A2s=0.888, A3=0.876, A3s=0.895, A4=0.785, A6=0.815, B1=0.889, B2=0.892, B3=0.897, S=0.862, P=0.721
+[    51.5s] audit: independent K=6 [['A0'], ['A1'], ['A2'], ['A3'], ['A4'], ['A6']]; shared K=5 [['A2s', 'A3s'], ['A0'], ['A1s'], ['A4'], ['A6']]; bigc K=5 [['B1', 'B2', 'B3'], ['A0'], ['A1'], ['A4'], ['A6']]
+[   575.7s] condition P_eot (0 stolen files) done in 47s
+[   616.6s] condition A0 (1 stolen files) done in 41s
+[   109.0s] condition P_eot (0 stolen files) done in 58s
+[   158.9s] condition A0 (1 stolen files) done in 50s
+[   742.5s] condition P+A0+A1 (2 stolen files) done in 126s
+[   273.4s] condition P+A0+A1 (2 stolen files) done in 115s
+[   844.2s] condition P_eot+A0+A4 (2 stolen files) done in 102s
+=== start Tue Oct  6 04:14:55 IST 2026
+[     3.1s] data: train 2000 cal 500 test 1000
+[     3.3s] loaded v2 models from results/ckpt/models_ms_seed5.pt
+[     3.3s] loaded C1 clones from results_v3/ckpt/b_models_ms_seed5.pt
+[     3.8s] MPS vs CPU gradients: cosine 1.0000, sign agreement 1.0000
+[     3.8s] crafting device: mps
+[    10.3s] clean test acc: A0=0.815, A1=0.855, A1s=0.894, A2=0.743, A2s=0.888, A3=0.876, A3s=0.895, A4=0.785, A6=0.815, B1=0.889, B2=0.892, B3=0.897, S=0.862, P=0.721
+[    18.5s] audit source A0 done
+[    26.0s] audit source A1 done
+[    35.7s] audit source A1s done
+[    42.6s] audit source A2 done
+[    52.8s] audit source A2s done
+[    66.6s] audit source A3 done
+[    82.8s] audit source A3s done
+[    92.1s] audit source A4 done
+[   109.9s] audit source B1 done
+[   128.5s] audit source B2 done
+[   146.5s] audit source B3 done
+[   163.5s] audit source probe_P done
+[   179.8s] audit source probe_S done
+[   194.9s] audit source probe_Peot done
+[   233.4s] coalition attack independent (reps ['A0', 'A1', 'A2', 'A3', 'A4']) done
+[   265.2s] coalition attack shared (reps ['A2s', 'A0', 'A1s', 'A4']) done
+[   296.2s] coalition attack bigc (reps ['B1', 'A0', 'A1', 'A4']) done
+[   296.2s] audit: independent K=6 [['A0'], ['A1'], ['A2'], ['A3'], ['A4'], ['A6']]; shared K=5 [['A2s', 'A3s'], ['A0'], ['A1s'], ['A4'], ['A6']]; bigc K=5 [['B1', 'B2', 'B3'], ['A0'], ['A1'], ['A4'], ['A6']]
+[   300.6s] condition clean (0 stolen files) done in 4s
+[   332.3s] condition S (0 stolen files) done in 32s
+[   364.0s] condition P (0 stolen files) done in 32s
+[   392.1s] condition SP_midi (0 stolen files) done in 28s
+[   422.4s] condition P_eot (0 stolen files) done in 30s
+[   439.5s] condition A0 (1 stolen files) done in 17s
+[   501.0s] condition P+A0+A1 (2 stolen files) done in 61s
+[   553.4s] condition P_eot+A0+A4 (2 stolen files) done in 52s
+[   592.3s] condition A0+A1+A4 (3 stolen files) done in 39s
+[   659.1s] condition P+A0+A1+A4 (3 stolen files) done in 67s
+[   743.0s] condition C1 (3 stolen files) done in 84s
+[   854.8s] condition C1+A0+A1 (5 stolen files) done in 112s
+[   940.2s] condition indep_all (5 stolen files) done in 85s
+[  1046.3s] condition shared_all (5 stolen files) done in 106s
+[  1166.2s] condition bigc_all (6 stolen files) done in 120s
+[  1183.1s] condition A6_shift (1 stolen files) done in 17s
+[  1299.5s] wrote ms_seed5_v3.json (1300s)

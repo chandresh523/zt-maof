@@ -1,0 +1,21 @@
+{
+  "name": "zt-maof-onchain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ZT-MAOF on-chain layer: verifier registry, satellite-pass registry, gated ERC-1155 credit minter with BLS12-381 aggregate verification (EIP-2537), disputes and equivocation slashing.",
+  "license": "MIT",
+  "scripts": {
+    "setup": "npm install && python3 -m venv .venv && .venv/bin/pip install -r attest/requirements.txt",
+    "build": "node scripts/build.js",
+    "test": "node scripts/build.js && node --test test/*.test.js",
+    "gas": "node scripts/build.js && node scripts/gas.js"
+  },
+  "devDependencies": {
+    "@noble/curves": "1.9.7",
+    "@noble/hashes": "1.8.0",
+    "@openzeppelin/contracts": "5.4.0",
+    "ethers": "6.15.0",
+    "hardhat": "2.28.6",
+    "solc": "0.8.30"
+  }
+}

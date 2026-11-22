@@ -1,0 +1,13 @@
+max |recomputed - stored| per seed, spoof or correct: 0.0
+max |pooled recomputed - results_v3.json|: 0.0
+independent raw  files for 5%: 5, 10%: 5; max spoof by files {0: np.float64(1.2), 1: np.float64(1.4), 2: np.float64(2.4), 3: np.float64(4.8), 5: np.float64(22.9), 6: np.float64(22.9)}
+independent cfa  files for 5%: 5, 10%: 5; max spoof by files {0: np.float64(1.2), 1: np.float64(1.4), 2: np.float64(2.4), 3: np.float64(4.8), 5: np.float64(22.9), 6: np.float64(22.9)}
+independent both files for 5%: 5, 10%: 5; max spoof by files {0: np.float64(1.2), 1: np.float64(1.4), 2: np.float64(2.4), 3: np.float64(4.8), 5: np.float64(22.9), 6: np.float64(22.9)}
+shared      raw  files for 5%: 2, 10%: 5; max spoof by files {0: np.float64(2.3), 1: np.float64(2.3), 2: np.float64(6.2), 3: np.float64(6.2), 5: np.float64(23.7), 6: np.float64(23.7)}
+shared      cfa  files for 5%: 2, 10%: 5; max spoof by files {0: np.float64(1.9), 1: np.float64(1.9), 2: np.float64(5.1), 3: np.float64(5.1), 5: np.float64(21.5), 6: np.float64(21.5)}
+shared      both files for 5%: 2, 10%: 5; max spoof by files {0: np.float64(1.9), 1: np.float64(1.9), 2: np.float64(5.1), 3: np.float64(5.1), 5: np.float64(21.5), 6: np.float64(21.5)}
+bigc        raw  files for 5%: 2, 10%: 5; max spoof by files {0: np.float64(1.9), 1: np.float64(1.9), 2: np.float64(5.2), 3: np.float64(7.3), 5: np.float64(21.9), 6: np.float64(23.5)}
+bigc        cfa  files for 5%: 3, 10%: 6; max spoof by files {0: np.float64(1.0), 1: np.float64(1.1), 2: np.float64(2.6), 3: np.float64(7.4), 5: np.float64(7.4), 6: np.float64(20.6)}
+bigc        both files for 5%: 3, 10%: 6; max spoof by files {0: np.float64(1.0), 1: np.float64(1.1), 2: np.float64(2.6), 3: np.float64(7.3), 5: np.float64(7.3), 6: np.float64(20.6)}
+G5 eq1_x1.0 ratio of pooled means: blind cut 91.4%, aware cut 85.8%
+G5 eq1_x1.0 per-seed median cut: blind 84.8%, aware 76.9% (n=20); min aware cut -10.8%; FR mean 4.8%

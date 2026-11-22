@@ -1,0 +1,22 @@
+=== start Mon Oct  5 05:32:22 IST 2026
+[    5.4s] data ms: C=13 train=2000 cal=500 test=1000 public=2000 B10 (cirrus) at index 9; order B01-B02-B03-B04-B05-B06-B07-B08-B09-B10-B11-B12-B8A
+[   25.7s] trained A0 (ch8_L2_relu+identity)
+[   60.5s] trained A1 (ch16_L3_relu+hflip)
+[   96.6s] trained A2 (ch12_L2_gelu+blur3x3)
+[  144.8s] trained A3 (ch20_L3_gelu+gain_jitter)
+[  169.2s] trained A4 (ch10_L2_relu+identity)
+[  182.8s] trained A6 (spectral-index rules)
+[  287.4s] trained S and P on the public split
+[  302.9s] fine-tuned A1 (ch24_L3_relu+hflip (fine-tuned from P, head))
+[  347.2s] fine-tuned A2 (ch24_L3_relu+blur3x3 (fine-tuned from P, full))
+[  365.3s] fine-tuned A3 (ch24_L3_relu+gain_jitter (fine-tuned from P, partial))
+[  407.6s] trained CDI regressor R
+[  407.7s] checkpointed trained models
+[  417.7s] clean test acc: indep:A0=0.829, indep:A1=0.847, indep:A2=0.850, indep:A3=0.852, indep:A4=0.830, shared:A1=0.919, shared:A2=0.885, shared:A3=0.883, ext:S=0.869, ext:P=0.894, ext:A6=0.823
+[  842.9s] crafted test-time perturbations
+[ 1104.3s] [independent] audit K (pgd,ucb): all=6 [['A0'], ['A1'], ['A2'], ['A3'], ['A4'], ['A6']] | cnn=5 | coalition all6=0.20666666666666667 raw=0.20666666666666667
+[ 1128.0s] [independent] committee evaluation done
+[ 1442.8s] [shared] audit K (pgd,ucb): all=6 [['A0'], ['A1'], ['A2'], ['A3'], ['A4'], ['A6']] | cnn=5 | coalition all6=0.22444444444444445 raw=0.22444444444444445
+[ 1466.5s] [shared] committee evaluation done
+[ 1504.2s] quantity channel done
+[ 1504.2s] wrote ms_seed1.json

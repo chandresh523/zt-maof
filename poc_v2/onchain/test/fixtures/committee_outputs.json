@@ -1,0 +1,58 @@
+{
+  "description": "Committee outputs for one seed of the seven-agent committee on EuroSAT-MS tiles (synthetic test fixture). Quantities are whole tCO2e per 64x64 tile (40.96 ha), from CO2e = 44/12 * 0.47 * AGB * 40.96. 'agree' lists the ids of the verifiers whose class vote and carbon estimate matched the consensus. Keys come from public test seeds: never use them for anything real. 'expect' is the outcome the end-to-end test asserts.",
+  "verifiers": [
+    { "id": 0, "name": "A1", "model": "ResNet-50, ImageNet-1k, 13-band", "keySeed": "zt-maof/fixture/A1" },
+    { "id": 1, "name": "A2", "model": "DenseNet-121, ImageNet-1k, 13-band", "keySeed": "zt-maof/fixture/A2" },
+    { "id": 2, "name": "A3", "model": "EfficientNet-B0, ImageNet-1k, 13-band", "keySeed": "zt-maof/fixture/A3" },
+    { "id": 3, "name": "A4", "model": "ViT-B/16, ImageNet-21k, 13-band", "keySeed": "zt-maof/fixture/A4" },
+    { "id": 4, "name": "A5", "model": "MobileNetV3-Small, from scratch", "keySeed": "zt-maof/fixture/A5" },
+    { "id": 5, "name": "A6", "model": "spectral-index random forest", "keySeed": "zt-maof/fixture/A6" },
+    { "id": 6, "name": "A7", "model": "Sentinel-1 VV/VH CNN", "keySeed": "zt-maof/fixture/A7" }
+  ],
+  "clusters": [["A1"], ["A2"], ["A3"], ["A4"], ["A5"], ["A6"], ["A7"]],
+  "tStar": 6,
+  "minRadius": 0.25,
+  "maxAgeDays": 5,
+  "classes": {
+    "AnnualCrop": 0, "Forest": 1, "HerbaceousVegetation": 2, "Highway": 3, "Industrial": 4,
+    "Pasture": 5, "PermanentCrop": 6, "Residential": 7, "River": 8, "SeaLake": 9
+  },
+  "bands": {
+    "AnnualCrop": [20, 900],
+    "Forest": [2000, 16000],
+    "HerbaceousVegetation": [100, 4000],
+    "Pasture": [50, 1500],
+    "PermanentCrop": [200, 4000]
+  },
+  "scenes": [
+    { "scene": "S2A_MSIL1C_20171012T103021_N0205_R108_T32UMU_20171012T103020", "ageHours": 30 },
+    { "scene": "S2B_MSIL1C_20171017T103009_N0205_R108_T32ULU_20171017T103009", "ageHours": 6 },
+    { "scene": "S2A_MSIL1C_20171002T103011_N0205_R108_T32UMV_20171002T103011", "ageHours": 200 }
+  ],
+  "tiles": [
+    { "tile": "Forest_1023", "classId": 1, "quantityTco2e": 10588, "agree": [0, 1, 2, 3, 4, 5, 6],
+      "scene": "S2A_MSIL1C_20171012T103021_N0205_R108_T32UMU_20171012T103020", "epoch": 41, "certifiedRadiusL2": 0.47, "expect": "mint" },
+    { "tile": "Forest_2378", "classId": 1, "quantityTco2e": 8742, "agree": [0, 1, 2, 3, 5, 6],
+      "scene": "S2A_MSIL1C_20171012T103021_N0205_R108_T32UMU_20171012T103020", "epoch": 41, "certifiedRadiusL2": 0.39, "expect": "mint" },
+    { "tile": "HerbaceousVegetation_874", "classId": 2, "quantityTco2e": 1059, "agree": [0, 1, 2, 4, 5, 6],
+      "scene": "S2B_MSIL1C_20171017T103009_N0205_R108_T32ULU_20171017T103009", "epoch": 42, "certifiedRadiusL2": 0.33, "expect": "mint" },
+    { "tile": "Pasture_1290", "classId": 5, "quantityTco2e": 353, "agree": [0, 1, 2, 3, 4, 5],
+      "scene": "S2B_MSIL1C_20171017T103009_N0205_R108_T32ULU_20171017T103009", "epoch": 42, "certifiedRadiusL2": 0.29, "expect": "mint" },
+    { "tile": "PermanentCrop_311", "classId": 6, "quantityTco2e": 1765, "agree": [1, 2, 3, 4, 5, 6],
+      "scene": "S2B_MSIL1C_20171017T103009_N0205_R108_T32ULU_20171017T103009", "epoch": 42, "certifiedRadiusL2": 0.52, "expect": "mint" },
+    { "tile": "AnnualCrop_2045", "classId": 0, "quantityTco2e": 212, "agree": [0, 1, 2, 3, 4, 5, 6],
+      "scene": "S2A_MSIL1C_20171012T103021_N0205_R108_T32UMU_20171012T103020", "epoch": 41, "certifiedRadiusL2": 0.61, "expect": "mint" },
+    { "tile": "Pasture_655", "classId": 5, "quantityTco2e": 401, "agree": [0, 1, 2, 5, 6],
+      "scene": "S2A_MSIL1C_20171012T103021_N0205_R108_T32UMU_20171012T103020", "epoch": 41, "certifiedRadiusL2": 0.31,
+      "expect": "BelowThreshold", "note": "committee split 5-2: no quorum at tStar = 6" },
+    { "tile": "Pasture_1877", "classId": 5, "quantityTco2e": 4210, "agree": [0, 1, 2, 3, 4, 5, 6],
+      "scene": "S2B_MSIL1C_20171017T103009_N0205_R108_T32ULU_20171017T103009", "epoch": 42, "certifiedRadiusL2": 0.44,
+      "expect": "QuantityOutOfBand", "note": "unanimous class, but the carbon estimate is above the Pasture band (quantity inflation)" },
+    { "tile": "HerbaceousVegetation_99", "classId": 2, "quantityTco2e": 1210, "agree": [0, 1, 2, 3, 4, 6],
+      "scene": "S2B_MSIL1C_20171017T103009_N0205_R108_T32ULU_20171017T103009", "epoch": 42, "certifiedRadiusL2": 0.18,
+      "expect": "RadiusTooSmall", "note": "certified L2 radius below r_min" },
+    { "tile": "Forest_3001", "classId": 1, "quantityTco2e": 9930, "agree": [0, 1, 2, 3, 4, 5, 6],
+      "scene": "S2A_MSIL1C_20171002T103011_N0205_R108_T32UMV_20171002T103011", "epoch": 40, "certifiedRadiusL2": 0.45,
+      "expect": "StaleScene", "note": "scene older than maxAge" }
+  ]
+}

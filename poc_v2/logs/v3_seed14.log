@@ -1,0 +1,42 @@
+=== start Tue Oct  6 08:27:58 IST 2026
+[     3.2s] data: train 2000 cal 500 test 1000
+[   374.2s] trained and checkpointed v2 models -> results/ckpt/models_ms_seed14.pt
+[   434.3s] fine-tuned and checkpointed C1 clones B1-B3 -> results_v3/ckpt/b_models_ms_seed14.pt
+[   435.1s] MPS vs CPU gradients: cosine 1.0000, sign agreement 0.9999
+[   435.1s] crafting device: mps
+[   445.0s] clean test acc: A0=0.806, A1=0.852, A1s=0.901, A2=0.793, A2s=0.890, A3=0.841, A3s=0.908, A4=0.805, A6=0.817, B1=0.898, B2=0.915, B3=0.883, S=0.847, P=0.845
+[   457.5s] audit source A0 done
+[   468.8s] audit source A1 done
+[   483.7s] audit source A1s done
+[   494.6s] audit source A2 done
+[   510.5s] audit source A2s done
+[   528.8s] audit source A3 done
+[   548.7s] audit source A3s done
+[   559.1s] audit source A4 done
+[   576.8s] audit source B1 done
+[   594.3s] audit source B2 done
+[   611.8s] audit source B3 done
+[   629.2s] audit source probe_P done
+[   646.5s] audit source probe_S done
+[   662.6s] audit source probe_Peot done
+[   705.5s] coalition attack independent (reps ['A0', 'A1', 'A2', 'A3', 'A4']) done
+[   741.2s] coalition attack shared (reps ['A2s', 'A0', 'A1s', 'A4']) done
+[   775.4s] coalition attack bigc (reps ['B1', 'A0', 'A1', 'A4']) done
+[   775.4s] audit: independent K=6 [['A0'], ['A1'], ['A2'], ['A3'], ['A4'], ['A6']]; shared K=5 [['A2s', 'A3s'], ['A0'], ['A1s'], ['A4'], ['A6']]; bigc K=5 [['B1', 'B2', 'B3'], ['A0'], ['A1'], ['A4'], ['A6']]
+[   780.3s] condition clean (0 stolen files) done in 5s
+[   815.2s] condition S (0 stolen files) done in 35s
+[   850.0s] condition P (0 stolen files) done in 35s
+[   881.0s] condition SP_midi (0 stolen files) done in 31s
+[   914.1s] condition P_eot (0 stolen files) done in 33s
+[   932.0s] condition A0 (1 stolen files) done in 18s
+[   990.8s] condition P+A0+A1 (2 stolen files) done in 59s
+[  1051.0s] condition P_eot+A0+A4 (2 stolen files) done in 60s
+[  1100.1s] condition A0+A1+A4 (3 stolen files) done in 49s
+[  1172.1s] condition P+A0+A1+A4 (3 stolen files) done in 72s
+[  1263.2s] condition C1 (3 stolen files) done in 91s
+[  1382.5s] condition C1+A0+A1 (5 stolen files) done in 119s
+[  1471.0s] condition indep_all (5 stolen files) done in 89s
+[  1572.4s] condition shared_all (5 stolen files) done in 101s
+[  1690.4s] condition bigc_all (6 stolen files) done in 118s
+[  1707.2s] condition A6_shift (1 stolen files) done in 17s
+[  1831.5s] wrote ms_seed14_v3.json (1832s)

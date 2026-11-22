@@ -1,0 +1,20 @@
+1) Same arithmetic as the pre-amendment code (every model on the CPU)
+  [pass] plain PGD, A1 + A4: max |diff| 0.0e+00
+  [pass] MI-DI with an EOT group (A3 | A4) + A5 + A6d: max |diff| 0.0e+00
+  [pass] single model: max |diff| 0.0e+00
+  [pass] spoof-then-inflate (pgd_joint): max |diff| 0.0e+00
+2) Hybrid placement (ViT-B on the CPU in a worker thread, the rest on mps)
+  [pass] ViT-B crafts on the CPU
+  [pass] ResNet-50 crafts on mps
+  [pass] votes: ViT-B copy on mps
+  [pass] the worker thread changes nothing (vs the same placement without it): 100.00% of pixels identical; same run twice 100.00%
+  [pass] perturbation within eps: max 8.000/255
+  [pass] PGD (MI-DI, EOT group): drift from the all-CPU result no larger than the GPU worker's: pixels identical to all-CPU: hybrid 92.07%, all on the GPU 92.07%
+  [pass] spoof-then-inflate: drift no larger than the GPU worker's: hybrid 100.00%, all on the GPU 100.00%
+3) Speed: one PGD step through A1-A5 + A6d, batch 64
+     all on the GPU     50.26 ms per tile-step
+     hybrid             10.76 ms per tile-step
+  [pass] hybrid faster than all on the GPU: 4.7x
+4) A complete tiny run of run_v4.py --device hybrid (output in smoke_hybrid/)
+  [pass] tiny end-to-end run: exit 0, 122 s, log: logs/smoke_hybrid.log
+ALL CHECKS PASSED (174 s)

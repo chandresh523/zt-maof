@@ -1,0 +1,606 @@
+% references.bib -- ZT-MAOF conference version
+% Built 5 Oct 2026 from the 134-PDF library (papers/) and reference_audit.md.
+% Metadata source for every library entry: the PDF itself (masthead, footer,
+% or "cite this article" block).  External entries: publisher/indexing pages
+% or the standard published form; anything not checked against a primary
+% source carries a "% CHECK" comment.
+%
+% Keys of the 20 entries in the current draft are unchanged, so existing
+% \cite commands keep working.  BibTeX only prints what is cited, so Tier B
+% entries cost nothing unless a \cite pulls them in.
+%
+% Journal and proceedings names are written in IEEE abbreviated form (saves
+% lines in a 6-page paper).  Entries with more than six authors use
+% "and others" (rendered "et al." by IEEEtran.bst), per IEEE style.
+%
+% Two cited titles contain words the manuscript's own prose avoids
+% ("Delving", "Unlocking").  They are titles of other people's work and are
+% kept verbatim.
+
+% =====================================================================
+% TIER A -- cite.  Draft reference number in [brackets], library # after.
+% =====================================================================
+
+% [1] #92 -- oracle problem (canonical)
+@misc{chainlink,
+  author       = {Ellis, Steve and Juels, Ari and Nazarov, Sergey},
+  title        = {{ChainLink}: A Decentralized Oracle Network},
+  howpublished = {White paper},
+  year         = {2017},
+}
+
+% [2] #9 -- universal attacks in RS.  Cite the journal version, not arXiv.
+%     Integrity fix: the open-access gap is 56--95 pp, not 60--95.
+@article{uaers,
+  author  = {Xu, Yonghao and Ghamisi, Pedram},
+  title   = {Universal Adversarial Examples in Remote Sensing: Methodology and Benchmark},
+  journal = {IEEE Trans. Geosci. Remote Sens.},
+  volume  = {60},
+  year    = {2022},
+  note    = {{A}rt. no. 5619815},
+  doi     = {10.1109/TGRS.2022.3156392},
+}
+
+% [3] #67 -- gray-box attack through a public pretrained backbone (84.24%).
+%     Core citation for the shared-backbone arm.
+@article{anm,
+  author  = {Bai, Tao and Tian, Xingjian and Xu, Yonghao and Wen, Bihan},
+  title   = {On the Adversarial Vulnerabilities of Transfer Learning in Remote Sensing},
+  journal = {IEEE Trans. Geosci. Remote Sens.},
+  volume  = {63},
+  year    = {2025},
+  note    = {{A}rt. no. 5650616},
+  doi     = {10.1109/TGRS.2025.3614488},
+}
+
+% [4] #41 -- single-band FGSM on EuroSAT, 96.72% clean accuracy, drops of 2.59--16.68 pp.
+@inproceedings{band,
+  author    = {Temenos, Anastasios and Temenos, Nikos and Rallis, Ioannis and Bakalos, Nikolaos and Doulamis, Anastasios and Doulamis, Nikolaos},
+  title     = {Band-Focused Adversarial Attacks on Multispectral Images Exposing Hidden Vulnerabilities in Land Use Land Cover Scenery Classification},
+  booktitle = {Proc. IEEE Int. Geosci. Remote Sens. Symp. (IGARSS)},
+  year      = {2025},
+  pages     = {4084--4088},
+  doi       = {10.1109/IGARSS55030.2025.11242253},
+}
+
+% [7] #75 -- dynamic BFT oracle, N >= 3f+1.  Proceedings carry no page range.
+@inproceedings{senfeed,
+  author    = {Zeng, Hao and Cui, Helei and Wang, Cong and Zhang, Bo and Yu, Zhiwen and Guo, Bin},
+  title     = {{SenFEED}: Dynamic Decentralized Oracle Services for Accurate and Real-Time Sensor Data},
+  booktitle = {Proc. IEEE Conf. Comput. Commun. (INFOCOM)},
+  address   = {London, U.K.},
+  year      = {2025},
+  doi       = {10.1109/INFOCOM55648.2025.11044714},
+}
+
+% [8] #87 -- zero-trust oracle, 40% malicious tolerance.
+@article{zonia,
+  author  = {Gigli, Lorenzo and Zyrianoff, Ivan and Montori, Federico and Sciullo, Luca and Kamienski, Carlos A. and Di Felice, Marco},
+  title   = {{ZONIA}: A Zero-Trust Oracle System for Blockchain {IoT} Applications},
+  journal = {IEEE Internet Things J.},
+  volume  = {12},
+  number  = {20},
+  pages   = {42021--42044},
+  month   = oct,
+  year    = {2025},
+  doi     = {10.1109/JIOT.2025.3591301},
+}
+
+% [9] #40 -- reputation-and-voting oracle, 36--64% tolerance.
+@article{bivo,
+  author  = {Jebari, Boutaina and Ibrahimi, Khalil and Ghogho, Mounir and Tembine, Hamidou},
+  title   = {{BIVO}---{A} Decentralized Oracle Solution for Data Authenticity in Blockchain-Based {IoT} Networks},
+  journal = {IEEE Internet Things J.},
+  volume  = {12},
+  number  = {6},
+  pages   = {7259--7276},
+  month   = mar,
+  year    = {2025},
+  doi     = {10.1109/JIOT.2024.3495563},
+}
+
+% [10] #12 -- physical Byzantine oracle (robot swarm).  Preprint; no
+%      peer-reviewed version found.  Integrity fix: drop "LED jamming".
+@misc{swarm,
+  author       = {Pacheco, Alexandre and Zhao, Hanqing and Strobel, Volker and Roukny, Tarik and Dudek, Gregory and Reina, Andreagiovanni and Dorigo, Marco},
+  title        = {{Swarm Oracle}: Trustless Blockchain Agreements through Robot Swarms},
+  howpublished = {arXiv:2509.15956},
+  year         = {2025},
+}
+
+% [11] #23 -- closest four-way prior art; 63 -> 92% fraud detection.
+@inproceedings{aienh,
+  author    = {Gupta, Shubham and Vanteru, Kusumakumari and Reddy, Srinivas and Madupati, Bhanuprakash},
+  title     = {{AI}-Enhanced Blockchain Networks for Climate Change Monitoring and Carbon Credit Verification},
+  booktitle = {Proc. 4th Int. Conf. Frontiers Artif. Intell. Mach. Learn. (FAIML)},
+  publisher = {ACM},
+  address   = {Shenyang, China},
+  year      = {2025},
+  doi       = {10.1145/3748382.3748389},
+}
+
+% [12] #131 -- TEE-backed trust-aware consensus.
+@article{trustaware,
+  author  = {Li, Lanlan and Liu, Charles Z. and Huang, Kejia and Deng, Ruiyi and Alrowaily, Majed Abdullah and Alghamdi, Mansoor and Alkhazi, Ibrahim S. and Alrashidi, Malek},
+  title   = {Trust-Aware Environmental State Consensus for Smart Agriculture with {TEE}-Enabled Sensing and {Byzantine}-Resilient Blockchain Coordination},
+  journal = {Sensors},
+  volume  = {26},
+  number  = {14},
+  year    = {2026},
+  note    = {{A}rt. no. 4577},
+  doi     = {10.3390/s26144577},
+}
+
+% [13] #101 -- IoT-Hadoop-blockchain MRV.
+@article{hybridmrv,
+  author  = {Ding, Jingyuan and Lu, Yuan},
+  title   = {A Hybrid {IoT}-{Hadoop}-Blockchain Architecture for Decentralized {MRV} and Carbon Data Governance},
+  journal = {Front. Clim.},
+  volume  = {8},
+  year    = {2026},
+  note    = {{A}rt. no. 1776972},
+  doi     = {10.3389/fclim.2026.1776972},
+}
+
+% [14] #30 -- blue-carbon dMRV with an estimator never attacked; R^2 up to 0.91.
+@inproceedings{bluecarbon,
+  author    = {Hirlekar, A. V.},
+  title     = {A Decentralized Blue-Carbon {MRV} System and Tokenized Carbon Credit Marketplace with Gasless Transactions, {IoT} Telemetry, and {ML}-Driven {SOC} Estimation},
+  booktitle = {Proc. 6th Int. Conf. IoT Based Control Netw. Intell. Syst. (ICICNIS)},
+  year      = {2025},
+  pages     = {882--889},
+  doi       = {10.1109/ICICNIS66685.2025.11315559},
+}
+
+% [15] #19 -- certified defense against a corrupted minority, C < (N-1)/2.
+@inproceedings{ame,
+  author    = {Sun, Yanchao and Zheng, Ruijie and Hassanzadeh, Parisa and Liang, Yongyuan and Feizi, Soheil and Ganesh, Sumitra and Huang, Furong},
+  title     = {Certifiably Robust Policy Learning against Adversarial Multi-Agent Communication},
+  booktitle = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year      = {2023},
+}
+
+% [16] #56 -- ensemble vulnerability grows with gradient correlation.
+%      Integrity fix: 1/sqrt(N) holds only at zero correlation (Theorem 1).
+@inproceedings{hetens,
+  author    = {Wu, Yanzhao and Chow, Ka-Ho and Wei, Wenqi and Liu, Ling},
+  title     = {Exploring Model Learning Heterogeneity for Boosting Ensemble Robustness},
+  booktitle = {Proc. IEEE Int. Conf. Data Mining (ICDM)},
+  year      = {2023},
+  pages     = {648--657},
+  doi       = {10.1109/ICDM58522.2023.00074},
+}
+
+% [17] #63 -- content-oblivious cryptographic oracle transport.
+@article{bcodt,
+  author  = {Yu, Huifang and Wang, Han},
+  title   = {Lattice-Based Threshold Signcryption for Blockchain Oracle Data Transmission},
+  journal = {IEEE Trans. Intell. Transp. Syst.},
+  volume  = {24},
+  number  = {10},
+  pages   = {11057--11065},
+  month   = oct,
+  year    = {2023},
+  doi     = {10.1109/TITS.2023.3276920},
+}
+
+% [20] #17 -- physically realizable attacks across revisits (freshness gate).
+%      CHECK: page range from memory; the PDF states 4 pages, the ACM DL
+%      page could not be read (HTTP 403).
+@inproceedings{czaja,
+  author    = {Czaja, Wojciech and Fendley, Neil and Pekala, Michael and Ratto, Christopher and Wang, I-Jeng},
+  title     = {Adversarial Examples in Remote Sensing},
+  booktitle = {Proc. 26th ACM SIGSPATIAL Int. Conf. Adv. Geogr. Inf. Syst.},
+  address   = {Seattle, WA, USA},
+  year      = {2018},
+  pages     = {408--411},
+  doi       = {10.1145/3274895.3274904},
+}
+
+% #81 -- ReFi governance; VCM integrity as a commons problem.
+@article{refigov,
+  author  = {Diaz-Valdivia, Andres and Poblet-Balcell, Marta},
+  title   = {The Governance of the {ReFi} Ecosystem: Integrity in Voluntary Carbon Markets as a Common Resource},
+  journal = {Int. J. Commons},
+  volume  = {19},
+  number  = {1},
+  pages   = {100--119},
+  year    = {2025},
+  doi     = {10.5334/ijc.1410},
+}
+
+% #84 -- blockchain for VCM transparency (Perspective).
+@article{kan2025,
+  author  = {Kan, Caleb and Delina, Laurence L.},
+  title   = {Unlocking the Transformative Potential of Blockchain to Enhance Transparency and Efficiency in Voluntary Carbon Markets for a Sustainable Energy Transition},
+  journal = {Energy Res. Soc. Sci.},
+  volume  = {126},
+  year    = {2025},
+  note    = {{A}rt. no. 104177},
+  doi     = {10.1016/j.erss.2025.104177},
+}
+
+% #98 -- tokenized carbon credits, KlimaDAO case.
+@article{klimadao,
+  author  = {Ballesteros-Rodr{\'\i}guez, Alberto and De-Lucio, Juan and Sicilia, Miguel-{\'A}ngel},
+  title   = {Tokenized Carbon Credits in Voluntary Carbon Markets: The Case of {KlimaDAO}},
+  journal = {Front. Blockchain},
+  volume  = {7},
+  year    = {2024},
+  note    = {{A}rt. no. 1474540},
+  doi     = {10.3389/fbloc.2024.1474540},
+}
+
+% #106 -- blockchain carbon-market maturity.
+@article{sipthorpe,
+  author  = {Sipthorpe, Adam and Brink, Sabine and Van Leeuwen, Tyler and Staffell, Iain},
+  title   = {Blockchain Solutions for Carbon Markets Are Nearing Maturity},
+  journal = {One Earth},
+  volume  = {5},
+  number  = {7},
+  pages   = {779--791},
+  year    = {2022},
+  doi     = {10.1016/j.oneear.2022.06.004},
+}
+
+% #119 -- RS robustness survey and benchmark (replaces [5] if space is short).
+@article{mei2024,
+  author  = {Mei, Shaohui and Lian, Jiawei and Wang, Xiaofei and Su, Yuru and Ma, Mingyang and Chau, Lap-Pui},
+  title   = {A Comprehensive Study on the Robustness of Deep Learning-Based Image Classification and Object Detection in Remote Sensing: Surveying and Benchmarking},
+  journal = {J. Remote Sens.},
+  volume  = {4},
+  year    = {2024},
+  note    = {{A}rt. no. 0219},
+  doi     = {10.34133/remotesensing.0219},
+}
+
+% #122 -- dMRV framing.
+@article{korner2025,
+  author  = {K{\"o}rner, Marc-Fabian and Leinauer, Christina and Str{\"o}her, Tobias and Str{\"u}ker, Jens},
+  title   = {Digital Measuring, Reporting, and Verification ({dMRV}) for Decarbonization},
+  journal = {Bus. Inf. Syst. Eng.},
+  volume  = {67},
+  number  = {5},
+  pages   = {753--765},
+  year    = {2025},
+  doi     = {10.1007/s12599-025-00953-3},
+}
+
+% Current [19] -- randomized smoothing certificate (L2).
+@inproceedings{smoothing,
+  author    = {Cohen, Jeremy and Rosenfeld, Elan and Kolter, J. Zico},
+  title     = {Certified Adversarial Robustness via Randomized Smoothing},
+  booktitle = {Proc. 36th Int. Conf. Mach. Learn. (ICML)},
+  series    = {PMLR},
+  volume    = {97},
+  pages     = {1310--1320},
+  year      = {2019},
+}
+
+% =====================================================================
+% EXTERNAL MUST-CITES (not in the library)
+% =====================================================================
+
+% FGSM -- used in Sec. IV.
+@inproceedings{goodfellow2015,
+  author    = {Goodfellow, Ian J. and Shlens, Jonathon and Szegedy, Christian},
+  title     = {Explaining and Harnessing Adversarial Examples},
+  booktitle = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year      = {2015},
+}
+
+% PGD -- used in Sec. IV.
+@inproceedings{madry2018,
+  author    = {Madry, Aleksander and Makelov, Aleksandar and Schmidt, Ludwig and Tsipras, Dimitris and Vladu, Adrian},
+  title     = {Towards Deep Learning Models Resistant to Adversarial Attacks},
+  booktitle = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year      = {2018},
+}
+
+% Transfer between independently trained networks.
+@inproceedings{szegedy2014,
+  author    = {Szegedy, Christian and others},
+  title     = {Intriguing Properties of Neural Networks},
+  booktitle = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year      = {2014},
+}
+
+% Targeted examples rarely transfer between independent models; ensembles
+% of surrogates fix that.  Explains the weak pairwise rho and the coalition result.
+@inproceedings{liu2017,
+  author    = {Liu, Yanpei and Chen, Xinyun and Liu, Chang and Song, Dawn},
+  title     = {Delving into Transferable Adversarial Examples and Black-Box Attacks},
+  booktitle = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year      = {2017},
+}
+
+% Dataset.
+@article{helber2019,
+  author  = {Helber, Patrick and Bischke, Benjamin and Dengel, Andreas and Borth, Damian},
+  title   = {{EuroSAT}: A Novel Dataset and Deep Learning Benchmark for Land Use and Land Cover Classification},
+  journal = {IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens.},
+  volume  = {12},
+  number  = {7},
+  pages   = {2217--2226},
+  month   = jul,
+  year    = {2019},
+  doi     = {10.1109/JSTARS.2019.2918242},
+}
+
+% n >= 3f+1 and quorum intersection.
+@inproceedings{castro1999,
+  author    = {Castro, Miguel and Liskov, Barbara},
+  title     = {Practical {Byzantine} Fault Tolerance},
+  booktitle = {Proc. 3rd USENIX Symp. Oper. Syst. Design Implement. (OSDI)},
+  address   = {New Orleans, LA, USA},
+  year      = {1999},
+  pages     = {173--186},
+}
+
+% BLS multisignature with signer bitmap (replaces threshold-BLS).
+% CHECK: LNCS volume/pages/DOI are the standard published form; SpringerLink
+% could not be read (rate-limited).  Preprint: IACR ePrint 2018/483.
+@inproceedings{bdn2018,
+  author    = {Boneh, Dan and Drijvers, Manu and Neven, Gregory},
+  title     = {Compact Multi-Signatures for Smaller Blockchains},
+  booktitle = {Advances in Cryptology -- ASIACRYPT 2018},
+  series    = {LNCS},
+  volume    = {11273},
+  publisher = {Springer},
+  year      = {2018},
+  pages     = {435--464},
+  doi       = {10.1007/978-3-030-03329-3_15},
+}
+
+% Real-world over-crediting is procedural (baselines), not adversarial.
+@article{west2023,
+  author  = {West, Thales A. P. and others},
+  title   = {Action Needed to Make Carbon Offsets from Forest Conservation Work for Climate Change Mitigation},
+  journal = {Science},
+  volume  = {381},
+  number  = {6660},
+  pages   = {873--877},
+  year    = {2023},
+  doi     = {10.1126/science.ade3535},
+}
+
+% Optional: gradient-masking caveat for the non-differentiable A6.
+@inproceedings{athalye2018,
+  author    = {Athalye, Anish and Carlini, Nicholas and Wagner, David},
+  title     = {Obfuscated Gradients Give a False Sense of Security: Circumventing Defenses to Adversarial Examples},
+  booktitle = {Proc. 35th Int. Conf. Mach. Learn. (ICML)},
+  series    = {PMLR},
+  volume    = {80},
+  pages     = {274--283},
+  year      = {2018},
+}
+
+% =====================================================================
+% TIER B -- cite only if the venue's page rule leaves room.
+% =====================================================================
+
+% [5] #70 -- benchmark numbers verified (97.88 -> 54.14%), weak venue.
+%     Integrity fix: the draft's author names were wrong.  The PDF lists
+%     "Hemashree P" and "Padmavathi G" (not "H. Prakash and P. Gopalakrishnan").
+@inproceedings{rescollapse,
+  author    = {Hemashree, P. and Padmavathi, G.},
+  title     = {Resilience in Remote Sensing Image Classification: Evaluating Deep Learning Models against Adversarial Attacks},
+  booktitle = {Proc. 15th Int. Conf. Comput. Commun. Netw. Technol. (ICCCNT)},
+  year      = {2024},
+  doi       = {10.1109/ICCCNT61001.2024.10724534},
+}
+
+% [6] #29 -- AI-security survey for RS.  Does NOT use "green-spoofing".
+@article{aisec,
+  author  = {Xu, Yonghao and Bai, Tao and Yu, Weikang and Chang, Shizhen and Atkinson, Peter M. and Ghamisi, Pedram},
+  title   = {{AI} Security for Geoscience and Remote Sensing: Challenges and Future Trends},
+  journal = {IEEE Geosci. Remote Sens. Mag.},
+  volume  = {11},
+  number  = {2},
+  pages   = {60--85},
+  month   = jun,
+  year    = {2023},
+  doi     = {10.1109/MGRS.2023.3272825},
+}
+
+% [18] #28 -- freshness/anti-replay via oracles; weak venue.
+@inproceedings{novikov,
+  author    = {Novikov, Sergey and Nechesov, Andrey},
+  title     = {Formalizing Multi-Agent Systems in Multiblockchain Architectures via Oracles},
+  booktitle = {Proc. MathAI},
+  year      = {2026},
+}
+
+% #38 -- authoritative TGRS attack/defense study for RS scene classification.
+@article{xu2021threat,
+  author  = {Xu, Yonghao and Du, Bo and Zhang, Liangpei},
+  title   = {Assessing the Threat of Adversarial Examples on Deep Neural Networks for Remote Sensing Scene Classification: Attacks and Defenses},
+  journal = {IEEE Trans. Geosci. Remote Sens.},
+  volume  = {59},
+  number  = {2},
+  pages   = {1604--1617},
+  month   = feb,
+  year    = {2021},
+  doi     = {10.1109/TGRS.2020.2999962},
+}
+
+% #110 -- targeted universal attacks in RS (supports targeted-to-Forest).
+@article{bai2022tuae,
+  author  = {Bai, Tao and Wang, Hao and Wen, Bihan},
+  title   = {Targeted Universal Adversarial Examples for Remote Sensing},
+  journal = {Remote Sens.},
+  volume  = {14},
+  number  = {22},
+  year    = {2022},
+  note    = {{A}rt. no. 5833},
+  doi     = {10.3390/rs14225833},
+}
+
+% #83 -- transferable attacks in RS.
+@article{fu2024transfer,
+  author  = {Fu, Yimin and Liu, Zhunga and Lyu, Jialin},
+  title   = {Transferable Adversarial Attacks for Remote Sensing Object Recognition via Spatial-Frequency Co-Transformation},
+  journal = {IEEE Trans. Geosci. Remote Sens.},
+  volume  = {62},
+  year    = {2024},
+  note    = {{A}rt. no. 5636812},
+  doi     = {10.1109/TGRS.2024.3443403},
+}
+
+% #68 -- adversarial examples beyond the visible spectrum.
+@inproceedings{ortiz2018,
+  author    = {Ortiz, Anthony and Fuentes, Olac and Rosario, Dalton and Kiekintveld, Christopher},
+  title     = {On the Defense against Adversarial Examples beyond the Visible Spectrum},
+  booktitle = {Proc. IEEE Mil. Commun. Conf. (MILCOM)},
+  year      = {2018},
+  pages     = {553--558},
+}
+
+% #65 -- attacks on multimodal RS fusion (sensor-diversity caveat).
+@article{shi2022multifeature,
+  author  = {Shi, Cheng and others},
+  title   = {Multifeature Collaborative Adversarial Attack in Multimodal Remote Sensing Image Classification},
+  journal = {IEEE Trans. Geosci. Remote Sens.},
+  volume  = {60},
+  year    = {2022},
+  note    = {{A}rt. no. 5631815},
+  doi     = {10.1109/TGRS.2022.3208337},
+}
+
+% #86 -- multimodal fusion vulnerabilities.
+@inproceedings{banolia2025,
+  author    = {Banolia, C. and Deshpande, S. and Banerjee, B.},
+  title     = {Vulnerabilities of Multimodal Fusion Models in Remote Sensing: Analyzing the Impact of Adversarial Attacks on Spatial Data Content},
+  booktitle = {Proc. IEEE Int. Geosci. Remote Sens. Symp. (IGARSS)},
+  year      = {2025},
+  pages     = {7510--7514},
+  doi       = {10.1109/IGARSS55030.2025.11243102},
+}
+
+% #114 -- perceptual-hash integrity for RS imagery (injection-channel scoping).
+@article{xu2023hash,
+  author  = {Xu, Dingjie and Ren, Na and Zhu, Changqing},
+  title   = {Integrity Authentication Based on Blockchain and Perceptual Hash for Remote-Sensing Imagery},
+  journal = {Remote Sens.},
+  volume  = {15},
+  number  = {19},
+  year    = {2023},
+  note    = {{A}rt. no. 4860},
+  doi     = {10.3390/rs15194860},
+}
+
+% #123 -- canopy height on a public foundation model (shared-backbone drift).
+@article{brandt2026,
+  author  = {Brandt, John and others},
+  title   = {{CHMv2}: Improvements in Global Canopy Height Mapping Using {DINOv3}},
+  journal = {Sci. Data},
+  year    = {2026},
+  note    = {{A}rticle in press},
+  doi     = {10.1038/s41597-026-07882-0},
+}
+
+% #22 -- adversarial MARL survey.
+@article{standen2025,
+  author  = {Standen, Maxwell and Kim, Junae and Szabo, Claudia},
+  title   = {Adversarial Machine Learning Attacks and Defences in Multi-Agent Reinforcement Learning},
+  journal = {ACM Comput. Surv.},
+  volume  = {57},
+  number  = {5},
+  year    = {2025},
+  note    = {{A}rt. no. 124},
+  doi     = {10.1145/3708320},
+}
+
+% #31 -- decentralized oracle architecture (ComMag).
+@article{gigli2023,
+  author  = {Gigli, Lorenzo and Zyrianoff, Ivan and Montori, Federico and Aguzzi, Cristiano and Roffia, Luca and Di Felice, Marco},
+  title   = {A Decentralized Oracle Architecture for a Blockchain-Based {IoT} Global Market},
+  journal = {IEEE Commun. Mag.},
+  volume  = {61},
+  number  = {8},
+  pages   = {86--92},
+  month   = aug,
+  year    = {2023},
+  doi     = {10.1109/MCOM.007.2200906},
+}
+
+% #32 -- ML-based oracle for IIoT.
+@article{lin2023,
+  author  = {Lin, Y. and others},
+  title   = {A Novel Architecture Combining Oracle with Decentralized Learning for {IIoT}},
+  journal = {IEEE Internet Things J.},
+  volume  = {10},
+  number  = {5},
+  pages   = {3774--3785},
+  month   = mar,
+  year    = {2023},
+  doi     = {10.1109/JIOT.2022.3150789},
+}
+
+% #37 -- systematic review, blockchain in carbon trading.
+@article{abiodun2025,
+  author  = {Abiodun, Timileyin P. and Nwulu, Nnamdi I. and Olukanmi, Peter O.},
+  title   = {Application of Blockchain Technology in Carbon Trading Market: A Systematic Review},
+  journal = {IEEE Access},
+  volume  = {13},
+  pages   = {5446--5470},
+  year    = {2025},
+  doi     = {10.1109/ACCESS.2024.3523672},
+}
+
+% #2 -- carbon-credit tokens, empirical.  Integrity fix: the catalog DOI
+%     (10.25397/eur.24586983) is the DATASET; the article DOI is below.
+@article{swinkels2024,
+  author  = {Swinkels, Laurens},
+  title   = {Trading Carbon Credit Tokens on the Blockchain},
+  journal = {Int. Rev. Econ. Finance},
+  volume  = {91},
+  pages   = {720--733},
+  year    = {2024},
+  doi     = {10.1016/j.iref.2024.01.012},
+}
+
+% #90 -- oracle problem in DeFi (multivocal review).
+@article{caldarelli2021,
+  author  = {Caldarelli, Giulio and Ellul, Joshua},
+  title   = {The Blockchain Oracle Problem in Decentralized Finance---A Multivocal Approach},
+  journal = {Appl. Sci.},
+  volume  = {11},
+  number  = {16},
+  year    = {2021},
+  note    = {{A}rt. no. 7572},
+  doi     = {10.3390/app11167572},
+}
+
+% #97 -- ReFi definition.
+@article{schletz2023,
+  author  = {Schletz, Marco and Constant, Axel and Hsu, Angel and Schillebeeckx, Simon and Beck, Roman and Wainstein, Martin},
+  title   = {Blockchain and Regenerative Finance: Charting a Path toward Regeneration},
+  journal = {Front. Blockchain},
+  volume  = {6},
+  year    = {2023},
+  note    = {{A}rt. no. 1165133},
+  doi     = {10.3389/fbloc.2023.1165133},
+}
+
+% #100 -- critical evaluation of ReFi claims.
+@article{bennett2025,
+  author  = {Bennett, K.},
+  title   = {An Evaluation of the Regenerative Claims of {Web3's} {ReFi} Movement},
+  journal = {Front. Blockchain},
+  volume  = {8},
+  year    = {2025},
+  note    = {{A}rt. no. 1564083},
+  doi     = {10.3389/fbloc.2025.1564083},
+}
+
+% #89 -- ReFi definition (book chapter).  CHECK: page range and DOI not in
+%     the 2-page preview held in the library.
+@incollection{meyer2024,
+  author    = {Meyer, Eva and Welpe, Isabell and Sandner, Philipp and Ponte, Mathias},
+  title     = {Regenerative Finance: A Crypto-Based Approach for a Sustainable Future},
+  booktitle = {The Elgar Companion to Decentralized Finance, Digital Assets, and Blockchain Technologies},
+  publisher = {Edward Elgar},
+  year      = {2024},
+  chapter   = {16},
+}

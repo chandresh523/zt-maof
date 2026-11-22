@@ -1,0 +1,28 @@
+[C1] 'seven diverse AI agents alongside a correlated-failure audit and a dedicated Sentinel-1 radar agent' -> 'seven diverse AI agents, one a dedicated Sentinel-1 radar agent, alongside a correlated-failure audit'
+[C2] 'identified vulnerable models' -> 'identified fine-tuned models'
+[C3] 'doubled the stolen files needed for a 5% fraudulent-mint rate' -> 'raised the stolen files needed for a 5% Pasture fraudulent-mint rate'
+[C4] '5.7 percent even when' -> '5.7 percent over nine non-forest classes even when'
+[C13] 'Agents A1 through A4 originate' -> 'Agents A1 through A4 (Table I) originate'
+[C5] 'the attacker’s ensemble.' -> 'the attacker’s ensemble of models ⟦fm⟧; ⟦yF⟧ is the Forest label and ⟦LCE⟧ the cross-entropy loss.'
+[C6] 'calibration correct-mint rate of at least' -> 'calibration correct-mint rate (liveness) of at least'
+[C7] 'an earlier protocol designed' -> 'a cluster-weighted voting rule designed'
+[C8] 'Operating anywhere above this calculated threshold ensures the cluster rule' -> 'Operating at or above this calculated threshold ensures CFA-BFT'
+[C9] 'exactly by name and ensures' -> 'exactly by name, not by date, and ensures'
+[C10] '50 steps discovered via' -> '50 steps, with coalitions discovered via'
+[C11] 'The audit merged the identical clones' -> 'The audit (either-direction links, ⟦tau035⟧) merged the identical clones'
+[C12] 'with a sign test p-value of 0.016' -> 'with a two-sided sign test p-value of 0.016'
+[C14] 'This gives six clusters and sets our operational quorum threshold at five out of seven.' -> 'This gives six clusters, and ⟦L0⟧ sets our operational quorum threshold at five out of seven, where the cluster clause never binds (Proposition 1).'
+[C15] 'A paired sign test yielded' -> 'A paired one-sided sign test yielded'
+[C16] '8 tied (sign' -> '8 tied (one-sided sign'
+[C17] 'points with a sign test p-value of' -> 'points with a one-sided sign test p-value of'
+[C18] 'a 2.6% to 2.7% success rate' -> 'a 2.6% to 2.7% Forest-vote rate'
+[C19] 'The epsilon sweep proved non-monotone, which means rates at larger epsilons serve only as loose bounds.' -> 'Apple-GPU seeds 20–24 put H6’s full7 rate at 5.6% (CUDA: 2.0%) and supply 18 of the 30 files of H8 gain, though H8 holds on the CUDA seeds alone (post hoc, one-sided p = 0.035).'
+[C20] 'We built and deployed ZT-MAOF' -> 'We built ZT-MAOF'
+[C21] 'a 32.4 percent fraudulent-mint rate' -> 'a 32.4 percent six-file fraudulent-mint rate'
+[ACK] 'the few sentences it drafted' -> 'the sentences and phrases it drafted'
+[REN] renumbered 32 in-text citations and 33 reference entries: [8]-[40] -> [9]-[41]
+[PRICE] 'US$85,000 at US$6.53 a credit.' -> 'US$85,000 at the 2023 average of US$6.53 a credit [8].'
+[REF] new reference [8]: [8]	Ecosystem Marketplace, “State of the voluntary carbon market 2024: On the path to maturity,” Forest Trends, Washington, DC, USA, May 2024.
+[LAYOUT] Fig. 1 and its caption moved from after the contribution list to the end of Section II
+FAILURES:
+words now 5053

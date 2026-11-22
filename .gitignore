@@ -1,0 +1,57 @@
+# System & Editor
+.DS_Store
+.claude/
+.Rhistory
+*.pages
+__pycache__/
+*.pyc
+_stale/
+Claude outputs/
+
+# Virtual Environments
+.venv/
+*/.venv/
+.venv*/
+
+# Model Checkpoints & Large Binaries
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.npz
+*.npy
+*.dylib
+*.so
+
+# Large Run Results & Checkpoints
+results/
+results_*/
+ckpt/
+*/ckpt/
+smoke_*/
+*/smoke_*/
+partial/
+*/partial/
+
+# Raw Data, Satellite Imagery & Archives
+*.zip
+*.tar.gz
+*.h5
+*.hdf5
+*.tif
+*.tiff
+data/
+*/data/
+data_cache/
+*/data_cache/
+papers/
+
+# Allow paper PDFs
+!ZT-MAOF_final.pdf
+!ZT_MAOF_IEEE.pdf
+
+# HuggingFace & Torch Hub model caches
+models/
+*/models/
+.cache/
+*/.cache/

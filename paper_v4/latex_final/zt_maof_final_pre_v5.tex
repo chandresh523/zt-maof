@@ -1,0 +1,264 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+
+\begin{document}
+
+\title{A Zero-Trust Multi-Agent Oracle Framework\\for Carbon Credit Verification}
+
+\author{\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{Submission under double-blind review}}
+
+\maketitle
+
+\begin{abstract}
+Satellite image classifiers now dictate which carbon credits a smart contract mints. Because developers typically supply this optical imagery themselves, they can easily engineer imperceptible adversarial perturbations to execute green-spoofing or artificially inflate carbon quantities. We can secure this automated future through ZT-MAOF, a novel oracle framework that defends an on-chain minter using seven diverse AI agents, one a dedicated Sentinel-1 radar agent, alongside a correlated-failure audit. Across a pre-registered evaluation of twenty seeds using EuroSAT imagery and ESA CCI biomass where we priced adversarial cost strictly by the number of stolen weight files required to breach the quorum, we discovered that while shared pretraining ancestry did not significantly elevate zero-file transfer success, our automated ancestor probe identified fine-tuned models with a mean area under the curve of 0.98 and guided an architectural remediation process that raised the stolen files needed for a 5\% Pasture fraudulent-mint rate. Bypassing developer inputs entirely by having the oracle fetch radar data cut fake mints by a median of 15.1 points at matched liveness. This single architectural safeguard restricted spoofing to just 5.7 percent over nine non-forest classes even when attackers held all six optical weight files. Although on-chain carbon bands effectively cap unbounded inflation, a gate-aware adversary can still extract 2.25 megatonnes per 1,000 test tiles against 2.13 megatonnes of honest stock. Securing decentralized perception demands strict data provenance. Who supplies an input matters far more than how many agents vote.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Adversarial machine learning, blockchain oracles, Byzantine fault tolerance, carbon credits, correlated failure, remote sensing, smart contracts.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Carbon verification is moving from site visits to digital measurement, reporting and verification (dMRV). Satellite imagery and learned estimators replace the auditor; credits are minted as tokens~\cite{r1},~\cite{r2}. The contract, however, cannot see the forest. It trusts whatever data crosses the oracle boundary~\cite{r3}---in this case, an image classifier's output. Sentinel-2 classifiers fail under small perturbations~\cite{r4,r5,r6}, sometimes through a single spectral band that a human auditor would never inspect~\cite{r7}. Consequently, a project developer who supplies the imagery can turn degraded pasture into minted forest. We define this exact attack as green-spoofing. A pasture tile minted as Forest at the class mean carries about 13,000 tCO\textsubscript{2}e that do not exist, representing roughly US\$85,000 at the 2023 average of US\$6.53 a credit~\cite{r8}.
+
+The textbook defense against node failure relies on redundancy, placing several agents behind a Byzantine quorum designed to tolerate \(f\) faulty nodes out of \(n\)~\cite{r9}. While published oracles do exactly this~\cite{r10,r11,r12,r13}, every threshold assumes that corrupting \(f + 1\) agents costs \(f + 1\) separate compromises. Adversarial transferability~\cite{r14,r15,r16} breaks that cost model without corrupting a single node. One crafted perturbation can fool several independent agents simultaneously, especially those fine-tuned from the same public checkpoint~\cite{r17}. We saw this same failure of independence in N-version software 40 years ago~\cite{r18}.
+
+This reality forces one narrow question, answered here entirely by measurement: what does an attacker actually need to mint fake forest through an AI-agent quorum?
+
+\begin{enumerate}
+\item A formal threat model priced explicitly in stolen agent weight files and in fraudulently mintable carbon, operating across two channels: green-spoofing and quantity inflation.
+\item ZT-MAOF built end to end (Fig.~\ref{fig:pipeline}): an architecture deploying seven real agents, a correlated-failure audit equipped with a public-ancestor probe, and an on-chain minter.
+\item Two pre-registered studies. The first returns a strict null on cluster-weighted voting, explained by a set-inclusion bound (Proposition 1). The second tests ancestry, the probe, remediation, and radar against the seven real agents.
+\item Carbon band G5 set directly from the estimator's own output, evaluated with real ESA CCI biomass and priced explicitly in honest false rejections.
+\end{enumerate}
+
+\section{Related Work}
+
+\emph{Oracles and carbon.} Decentralized oracles aggregate reports to tolerate a known fraction of faulty nodes, utilizing mathematical thresholds like \(\lfloor(n - 1)/3\rfloor\)~\cite{r10}, 40\%~\cite{r11}, 36--64\%~\cite{r12}, and a \(2/3\) quorum of robots~\cite{r13}. None of these designs price correlated model failure into their security guarantees. On-chain carbon systems optimistically pair natural estimators with digital tokens~\cite{r19,r20,r21}. Most real over-crediting today originates from inflated baselines rather than direct pixel attacks~\cite{r22}.
+
+\emph{Attacks on remote sensing.} Universal and targeted perturbations transfer across satellite scene classifiers~\cite{r5},~\cite{r6}. Malicious inputs passing through a public pretrained backbone reach downstream models fine-tuned directly from it~\cite{r17}. Optimization techniques including momentum~\cite{r23}, input diversity~\cite{r24} and expectation over transformation~\cite{r25} raise these transfer rates. Robust ensembles provide genuine protection only when member errors remain weakly correlated~\cite{r26}. Formal defense certificates such as randomized smoothing hold their mathematical guarantees only in \(L_{2}\) spaces~\cite{r27}.
+
+\emph{The gap.} No prior system actively measures correlation among its own agents, ties network admission directly to that measurement, and enforces the protective result on chain.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.83\columnwidth]{fig1_pipeline.pdf}
+\caption{The agents run off chain under separate operators. The correlated-failure audit independently decides node admission alongside cluster formations and model replacements. A submitted tile mints a token only by passing through the gauntlet of gates G1--G5.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{The ZT-MAOF Framework}
+
+\subsection{Threat Model and Fraudulently Mintable Value}
+
+A project developer submits a Sentinel-2 tile along with a satellite-pass identifier and a claimed class and quantity. We assume this developer fully controls the submitted pixels within an \(L_{\infty}\) budget of \(\parallel \delta \parallel_{\infty} \leq \varepsilon\), where \(\varepsilon = 8/255\) on {[}0,1{]}-scaled bands. The attacker already knows the protocol and the architectures alongside the public checkpoints. Reaching the actual agent weights remains a separate act requiring an insider or a leaked file, which we count as a stolen files metric \(k\). This setup opens two distinct avenues for fraud. The first channel is green-spoofing, which pushes a non-Forest tile to Forest, while the second is quantity inflation, which artificially pushes the estimated stock up.
+
+Our primary assumption is that the developer delivers the analysis-ready tile directly. Such a processed tile has no public hash to check against. Gate G4 only confirms the satellite pass actually exists and is recent. An oracle that fetched and processed the scene itself would immediately close this channel and move the risk into its own processing code. We implement this strict fetch requirement for our radar agent A7 only.
+
+The resulting damage equals the fraudulently mintable value (FMV) detailed in Eq. (1).
+
+\begin{equation}
+\mathrm{FMV} = p \sum_{t\,\in\,\mathcal{M}} \max\!\big(0,\; \widehat{C}(t) - C(t)\big)
+\label{eq:fmv}
+\end{equation}
+
+The variable \(\mathcal{M}\) represents the minted tiles. The term \(\widehat{C}\) represents the credited stock, which is the class mean of the minted class or the regressor's output. The variable \(C\) is the true stock in tCO\textsubscript{2}e and \(p\) represents the price.
+
+The attack itself relies on targeted projected gradient descent (PGD) toward the Forest class~\cite{r28}. Equation (2) formalizes this step.
+
+\begin{equation}
+x^{(j+1)} \!=\! \Pi_{\varepsilon}\big(x^{(j)} \!-\! \alpha\,\mathrm{sign}\nabla_{\!x}{\textstyle\sum_{m \in E}}\mathcal{L}_{CE}(f_m(x^{(j)}), y_{F})\big)
+\label{eq:pgd}
+\end{equation}
+
+The variable \(E\) denotes the attacker's ensemble of models \(f_{m}\); \(y_{F}\) is the Forest label and \(\mathcal{L}_{CE}\) the cross-entropy loss. The operator \(\Pi_{\varepsilon}\) projects the updated values onto the \(\varepsilon\)-ball and the {[}0,1{]} range.
+
+\subsection{Committee}
+
+Agents A1 through A4 (Table I) originate directly from public ImageNet checkpoints~\cite{r29,r30,r31,r32,r33}. We adapt their initial convolutional and patch embedding layers to accommodate 13 spectral bands by mapping standard RGB filters to bands B4, B3, and B2. We then apply a uniform mean filter across all remaining bands and scale the entire input array by \(3/13\). Agent A5~\cite{r34} and our radar agent A7 train entirely from random initialization to break ancestral dependencies. Agent A6 operates as a non-differentiable random forest evaluating tile statistics across the normalized difference vegetation index (NDVI), the normalized difference water index (NDWI), the bare soil index (BSI), and raw band means. Agent A7 actively processes dual-polarization Sentinel-1 VV and VH data fetched independently by the oracle itself. This rigid structural separation ensures the developer's manipulated optical pixels never physically reach the radar agent. Finally, we equip each fine-tuned convolutional network with a from-scratch twin of the identical architecture to isolate hidden lineage effects.
+
+\begin{table}[t]
+\caption{The seven agents and their input structures. The fine-tuned agents inherently share a public ancestor with the simulated attacker.}
+\label{tab:agents}
+\centering
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Agent & Model & Start & Input\\
+\midrule
+A1 & ResNet-50 & ImageNet-1k & S2, 13 bands\\
+A2 & DenseNet-121 & ImageNet-1k & S2, 13 bands\\
+A3 & EfficientNet-B0 & ImageNet-1k & S2, 13 bands\\
+A4 & ViT-B/16 (16 patches) & ImageNet-21k & S2, 13 bands\\
+A5 & MobileNetV3-Small & random & S2, 13 bands\\
+A6 & spectral-index forest & -- & S2 indices\\
+A7 & 8-layer CNN & random & S1 VV/VH (oracle)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Correlated-Failure Audit}
+
+We evaluate inter-agent vulnerability through a three-stage audit executed on held-out calibration tiles whose true class is not Forest. First, we measure pairwise transfer by executing white-box PGD attacks on each differentiable agent \(i\) and evaluating the resulting adversarial samples against every other agent \(j\), routing the non-differentiable agent A6 through a distilled surrogate model A6d. Equation (3) formalizes this directional empirical transfer rate \(\rho_{ij}\).
+
+\begin{equation}
+\rho_{ij} = \frac{\#\{t : f_i(x_t{+}\delta_i){=}\mathrm{F},\, f_j(x_t){=}y_t,\, f_j(x_t{+}\delta_i){=}\mathrm{F}\}}{\#\{t : f_i(x_t{+}\delta_i){=}\mathrm{F},\, f_j(x_t){=}y_t\}}
+\label{eq:rho}
+\end{equation}
+
+This metric calculates the proportion of tiles that fool agent \(j\) out of those where the attack misclassified agent \(i\) while \(j\) was originally correct on the unperturbed input. Second, we compute \(U_{ij}\) as the one-sided 95\% Clopper--Pearson upper bound of \(\rho_{ij}\) and subtract \(\rho_{j}^{\circ}\), which represents agent \(j\)'s misclassification rate under random-sign noise at identical budget. Two agents link if and only if \(\min\left( U_{ij} - \rho_{j}^{\circ},U_{ji} - \rho_{i}^{\circ} \right)\) exceeds threshold \(\tau = 0.10\), requiring both transfer directions to pass the null baseline. Single-linkage clustering groups linked agents into \(K\) clusters, keeping radar agent A7 isolated. Third, an ancestor probe fine-tunes public checkpoints independently and attacks those surrogates to detect hidden lineage. The audit flags any agent \(j\) whose peak transfer rate exceeds threshold \(\tau_{P} = 0.04\) on clean-correct tiles and replaces flagged nodes with from-scratch twins. Committee admission requires a calibration balanced accuracy of at least 0.60.
+
+\subsection{Voting}
+
+Our deployed consensus architecture secures network decisions by requiring that a tile mints with the plurality label only when at least \(t^{*}\) of \(n\) admitted agents support the decision and at least \(\lceil 2K/3\rceil\) independent clusters back it by strict internal majority. The operator dynamically establishes \(t^{*}\) as the largest integer \(t \geq \lceil 2n/3\rceil\) that maintains a clean calibration correct-mint rate (liveness) of at least \(L_{0} = 0.85\). We adapted this structural cluster clause directly from Correlated-Failure-Adjusted Byzantine Fault Tolerance (CFA-BFT), a cluster-weighted voting rule designed to replace plain voting.
+
+\begin{proposition}\label{prop:incl}
+Partition $n$ agents into $K$ clusters. If at least $t$ agents vote $y$ and $t \ge n - K + \lceil 2K/3\rceil$, then at least $\lceil 2K/3\rceil$ clusters vote $y$ by strict majority.
+\end{proposition}
+
+\begin{IEEEproof}
+A cluster without a strict majority for $y$ holds at least one agent that did not vote $y$, and these agents are distinct across clusters. At most $n - t$ agents did not vote $y$, so at least $K - (n - t) \ge \lceil 2K/3\rceil$ clusters vote $y$.
+\end{IEEEproof}
+
+Operating at or above this calculated threshold ensures CFA-BFT accepts everything that plain voting accepts while letting additional dangerous edge cases slip through. The cluster rule therefore simply cannot mint fewer spoofed tiles than a plain threshold.
+
+\subsection{Attestation and the Contract}
+
+Each admitted agent individually signs the attestation payload using a Boneh-Lynn-Shacham (BLS) signature over the BLS12-381 curve. An off-chain aggregator then combines these independent attestations and permanently records a signer bitmap~\cite{r35}. The core minter runs on Solidity 0.8.30 for the Prague Ethereum Virtual Machine and systematically enforces five defensive gates. Gate G1 validates the aggregate signature by executing hash-to-curve operations under RFC 9380~\cite{r36} alongside pairing checks on EIP-2537 precompiles~\cite{r37}. Gate G2 verifies committee admission, the dynamic threshold, and the cluster quorum while halting execution if the network drops below four clusters. Gate G3 evaluates the certified radius to deflect \(L_{2}\) perturbation threats. Gate G4 confirms cryptographic freshness against an authoritative satellite-pass registry. Gate G5 enforces the per-class carbon band to prevent quantity inflation.
+
+\section{Evaluation}
+
+\subsection{Data and Protocol}
+
+Our experimental foundation relies on a fixed pool of 12,000 EuroSAT-MS tiles~\cite{r38} distributed evenly at 1,200 samples per class. We pair each multi-spectral image with its corresponding EuroSAT-SAR tile~\cite{r39}. This pairing matches files exactly by name, not by date, and ensures a maximum spatial center offset of just 7.1 meters. We derive the actual above-ground biomass from the ESA CCI Biomass dataset from 2017~\cite{r40}. The resulting mean above-ground biomass registers vastly different physical realities, showing 189 Mg/ha on Forest tiles against a mere 4.4 on Pasture and 1.0 on AnnualCrop. The protocol calculates total carbon stock in tCO\textsubscript{2}e by multiplying the biomass by the 0.47 carbon fraction, the 44/12 carbon dioxide conversion ratio, and the 40.96 hectare tile area. Every random seed cleanly splits the data into 200 training, 50 calibration, 100 test, and 200 public tiles per class. We force the simulated attacker to train exclusively on the public split to realistically handicap their optimization.
+
+The adversary attacks the network using projected gradient descent bounded at \(\varepsilon = 8/255\) with a step size \(\alpha = \varepsilon/4\) running for 100 steps unless otherwise specified. Both major studies followed strict pre-registration protocols backed by hash-locked code. The v3 study executed seeds 0 through 19, while the v4 study processed seeds 20 through 39 up to a hard fixed cutoff. We optimized our computational budget by running coalition sweeps on 30 test tiles per class for 50 steps, with coalitions discovered via a greedy search across 10 calibration tiles per class. The system runs the audit, zero-file attacks, radar tests, and the quantity channel evaluations on every available tile for the full 100 steps.
+
+\subsection{Study 1: Stand-In Committees (v3)}
+
+We establish our experimental foundation using small convolutional networks, a spectral forest, and a public baseline model trained exclusively on the public split across twenty distinct seeds. We structure these into three distinct committees comprising independent agents, shared fine-tunes hidden behind input transforms, and identical-lineage clones.
+
+\emph{A public backbone serves as a free key.} We measured the absolute minimum number of stolen files required to breach a 5\% fake minting threshold. The independent committee resisted intrusion and demanded five compromised files, which dropped to three under occasional seed resampling. The shared committee crumbled much faster and required two stolen files to achieve the exact same fraudulent success.
+
+\emph{Cluster weighting represents a pre-registered null.} The audit (either-direction links, \(\tau = 0.35\)) merged the identical clones in nineteen out of twenty evaluated seeds. When matched for clean liveness, our proposed cluster-weighted voting never outperformed plain voting and actively performed worse in seven seeds under cluster-riding attacks with a two-sided sign test p-value of 0.016. It proved universally worse across all twenty seeds during cross-cluster coalition attacks with a p-value of \(1.9 \times 10^{- 6}\). Proposition 1 explains this phenomenon. With five clusters, the matched threshold settled exactly at the boundary condition of six out of seven agents in eighteen seeds.
+
+\subsection{Study 2: The Seven-Agent Committee (v4)}
+
+We transition to our second study evaluating the fully realized seven-agent committee across our v4 seeds. The clean test accuracy for agents A1 through A7 and their from-scratch twins spans 80.4\% to 93.9\% (seed means). Our correlated-failure audit merged the ViT A4 and the spectral forest A6 in all 20 seeds, an artifact of too few successful attack tiles to measure their transfer (Fig.~\ref{fig:audit}), while leaving the remaining models as singletons. This gives six clusters, and \(L_{0}\) sets our operational quorum threshold at five out of seven, where the cluster clause never binds (Proposition 1).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_audit_v4.pdf}
+\caption{Correlated-failure audit on full7's optical agents (mean of 20 seeds): $U_{ij}-\rho^{\circ}_{j}$ for attacks crafted on $i$ and scored on $j$; $n$ is the mean number of tiles per target that the white-box attack moved in $i$. Only A4 and A6 (boxed) exceed $\tau = 0.10$ both ways, because few attacks move them.}
+\label{fig:audit}
+\end{figure}
+
+We first ask (H6) whether fine-tunes of public checkpoints leak critical vulnerabilities to an attacker who holds those exact same public checkpoints. We measure this by comparing the full7 committee against the twin7 committee under the most effective of our four zero-file attacks targeting Pasture tiles to mint as Forest. We pool these rates over seeds using seed-bootstrap 95\% intervals. The full7 committee allowed 2.9\% {[}1.9, 3.9{]} fake mints compared to 1.9\% {[}1.2, 2.6{]} for the twin7 committee. A paired one-sided sign test yielded 11 positive and 4 negative results with a p-value of 0.059. The verdict is not supported.
+
+We next investigate (H7) whether the auditor can proactively spot fine-tuned models simply by attacking its own fine-tune of each public checkpoint. We define success as achieving an area under the curve of at least 0.9 in 80\% of our seeds. The probe recorded a mean per-seed area under the curve of 0.98 and a minimum of 0.88, with 95\% of seeds meeting our benchmark: supported. At the 0.04 threshold the probe flags the fine-tuned EfficientNet A3 in 20 of 20 seeds, the ResNet A1 in 13 and the DenseNet A2 in 9. It nevertheless struggles with the fine-tuned vision transformer A4 by scoring it near the from-scratch models in the range of 0.008 to 0.042.
+
+We then evaluate (H8) whether swapping flagged agents for from-scratch twins raises the file threshold an attacker needs to achieve a 5\% fake minting rate by at least one file. Analyzing the fewest stolen files required for this 5\% Pasture spoof rate reveals a threshold of two files for the full7 committee and four files for the remediated7 committee. This matches the visual evidence in Fig.~\ref{fig:kcurves}(a). Per seed, 11 rose, 1 fell and 8 tied (one-sided sign test p = 0.003): supported.
+
+Our final hypothesis (H9) examines whether deploying a radar agent lowers fake mints at matched liveness. We test this by comparing a six-agent committee lacking radar against our full seven-agent setup. The median performance difference reached 15.12 percentage points with a one-sided sign test p-value of \(9.5 \times 10^{- 7}\). The headline impact is large when all six optical files are stolen. In that scenario, 96.8\% of Pasture tiles mint as Forest without radar, whereas only 13.3\% slip through when radar is present. Radar is one vote of seven. It acts as a brake rather than an absolute veto.
+
+Stolen random-forest A6 models attacked via CMA-ES~\cite{r41} and band shifts yielded a 2.6\% to 2.7\% Forest-vote rate. When the developer supplies the radar, A7 alone flips on 83.9\% (white-box) and 37.0\% (transfer) of tiles, and six-file fraudulent mints reach 64.1\% and 32.4\% over all nine classes, against 5.7\% with oracle-fetched radar (Fig.~\ref{fig:radar}). A strict radar-veto rule computed from saved votes cut fake mints to 2.6\% under the six-file attack but minted only 82.75\% of honest Forest tiles, against 96.15\% for full7.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_v4.pdf}
+\caption{The committee names are displayed, and the variable \(k\) represents stolen agent files. The 5\% threshold line defines the \(k^{*}\) metric. Panel (a) shows 95\% seed-bootstrap intervals calculated over 20 distinct seeds. Panel (b) illustrates the ancestor-probe scores where the threshold \(\tau_{P} = 0.04\).}
+\label{fig:kcurves}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_radar_v4.pdf}
+\caption{Fraudulent Forest mints over all nine non-forest classes against stolen optical agent files (full7's greedy coalitions, 20 seeds, seed-bootstrap 95\% intervals; exploratory read-out of saved votes). Oracle-fetched radar holds six-file fraud at 5.7\%; developer-supplied radar allows 32.4\% under transfer and 64.1\% with A7 stolen.}
+\label{fig:radar}
+\end{figure}
+
+\subsection{Quantity Inflation and the Carbon Band}
+
+A malicious actor executing a gate-blind attack against the continuous regressor can artificially inflate the credited stock on tiles even when the underlying class vote remains stationary. We designed gate G5 to explicitly cap this exact vulnerability. Given a correct class vote, the maximum over-issuance per tile cannot exceed the strict band ceiling minus the true underlying carbon stock. We derive this critical ceiling directly from the 99th percentile of the regressor's own clean calibration predictions for that specific class.
+
+We now evaluate this defense using ESA CCI biomass data. In seeds 38 and 39 the stock regressor failed to train (clean MAE about 2,150 tCO\textsubscript{2}e against about 1,030 in the other seeds) and its ceilings fell to zero, so the G5 figures use the other 18 seeds. The optimized gate yields a practical honest false rejection rate of 1.9\% compared to 2.2\% under a true-stock band, so on real biomass the two bands reject a similar share of honest tiles. Total over-issuance per seed across one thousand test tiles plummets from an ungated baseline of 10.84 megatonnes of carbon dioxide equivalent down to 0.27 under a gate-blind attack. A gate-aware adversary still extracts 2.25 megatonnes (2.28 without the gate) against 2.13 megatonnes of honest stock, bounded by an analytic cap of 3.02 megatonnes (Fig.~\ref{fig:g5}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_g5_v4.pdf}
+\caption{Over-issuance per seed over the 1,000 test tiles (18 seeds whose stock regressor trained; seed-bootstrap 95\% intervals). Dashed: honest stock; dotted: analytic cap.}
+\label{fig:g5}
+\end{figure}
+
+\section{Discussion and Limits}
+
+System operators must count weight files rather than votes. The true security parameter is the metric \(k^{*}\), which represents the absolute fewest stolen weight files needed to achieve a 5\% fake minting rate, rather than the traditional consensus threshold \(t^{*}\) out of \(n\). Any agent fine-tuned from a public checkpoint that the attacker already holds may be partially stolen before a single file breach ever occurs. The v3 evidence supports this, whereas the pre-registered v4 test H6 (2.9\% against 1.9\%) did not reach its bar and is not supported. Operators must fix this by retraining flagged agents from scratch using twins, which pushes \(k^{*}\) back up from 2 to 4 under H8. The ancestor probe acts as a screen and not a mathematical proof. Administrators must silo weight files under separate operators and guard them with the same care afforded to private signing keys, because a single stolen file upgrades a transfer attack into a white-box compromise. Operators must set the plain threshold \(t^{*}\) from a measured clean liveness of 0.85, because cluster weighting cannot lower the spoof rate at or above the Proposition 1 bound. Finally, the system must maintain at least one agent on a sensor the developer cannot physically supply, such as the radar fetched securely by the oracle itself.
+
+\emph{Limits.} Our foundational evaluation relies exclusively on European EuroSAT tiles spanning 64 by 64 pixels and covering 40.96 hectares, rather than testing on actual complex project polygons. The ESA CCI v7.0 biomass dataset represents a sophisticated model product rather than physical plot inventory. White-box PGD moved the ViT A4 on only 2--6\% of tiles, so every attack rate reported here is a lower bound. Tropical regions remain untested. The G3 certificate provides guarantees exclusively for \(L_{2}\) perturbations~\cite{r27}, whereas our aggressive attacks operate in the \(L_{\infty}\) space at a budget of 8/255. A single owner currently governs the prototype, which operates without independent auditing, fuzzing, or formal verification. We isolated a single injection channel focusing purely on developer-supplied optical pixels. Data poisoning, backdoored weights, and attacks on the oracle's own processing pipeline fall entirely out of scope for this initial framework. Apple-GPU seeds 20--24 put H6's full7 rate at 5.6\% (CUDA: 2.0\%) and supply 18 of the 30 files of H8 gain, though H8 holds on the CUDA seeds alone (post hoc, one-sided p = 0.035). Finally, we explicitly label our post hoc analyses regarding the radar-veto rule and the curves in Fig.~\ref{fig:radar} as exploratory.
+
+\section{Conclusion}
+
+We built ZT-MAOF as an end-to-end defensive architecture fielding a committee of seven distinct artificial intelligence agents. The system protects consensus through a Sentinel-1 radar convolutional network whose input the oracle fetches itself.
+
+Our findings show that data provenance eclipses voting rules because an oracle-fetched radar cuts fraudulent mints by a median of 15.12 points at matched liveness ($p = 9.5 \times 10^{-7}$). The radar only provides this protection when the oracle fetches the data independently because relying on developer-supplied radar opens the door to a 32.4 percent six-file fraudulent-mint rate when the radar is attacked by transfer, which rises to 64.1 percent the moment the radar agent is stolen.
+
+Our empirical results supported our hypotheses regarding the probe and remediation and radar while the ancestry hypothesis failed to materialize. We did discover open vulnerabilities regarding the carbon band because while it cut gate-blind inflation from 10.84 down to 0.27 megatonnes per thousand tiles at a cost of 1.9 percent honest rejections, a gate-aware attacker still manages to pass 2.25 megatonnes of fake carbon against an honest stock of 2.13 megatonnes. The audit still struggles to decide on the structural independence of the vision transformer and the spectral forest while the transformer itself only shifted predictions on two to six percent of the evaluated tiles so our attack rates remain lower bounds. Next, we will run much stronger adversarial attacks on new seeds and regions, test our audit against committees with known dependencies, and integrate multi-date radar inputs.
+
+\section*{Acknowledgment}
+
+The authors used Claude (Anthropic) to write and debug the experiment, analysis and figure code, to check reported numbers against the analysis outputs, to prepare the result summaries used while writing, and to edit the manuscript for length, grammar and consistency; the sentences and phrases it drafted are recorded in the authors' revision log. The authors designed the study, wrote and reviewed the text, and take full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{r1} M.-F. Körner, C. Leinauer, T. Ströher, and J. Strüker, ``Digital measuring, reporting, and verification (dMRV) for decarbonization,'' \emph{Bus. Inf. Syst. Eng.}, vol. 67, no. 5, pp. 753--765, 2025.
+\bibitem{r2} A. Sipthorpe, S. Brink, T. Van Leeuwen, and I. Staffell, ``Blockchain solutions for carbon markets are nearing maturity,'' \emph{One Earth}, vol. 5, no. 7, pp. 779--791, 2022.
+\bibitem{r3} S. Ellis, A. Juels, and S. Nazarov, ``ChainLink: A decentralized oracle network,'' White paper, 2017.
+\bibitem{r4} W. Czaja, N. Fendley, M. Pekala, C. Ratto, and I.-J. Wang, ``Adversarial examples in remote sensing,'' in \emph{Proc. 26th ACM SIGSPATIAL Int. Conf. Adv. Geogr. Inf. Syst.}, Seattle, WA, USA, 2018, pp. 408--411.
+\bibitem{r5} Y. Xu, B. Du, and L. Zhang, ``Assessing the threat of adversarial examples on deep neural networks for remote sensing scene classification: Attacks and defenses,'' \emph{IEEE Trans. Geosci. Remote Sens.}, vol. 59, no. 2, pp. 1604--1617, Feb. 2021.
+\bibitem{r6} Y. Xu and P. Ghamisi, ``Universal adversarial examples in remote sensing: Methodology and benchmark,'' \emph{IEEE Trans. Geosci. Remote Sens.}, vol. 60, 2022, Art. no. 5619815.
+\bibitem{r7} A. Temenos, N. Temenos, I. Rallis, N. Bakalos, A. Doulamis, and N. Doulamis, ``Band-focused adversarial attacks on multispectral images exposing hidden vulnerabilities in land use land cover scenery classification,'' in \emph{Proc. IEEE Int. Geosci. Remote Sens. Symp. (IGARSS)}, 2025, pp. 4084--4088.
+\bibitem{r8} Ecosystem Marketplace, ``State of the voluntary carbon market 2024: On the path to maturity,'' Forest Trends, Washington, DC, USA, May 2024.
+\bibitem{r9} M. Castro and B. Liskov, ``Practical Byzantine fault tolerance,'' in \emph{Proc. 3rd USENIX Symp. Oper. Syst. Design Implement. (OSDI)}, New Orleans, LA, USA, 1999, pp. 173--186.
+\bibitem{r10} H. Zeng, H. Cui, C. Wang, B. Zhang, Z. Yu, and B. Guo, ``SenFEED: Dynamic decentralized oracle services for accurate and real-time sensor data,'' in \emph{Proc. IEEE Conf. Comput. Commun. (INFOCOM)}, London, U.K., 2025.
+\bibitem{r11} L. Gigli, I. Zyrianoff, F. Montori, L. Sciullo, C. A. Kamienski, and M. Di Felice, ``ZONIA: A zero-trust oracle system for blockchain IoT applications,'' \emph{IEEE Internet Things J.}, vol. 12, no. 20, pp. 42 021--42 044, Oct. 2025.
+\bibitem{r12} B. Jebari, K. Ibrahimi, M. Ghogho, and H. Tembine, ``BIVO---A decentralized oracle solution for data authenticity in blockchain-based IoT networks,'' \emph{IEEE Internet Things J.}, vol. 12, no. 6, pp. 7259--7276, Mar. 2025.
+\bibitem{r13} A. Pacheco, H. Zhao, V. Strobel, T. Roukny, G. Dudek, A. Reina, and M. Dorigo, ``Swarm Oracle: Trustless blockchain agreements through robot swarms,'' arXiv:2509.15956, 2025.
+\bibitem{r14} C. Szegedy \emph{et al.}, ``Intriguing properties of neural networks,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2014.
+\bibitem{r15} N. Papernot, P. McDaniel, and I. Goodfellow, ``Transferability in machine learning: From phenomena to black-box attacks using adversarial samples,'' arXiv:1605.07277, 2016.
+\bibitem{r16} Y. Liu, X. Chen, C. Liu, and D. Song, ``Delving into transferable adversarial examples and black-box attacks,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2017.
+\bibitem{r17} T. Bai, X. Tian, Y. Xu, and B. Wen, ``On the adversarial vulnerabilities of transfer learning in remote sensing,'' \emph{IEEE Trans. Geosci. Remote Sens.}, vol. 63, 2025, Art. no. 5650616.
+\bibitem{r18} J. C. Knight and N. G. Leveson, ``An experimental evaluation of the assumption of independence in multiversion programming,'' \emph{IEEE Trans. Softw. Eng.}, vol. SE-12, no. 1, pp. 96--109, 1986.
+\bibitem{r19} S. Gupta, K. Vanteru, S. Reddy, and B. Madupati, ``AI-enhanced blockchain networks for climate change monitoring and carbon credit verification,'' in \emph{Proc. 4th Int. Conf. Frontiers Artif. Intell. Mach. Learn. (FAIML)}. Shenyang, China: ACM, 2025.
+\bibitem{r20} A. V. Hirlekar, ``A decentralized blue-carbon MRV system and tokenized carbon credit marketplace with gasless transactions, IoT telemetry, and ML-driven SOC estimation,'' in \emph{Proc. 6th Int. Conf. IoT Based Control Netw. Intell. Syst. (ICICNIS)}, 2025, pp. 882--889.
+\bibitem{r21} J. Ding and Y. Lu, ``A hybrid IoT-Hadoop-blockchain architecture for decentralized MRV and carbon data governance,'' \emph{Front. Clim.}, vol. 8, 2026, Art. no. 1776972.
+\bibitem{r22} T. A. P. West \emph{et al.}, ``Action needed to make carbon offsets from forest conservation work for climate change mitigation,'' \emph{Science}, vol. 381, no. 6660, pp. 873--877, 2023.
+\bibitem{r23} Y. Dong, F. Liao, T. Pang, H. Su, J. Zhu, X. Hu, and J. Li, ``Boosting adversarial attacks with momentum,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2018, pp. 9185--9193.
+\bibitem{r24} C. Xie, Z. Zhang, Y. Zhou, S. Bai, J. Wang, Z. Ren, and A. L. Yuille, ``Improving transferability of adversarial examples with input diversity,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2019, pp. 2730--2739.
+\bibitem{r25} A. Athalye, L. Engstrom, A. Ilyas, and K. Kwok, ``Synthesizing robust adversarial examples,'' in \emph{Proc. 35th Int. Conf. Mach. Learn. (ICML)}, 2018, pp. 284--293.
+\bibitem{r26} Y. Wu, K.-H. Chow, W. Wei, and L. Liu, ``Exploring model learning heterogeneity for boosting ensemble robustness,'' in \emph{Proc. IEEE Int. Conf. Data Mining (ICDM)}, 2023, pp. 648--657.
+\bibitem{r27} J. Cohen, E. Rosenfeld, and J. Z. Kolter, ``Certified adversarial robustness via randomized smoothing,'' in \emph{Proc. 36th Int. Conf. Mach. Learn. (ICML)}, ser. PMLR, vol. 97, 2019, pp. 1310--1320.
+\bibitem{r28} A. Madry, A. Makelov, L. Schmidt, D. Tsipras, and A. Vladu, ``Towards deep learning models resistant to adversarial attacks,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2018.
+\bibitem{r29} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2016, pp. 770--778.
+\bibitem{r30} G. Huang, Z. Liu, L. van der Maaten, and K. Q. Weinberger, ``Densely connected convolutional networks,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2017, pp. 4700--4708.
+\bibitem{r31} M. Tan and Q. V. Le, ``EfficientNet: Rethinking model scaling for convolutional neural networks,'' in \emph{Proc. 36th Int. Conf. Mach. Learn. (ICML)}, 2019, pp. 6105--6114.
+\bibitem{r32} A. Dosovitskiy \emph{et al.}, ``An image is worth 16x16 words: Transformers for image recognition at scale,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2021.
+\bibitem{r33} A. Steiner, A. Kolesnikov, X. Zhai, R. Wightman, J. Uszkoreit, and L. Beyer, ``How to train your ViT? Data, augmentation, and regularization in vision transformers,'' \emph{Trans. Mach. Learn. Res.}, 2022.
+\bibitem{r34} A. Howard \emph{et al.}, ``Searching for MobileNetV3,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, 2019, pp. 1314--1324.
+\bibitem{r35} D. Boneh, M. Drijvers, and G. Neven, ``Compact multi-signatures for smaller blockchains,'' in \emph{Advances in Cryptology -- ASIACRYPT 2018}, ser. LNCS, vol. 11273. Springer, 2018, pp. 435--464.
+\bibitem{r36} A. Faz-Hernández, S. Scott, N. Sullivan, R. S. Wahby, and C. A. Wood, ``Hashing to elliptic curves,'' RFC 9380, IETF, 2023.
+\bibitem{r37} A. Vlasov, K. Olson, A. Stokes, and A. Sanso, ``EIP-2537: Precompile for BLS12-381 curve operations,'' Ethereum Improvement Proposals, no. 2537, 2020.
+\bibitem{r38} P. Helber, B. Bischke, A. Dengel, and D. Borth, ``EuroSAT: A novel dataset and deep learning benchmark for land use and land cover classification,'' \emph{IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens.}, vol. 12, no. 7, pp. 2217--2226, Jul. 2019.
+\bibitem{r39} Y. Wang, H. Hernández Hernández, C. M. Albrecht, and X. X. Zhu, ``EuroSAT-SAR,'' IEEE Dataport, 2024.
+\bibitem{r40} M. Santoro and O. Cartus, ``ESA biomass climate change initiative (Biomass\_cci): Global datasets of forest above-ground biomass for the years 2005--2012 and 2015--2024, v7.0,'' NERC EDS Centre for Environmental Data Analysis, 2026.
+\bibitem{r41} N. Hansen, ``The CMA evolution strategy: A tutorial,'' arXiv:1604.00772, 2016.
+\end{thebibliography}
+
+\end{document}

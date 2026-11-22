@@ -1,0 +1,8 @@
+cfa: bracket (looser,stricter) [(4, 5), (5, 6)], weight on looser: median 0.24
+  C1-anchored  exact-liveness delta: median 1.59 pp, mean 1.58, +/-/0 20/0/0, sign p 1.91e-06
+  cross-cluster exact-liveness delta: median -0.66 pp, mean -0.73, +/-/0 0/20/0, sign p 1.91e-06
+  per attack median pp: {'P': 0.11, 'C1': 0.22, 'C1+A0+A1': 4.19, 'P+A0+A1': 0.17, 'A0+A1+A4': -0.39, 'P+A0+A1+A4': -1.79}
+both: bracket (looser,stricter) [(4, 5), (5, 6)], weight on looser: median 0.23
+  C1-anchored  exact-liveness delta: median 1.56 pp, mean 1.49, +/-/0 19/0/1, sign p 3.81e-06
+  cross-cluster exact-liveness delta: median -0.65 pp, mean -0.71, +/-/0 0/19/1, sign p 3.81e-06
+  per attack median pp: {'P': 0.11, 'C1': 0.21, 'C1+A0+A1': 4.11, 'P+A0+A1': 0.15, 'A0+A1+A4': -0.33, 'P+A0+A1+A4': -1.81}

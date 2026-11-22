@@ -1,0 +1,29 @@
+2026-10-10T18:14:18.643140
+[8] ' It inherently trusts' -> ' It trusts'
+[8] ' [50]' -> ''
+[11] 'class spoofing' -> 'green-spoofing'
+[12] '63 tests' -> '62 tests'
+[12] 'one live minting from a seed’s real committee outputs' -> 'one minting from a seed’s committee outputs'
+[40] 'which represents our earlier protocol' -> 'an earlier protocol'
+[59] 'spans a robust 80.4%' -> 'spans 80.4%'
+[59] 'typically merges the ViT architecture A4 and the spectral forest A6' -> 'merged the ViT A4 and the spectral forest A6 in all 20 seeds, an artifact of too few successful attack tiles to measure their transfer,'
+[59] 'This structural reality yields exactly six clusters' -> 'This gives six clusters'
+[62] 'the critical file threshold' -> 'the file threshold'
+[62] 'This translates to a verdict of supported.' -> 'Per seed, 11 rose, 1 fell and 8 tied (sign test p = 0.003): supported.'
+[63] 'We must emphasize that radar represents one vote of seven.' -> 'Radar is one vote of seven.'
+[64] 'Scenarios exploring a developer-supplied radar input produced compromise rates of 83.9% (white-box) and 37.0% (transfer).' -> 'When the developer supplies the radar, A7 alone flips on 83.9% (white-box) and 37.0% (transfer) of tiles, and six-file fraudulent mints reach 64.1% and 32.4% over all nine classes, against 5.7% with oracle-fetched radar.'
+[64] 'eliminated fake mints down to 2.6% under the six-file attack but sacrificed 17.3% of honest Forest tiles in the process.' -> 'cut fake mints to 2.6% under the six-file attack but minted only 82.75% of honest Forest tiles, against 96.15% for full7.'
+[71] 'using actual ESA CCI' -> 'using ESA CCI'
+[71] '(2.06 without the gate), safely bounded by' -> '(2.06 without the gate) against 2.13 megatonnes of honest stock, bounded by'
+[71] 'Only 88 of these manage' -> 'Of these, 88 manage'
+[71] '813.5 kilotonnes of credited carbon above the true stock' -> '813.5 kilotonnes of credited carbon above the true stock across 20 seeds (40.7 kt per seed)'
+[78] 'count cryptographic keys rather than votes' -> 'count weight files rather than votes'
+[78] 'Our v3 evidence proved this' -> 'Our v3 evidence showed this'
+[78] 'is partially stolen before' -> 'may be partially stolen before'
+[82] ' This specific geographical reality keeps the local quantity inflation channel quite small.' -> ''
+[82] 'The critical tropical regions remain untested.' -> 'White-box PGD moved the ViT A4 on only 2–6% of tiles, so every attack rate reported here is a lower bound. Tropical regions remain untested.'
+[73] DELETED paragraph (196 w): Operating on the Prague hardfork within a Hardhat EDR environment reve...
+[70] DELETED paragraph (91 w): Our earlier v3 experiments demonstrated why we must extract this band ...
+[57] DELETED paragraph (72 w): What the audit saw. The pairwise test identified identical clones but ...
+[47] DELETED paragraph (52 w): Building the physical prototype forced two critical architectural upgr...
+[46] DELETED paragraph (75 w): Tiles surviving this gauntlet mint an ERC-1155 credit into a secure es...

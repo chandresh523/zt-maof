@@ -1,0 +1,552 @@
+[
+  {
+    "num": 1,
+    "title": "AI Security for Geoscience and Remote Sensing: Challenges and Future Trends",
+    "filename": "AI_Security_for_Geoscience_and_Remote_Sensing_Challenges_and_future_trends.pdf"
+  },
+  {
+    "num": 2,
+    "title": "Adversarial Examples in Remote Sensing",
+    "filename": "1805.10997v1.pdf"
+  },
+  {
+    "num": 3,
+    "title": "Adversarial Examples in Remote Sensing \u2014 duplicate cataloging of the same Czaja et al. work as [2]",
+    "filename": "3274895.3274904.pdf"
+  },
+  {
+    "num": 4,
+    "title": "Assessing the Threat of Adversarial Examples on Deep Neural Networks for Remote Sensing Scene Classification: Attacks and Defenses",
+    "filename": "Assessing_the_Threat_of_Adversarial_Examples_on_Deep_Neural_Networks_for_Remote_Sensing_Scene_Classification_Attacks_and_Defenses.pdf"
+  },
+  {
+    "num": 5,
+    "title": "Band-Focused Adversarial Attacks on Multispectral Images Exposing Hidden Vulnerabilities in Land Use Land Cover Scenery Classification",
+    "filename": "Band-Focused_Adversarial_Attacks_on_Multispectral_Images_Exposing_Hidden_Vulnerabilities_in_Land_Use_Land_Cover_Scenery_Classification.pdf"
+  },
+  {
+    "num": 6,
+    "title": "On the Defense Against Adversarial Examples Beyond the Visible Spectrum",
+    "filename": "On_the_Defense_Against_Adversarial_Examples_Beyond_the_Visible_Spectrum.pdf"
+  },
+  {
+    "num": 7,
+    "title": "Multifeature Collaborative Adversarial Attack in Multimodal Remote Sensing Image Classification",
+    "filename": "Multifeature_Collaborative_Adversarial_Attack_in_Multimodal_Remote_Sensing_Image_Classification.pdf"
+  },
+  {
+    "num": 8,
+    "title": "Vulnerabilities of Multimodal Fusion Models in Remote Sensing: Analyzing the Impact of Adversarial Attacks on Spatial Data Content",
+    "filename": "Vulnerabilities_of_Multimodal_Fusion_Models_in_Remote_Sensing_Analyzing_the_Impact_of_Adversarial_Attacks_on_Spatial_Data_Content.pdf"
+  },
+  {
+    "num": 9,
+    "title": "Universal Adversarial Examples in Remote Sensing: Methodology and Benchmark",
+    "filename": "2202.07054v3.pdf"
+  },
+  {
+    "num": 10,
+    "title": "On the Adversarial Vulnerabilities of Transfer Learning in Remote Sensing",
+    "filename": "On_the_Adversarial_Vulnerabilities_of_Transfer_Learning_in_Remote_Sensing.pdf"
+  },
+  {
+    "num": 11,
+    "title": "Eroding Trust In Aerial Imagery: Comprehensive Analysis and Evaluation Of Adversarial Attacks In Geospatial Systems",
+    "filename": "Eroding_Trust_in_Aerial_Imagery_Comprehensive_Analysis_and_Evaluation_of_Adversarial_Attacks_in_Geospatial_Systems.pdf"
+  },
+  {
+    "num": 12,
+    "title": "From Coarse to Fine: A Training-Free Framework for Hierarchical Traceability of Adversarial Attacks in Remote Sensing Systems",
+    "filename": "From_Coarse_to_Fine_A_Training-Free_Framework_for_Hierarchical_Traceability_of_Adversarial_Attacks_in_Remote_Sensing_Systems.pdf"
+  },
+  {
+    "num": 13,
+    "title": "Resilience in Remote Sensing Image Classification: Evaluating Deep Learning Models Against Adversarial Attacks",
+    "filename": "Resilience_in_Remote_Sensing_Image_Classification_Evaluating_Deep_Learning_Models_Against_Adversarial_Attacks.pdf"
+  },
+  {
+    "num": 14,
+    "title": "Comparative Analysis of Defense Approaches against Adversarial Attacks on Remote Sensing Applications",
+    "filename": "Comparative_Analysis_of_Defense_Approaches_against_Adversarial_Attacks_on_Remote_Sensing_Applications.pdf"
+  },
+  {
+    "num": 15,
+    "title": "Adversarial Robust Scene Classification based on Proactive-Reactive Deep Ensemble Defenses",
+    "filename": "Adversarial_Robust_Scene_Classification_based_on_Proactive-Reactive_Deep_Ensemble_Defenses.pdf"
+  },
+  {
+    "num": 16,
+    "title": "Dual-Domain Adversarial Purification for Robust Remote Sensing Scene Classification",
+    "filename": "Dual-Domain_Adversarial_Purification_for_Robust_Remote_Sensing_Scene_Classification.pdf"
+  },
+  {
+    "num": 17,
+    "title": "Reconstruction-Assisted and Distance-Optimized Adversarial Training: A Defense Framework for Remote Sensing Scene Classification",
+    "filename": "Reconstruction-Assisted_and_Distance-Optimized_Adversarial_Training_A_Defense_Framework_for_Remote_Sensing_Scene_Classification.pdf"
+  },
+  {
+    "num": 18,
+    "title": "Shielding Object Detection: Enhancing Adversarial Defense through Ensemble Methods",
+    "filename": "Shielding_Object_Detection_Enhancing_Adversarial_Defense_through_Ensemble_Methods.pdf"
+  },
+  {
+    "num": 19,
+    "title": "Forest pest monitoring and early warning using UAV remote sensing and computer vision techniques [RETRACTED ARTICLE]",
+    "filename": "s41598-024-84464-3.pdf"
+  },
+  {
+    "num": 20,
+    "title": "Review On Adversarial Attack Defense Mechanism In Machine Learning Models",
+    "filename": "Review_on_Adversarial_Attack_Defense_Mechanism_in_Machine_Learning_Models.pdf"
+  },
+  {
+    "num": 21,
+    "title": "Universal attention guided adversarial defense using feature pyramid and non-local mechanisms",
+    "filename": "s41598-025-89267-8.pdf"
+  },
+  {
+    "num": 22,
+    "title": "Proxy Robustness in Vision Language Models is Effortlessly Transferable",
+    "filename": "2601.12865v1.pdf"
+  },
+  {
+    "num": 23,
+    "title": "Vulnerabilities in AI-Generated Image Detection: The Challenge of Adversarial Attacks",
+    "filename": "Vulnerabilities_in_AI-Generated_Image_Detection_The_Challenge_of_Adversarial_Attacks.pdf"
+  },
+  {
+    "num": 24,
+    "title": "PROSPECT: Learn MLPs on Graphs Robust against Adversarial Structure Attacks",
+    "filename": "3627673.3679857.pdf"
+  },
+  {
+    "num": 25,
+    "title": "ChainLink: A Decentralized Oracle Network",
+    "filename": "chainlink-whitepaper.pdf"
+  },
+  {
+    "num": 26,
+    "title": "Blockchain Oracle Design Patterns",
+    "filename": "2106.09349v1.pdf"
+  },
+  {
+    "num": 27,
+    "title": "The Blockchain Oracle Problem in Decentralized Finance \u2014 A Multivocal Approach",
+    "filename": "applsci-11-07572-v2.pdf"
+  },
+  {
+    "num": 28,
+    "title": "A Decentralized Oracle Architecture for a Blockchain-Based IoT Global Market",
+    "filename": "A_Decentralized_Oracle_Architecture_for_a_Blockchain-Based_IoT_Global_Market.pdf"
+  },
+  {
+    "num": 29,
+    "title": "A Novel Oracle-Aided Industrial IoT Blockchain: Architecture, Challenges, and Potential Solutions",
+    "filename": "A_Novel_Oracle-Aided_Industrial_IoT_Blockchain_Architecture_Challenges_and_Potential_Solutions.pdf"
+  },
+  {
+    "num": 30,
+    "title": "BIVO \u2014 A Decentralized Oracle Solution for Data Authenticity in Blockchain-Based IoT Networks",
+    "filename": "BIVOA_Decentralized_Oracle_Solution_for_Data_Authenticity_in_Blockchain-Based_IoT_Networks.pdf"
+  },
+  {
+    "num": 31,
+    "title": "ZONIA: A Zero-Trust Oracle System for Blockchain IoT Applications",
+    "filename": "ZONIA_A_Zero-Trust_Oracle_System_for_Blockchain_IoT_Applications.pdf"
+  },
+  {
+    "num": 32,
+    "title": "SenFEED: Dynamic Decentralized Oracle Services for Accurate and Real-Time Sensor Data",
+    "filename": "SenFEED_Dynamic_Decentralized_Oracle_Services_for_Accurate_and_Real-Time_Sensor_Data.pdf"
+  },
+  {
+    "num": 33,
+    "title": "Swarm Oracle: Trustless Blockchain Agreements through Robot Swarms",
+    "filename": "2509.15956v1.pdf"
+  },
+  {
+    "num": 34,
+    "title": "Lattice-Based Threshold Signcryption for Blockchain Oracle Data Transmission",
+    "filename": "Lattice-Based_Threshold_Signcryption_for_Blockchain_Oracle_Data_Transmission.pdf"
+  },
+  {
+    "num": 35,
+    "title": "OracleTrust: A Dual-Layer Provenance-Based Signature Verification Scheme for Preventing Transaction Malleability in Blockchain",
+    "filename": "journal.pone.0348864.pdf"
+  },
+  {
+    "num": 36,
+    "title": "SDOA: A Scalable and Trustworthy Oracle Architecture for Heterogeneous Blockchains",
+    "filename": "s44443-026-00918-w_reference.pdf"
+  },
+  {
+    "num": 37,
+    "title": "Formalizing Multi-Agent Systems in Multiblockchain Architectures via Oracles",
+    "filename": "9_Formalizing_Multi_Agent_Syst.pdf"
+  },
+  {
+    "num": 38,
+    "title": "Improved Scheme for Data Aggregation of Distributed Oracle for Intelligent Internet of Things",
+    "filename": "sensors-24-05625.pdf"
+  },
+  {
+    "num": 39,
+    "title": "LoRaTRUST: Blockchain-Enabled Trust and Accountability Service for IoT Data",
+    "filename": "electronics-12-01996-v2.pdf"
+  },
+  {
+    "num": 40,
+    "title": "The Metabolic Ledger: Assetizing agricultural waste through IoT and Blockchain for circular bioeconomy",
+    "filename": "ESTJ1457FinalPaperV1.pdf"
+  },
+  {
+    "num": 41,
+    "title": "Dynamic Credible ESG Valuation and Accounting Synchronization via Permissioned Blockchains and Oracles",
+    "filename": "Dynamic_Credible_ESG_Valuation_and_Accounting_Synchronization_via_Permissioned_Blockchains_and_Oracles.pdf"
+  },
+  {
+    "num": 42,
+    "title": "Blockchain-Assisted Verifiable and Secure Remote Sensing Image Retrieval in Cloud Environment",
+    "filename": "Blockchain-Assisted_Verifiable_and_Secure_Remote_Sensing_Image_Retrieval_in_Cloud_Environment.pdf"
+  },
+  {
+    "num": 43,
+    "title": "GeoRecover: Recovery From Poisoning Attacks for LDP-Enabled Spatial Density Aggregation",
+    "filename": "GeoRecover_Recovery_From_Poisoning_Attacks_for_LDP-Enabled_Spatial_Density_Aggregation.pdf"
+  },
+  {
+    "num": 44,
+    "title": "The Agent Economy: A Blockchain-Based Foundation for Autonomous AI Agents",
+    "filename": "2602.14219v1.pdf"
+  },
+  {
+    "num": 45,
+    "title": "Adversarial Machine Learning Attacks and Defences in Multi-Agent Reinforcement Learning",
+    "filename": "3708320.pdf"
+  },
+  {
+    "num": 46,
+    "title": "Certifiably Robust Policy Learning Against Adversarial Multi-Agent Communication",
+    "filename": "3412_certifiably_robust_policy_lear.pdf"
+  },
+  {
+    "num": 47,
+    "title": "Exploring Model Learning Heterogeneity for Boosting Ensemble Robustness",
+    "filename": "Exploring_Model_Learning_Heterogeneity_for_Boosting_Ensemble_Robustness.pdf"
+  },
+  {
+    "num": 48,
+    "title": "Robust Multi-Agent Reinforcement Learning with Stochastic Adversary",
+    "filename": "9974_Robust_Multi_Agent_Reinfo.pdf"
+  },
+  {
+    "num": 49,
+    "title": "Adversarial robustness of LLM-based multi-agent systems for engineering problems",
+    "filename": "frai-9-1784484.pdf"
+  },
+  {
+    "num": 50,
+    "title": "Multi-Agent Diagnostics for Robustness via Illuminated Diversity",
+    "filename": "2401.13460v3.pdf"
+  },
+  {
+    "num": 51,
+    "title": "Adversary-resilient Inference and Machine Learning: From Distributed to Decentralized",
+    "filename": "Adversary-resilient_Inference_and_Machine_Learning.pdf"
+  },
+  {
+    "num": 52,
+    "title": "An Endogenous Security Defense Strategy for Adversarial Robustness in UAV Target Recognition",
+    "filename": "An_Endogenous_Security_Defense_Strategy_for_Adversarial_Robustness_in_UAV_Target_Recognition.pdf"
+  },
+  {
+    "num": 53,
+    "title": "Heterogeneous Model Combinatorial Defense Framework (HMCDF) for Adversarial Attacks",
+    "filename": "International Journal of Intelligent Systems - 2026 - Lu - Heterogeneous Model Combinatorial Defense Framework HMCDF for.pdf"
+  },
+  {
+    "num": 54,
+    "title": "Heterogeneous Architecture Search Approach within Adversarial Dynamic Defense Framework",
+    "filename": "15_heterogeneous_architecture_sea.pdf"
+  },
+  {
+    "num": 55,
+    "title": "Efficient Ensemble Pruning for Robust Adversarial Defense in SAR-ATR",
+    "filename": "Efficient_Ensemble_Pruning_for_Robust_Adversarial_Defense_in_SAR-ATR.pdf"
+  },
+  {
+    "num": 56,
+    "title": "Efficient Ensemble Pruning for Robust Adversarial Defense in SAR-ATR \u2014 duplicate PDF of [55]",
+    "filename": "Efficient_Ensemble_Pruning_for_Robust_Adversarial_Defense_in_SAR-ATR(1).pdf"
+  },
+  {
+    "num": 57,
+    "title": "Entropy-Based Bayesian Model Averaging for Enhancing Classification Resilience Against Adversarial Perturbations Using SAR Images",
+    "filename": "Entropy-Based_Bayesian_Model_Averaging_for_Enhancing_Classification_Resilience_Against_Adversarial_Perturbations_Using_SAR_Images.pdf"
+  },
+  {
+    "num": 58,
+    "title": "Evaluation of Ensemble Learning for Mitigating Adversarial Attacks in Industrial Object Detection",
+    "filename": "Evaluation_of_Ensemble_Learning_for_Mitigating_Adversarial_Attacks_in_Industrial_Object_Detection.pdf"
+  },
+  {
+    "num": 59,
+    "title": "GUARDIAN: Safeguarding LLM Multi-Agent Collaborations with Temporal Graph Modeling",
+    "filename": "NeurIPS-2025-guardian-safeguarding-llm-multi-agent-collaborations-with-temporal-graph-modeling-Paper-Conference.pdf"
+  },
+  {
+    "num": 60,
+    "title": "Trust-Aware Environmental State Consensus for Smart Agriculture with TEE-Enabled Sensing and Byzantine-Resilient Blockchain Coordination",
+    "filename": "sensors-26-04577-v2.pdf"
+  },
+  {
+    "num": 61,
+    "title": "Securing the Metaverse: The Intersection of ML-Based Oracles and Blockchain Technology",
+    "filename": "Securing_the_Metaverse_The_Intersection_of_ML-Based_Oracles_and_Blockchain_Technology-1.pdf"
+  },
+  {
+    "num": 62,
+    "title": "Securing the Metaverse: The Intersection of ML-Based Oracles and Blockchain Technology \u2014 duplicate PDF of [61]",
+    "filename": "Securing_the_Metaverse_The_Intersection_of_ML-Based_Oracles_and_Blockchain_Technology.pdf"
+  },
+  {
+    "num": 63,
+    "title": "A Novel Architecture Combining Oracle With Decentralized Learning for IIoT",
+    "filename": "A_Novel_Architecture_Combining_Oracle_With_Decentralized_Learning_for_IIoT.pdf"
+  },
+  {
+    "num": 64,
+    "title": "Self-Evolving Multi-Agent Network for Industrial IoT Predictive Maintenance",
+    "filename": "2602.16738v1.pdf"
+  },
+  {
+    "num": 65,
+    "title": "Autonomous Threat Detection Using Multi-Agent AI and LLM-Assisted Network Traffic Analysis",
+    "filename": "6-Autonomous+Threat+Detection+Using+Multi-Agent+AI+and+LLM-Assisted+Network+Traffic+Analysis.pdf"
+  },
+  {
+    "num": 66,
+    "title": "Decentralized AI Agents and Blockchain: Architectures, Coordination Mechanisms, and Governance Frameworks",
+    "filename": "out.pdf"
+  },
+  {
+    "num": 67,
+    "title": "Global Virtual Prosumer Framework for Secure Cross-Border Energy Transactions Using IoT, Multi-Agent Intelligence, and Blockchain Smart Contracts",
+    "filename": "information-17-00396-v2.pdf"
+  },
+  {
+    "num": 68,
+    "title": "Collective Anomaly Perception During Multi-Robot Patrol: Constrained Interactions Can Promote Accurate Consensus",
+    "filename": "3605098.3635975.pdf"
+  },
+  {
+    "num": 69,
+    "title": "Asynchronous Decentralized Consensus ADMM for Distributed Machine Learning",
+    "filename": "Asynchronous_Decentralized_Consensus_ADMM_for_Distributed_Machine_Learning.pdf"
+  },
+  {
+    "num": 70,
+    "title": "Multi-consensus decentralized primal-dual fixed point algorithm for distributed learning",
+    "filename": "s10994-024-06537-8(1).pdf"
+  },
+  {
+    "num": 71,
+    "title": "Bridging Decentralized AI and Blockchain: Challenges and Solutions",
+    "filename": "Bridging_Decentralized_AI_and_Blockchain_Challenges_and_Solutions.pdf"
+  },
+  {
+    "num": 72,
+    "title": "Enhancing blockchain consensus mechanisms: A comprehensive survey on machine learning applications and optimizations",
+    "filename": "1-s2.0-S2096720925000296-main.pdf"
+  },
+  {
+    "num": 73,
+    "title": "A Blockchain-based Carbon Credit Ecosystem",
+    "filename": "2107.00185v1.pdf"
+  },
+  {
+    "num": 74,
+    "title": "Blockchain-Based Carbon Credit Tokenization Model: Enhancing Market Transparency and Trust",
+    "filename": "Blockchain-Based_Carbon_Credit_Tokenization_Model_Enhancing_Market_Transparency_and_Trust.pdf"
+  },
+  {
+    "num": 75,
+    "title": "Integrated Taxonomy of Blockchain-Based Carbon Credit Tokenization and Frontiers Exploration",
+    "filename": "Integrated_Taxonomy_of_Blockchain-Based_Carbon_Credit_Tokenization_and_Frontiers_Exploration.pdf"
+  },
+  {
+    "num": 76,
+    "title": "Application of Blockchain Technology in Carbon Trading Market: A Systematic Review",
+    "filename": "Application_of_Blockchain_Technology_in_Carbon_Trading_Market_A_Systematic_Review.pdf"
+  },
+  {
+    "num": 77,
+    "title": "Blockchain solutions for carbon markets are nearing maturity",
+    "filename": "mmc2.pdf"
+  },
+  {
+    "num": 78,
+    "title": "Blockchain for the carbon market: a literature review",
+    "filename": "s44274-025-00260-4.pdf"
+  },
+  {
+    "num": 79,
+    "title": "Blockchain and regenerative finance: charting a path toward regeneration",
+    "filename": "fbloc-06-1165133.pdf"
+  },
+  {
+    "num": 80,
+    "title": "Blockchain and sustainable finance as enablers of regenerative finance: a bibliometric and thematic review",
+    "filename": "s43621-025-02036-5.pdf"
+  },
+  {
+    "num": 81,
+    "title": "An evaluation of the regenerative claims of Web3's ReFi movement",
+    "filename": "fbloc-8-1564083.pdf"
+  },
+  {
+    "num": 82,
+    "title": "The ReFi movement in Web3: implications for the Global Commons",
+    "filename": "fbloc-8-1564073.pdf"
+  },
+  {
+    "num": 83,
+    "title": "Regenerative finance: a crypto-based approach for a sustainable future",
+    "filename": "_book_9781035307760_book-part-9781035307760-21-preview.pdf"
+  },
+  {
+    "num": 84,
+    "title": "Speculative Carbon Cultures: Blockchain, Regenerative Finance (ReFi), and the Cultural Politics of Carbon Value",
+    "filename": "Hartley.pdf"
+  },
+  {
+    "num": 85,
+    "title": "Blockchain and tokenized carbon markets: Empirical evidence on market efficiency and transaction dynamics",
+    "filename": "1-s2.0-S2666188825006732-main.pdf"
+  },
+  {
+    "num": 86,
+    "title": "Trading carbon credit tokens on the blockchain",
+    "filename": "1-s2.0-S1059056024000121-main.pdf"
+  },
+  {
+    "num": 87,
+    "title": "Tokenized carbon credits in voluntary carbon markets: the case of KlimaDAO",
+    "filename": "fbloc-07-1474540.pdf"
+  },
+  {
+    "num": 88,
+    "title": "Research on the Blue Carbon Trading Market System under Blockchain Technology",
+    "filename": "energies-15-03134.pdf"
+  },
+  {
+    "num": 89,
+    "title": "Revolutionizing Carbon Credit and Blockchain Solutions for Sustainability and Climate Stabilization",
+    "filename": "nr.08-02-27-sugumaran-dhanapal-johnson.pdf"
+  },
+  {
+    "num": 90,
+    "title": "Leveraging Blockchain and AI for Efficient Carbon Credit Tracking and Management",
+    "filename": "Leveraging_Blockchain_and_AI_for_Efficent_Carbon_Credit_Tracking_and_Management.pdf"
+  },
+  {
+    "num": 91,
+    "title": "Leveraging blockchain technology to enhance transparency and efficiency in carbon trading markets",
+    "filename": "1-s2.0-S0142061524004460-main.pdf"
+  },
+  {
+    "num": 92,
+    "title": "Distributed Ledger Technology and Climate Finance (Chapter 13, Green Digital Finance and Sustainable Development Goals)",
+    "filename": "978_981_19_2662_4_13.pdf"
+  },
+  {
+    "num": 93,
+    "title": "SolarChain: Bridging Physical Law, Verifiable Trust, and Sustainable Markets for Urban Energy Resilience",
+    "filename": "2605.23162v1.pdf"
+  },
+  {
+    "num": 94,
+    "title": "A Decentralized Blue-Carbon MRV System and Tokenized Carbon Credit Marketplace with Gasless Transactions, IoT Telemetry, and ML-Driven SOC Estimation",
+    "filename": "A_Decentralized_Blue-Carbon_MRV_System_and_Tokenized_Carbon_Credit_Marketplace_with_Gasless_Transactions_IoT_Telemetry_and_ML-Driven_SOC_Estimation.pdf"
+  },
+  {
+    "num": 95,
+    "title": "A hybrid IoT-Hadoop-blockchain architecture for decentralized MRV and carbon data governance",
+    "filename": "fclim-8-1776972.pdf"
+  },
+  {
+    "num": 96,
+    "title": "AI-Enhanced Blockchain Networks for Climate Change Monitoring and Carbon Credit Verification",
+    "filename": "3748382.3748389.pdf"
+  },
+  {
+    "num": 97,
+    "title": "Digital Measuring, Reporting, and Verification (dMRV) for Decarbonization",
+    "filename": "s12599-025-00953-3.pdf"
+  },
+  {
+    "num": 98,
+    "title": "Temporal deep learning enhanced remote sensing for environmental degradation monitoring with blockchain in dense mining regions of underdeveloping countries",
+    "filename": "s12302-025-01252-0.pdf"
+  },
+  {
+    "num": 99,
+    "title": "A Blockchain Solution for Remote Sensing Data Management Model",
+    "filename": "applsci-13-09609.pdf"
+  },
+  {
+    "num": 100,
+    "title": "Blockchain-Based Method for Spatial Retrieval and Verification of Remote Sensing Images",
+    "filename": "sensors-24-02078-v2.pdf"
+  },
+  {
+    "num": 101,
+    "title": "Blockchain-Enabled Decentralized Secure Big Data of Remote Sensing",
+    "filename": "electronics-11-03164-v2.pdf"
+  },
+  {
+    "num": 102,
+    "title": "Research on Remote Sensing Data Sharing Model Based on Blockchain Technology",
+    "filename": "3376044.3376047.pdf"
+  },
+  {
+    "num": 103,
+    "title": "Secure Remote Sensing Data With Blockchain Distributed Ledger Technology: A Solution for Smart Cities",
+    "filename": "Secure_Remote_Sensing_Data_With_Blockchain_Distributed_Ledger_Technology_A_Solution_for_Smart_Cities.pdf"
+  },
+  {
+    "num": 104,
+    "title": "Blockchain-based carbon footprint tracking and circular network construction for the sharing economy",
+    "filename": "di-2026-blockchain-based-carbon-footprint-tracking-and-circular-network-construction-for-the-sharing-economy.pdf"
+  },
+  {
+    "num": 105,
+    "title": "CHMv2: Improvements in Global Canopy Height Mapping using DINOv3",
+    "filename": "s41597-026-07882-0_reference.pdf"
+  },
+  {
+    "num": 106,
+    "title": "Global Mapping of Exposure and Physical Vulnerability Dynamics in Least Developed Countries using Remote Sensing and Machine Learning",
+    "filename": "2404.01748v1.pdf"
+  },
+  {
+    "num": 107,
+    "title": "From Adversarial Competition to Iterative Refinement: A Critical Review of Generative AI for Remote Sensing Scene Classification",
+    "filename": "From_Adversarial_Competition_to_Iterative_Refinement_A_Critical_Review_of_Generative_AI_for_Remote_Sensing_Scene_Classification.pdf"
+  },
+  {
+    "num": 108,
+    "title": "Blockchain-Based Secure Trading of Remote Sensing Images With Privacy-Preserving Retrieval and Zero-Watermarking",
+    "filename": "Blockchain-Based_Secure_Trading_of_Remote_Sensing_Images_With_Privacy-Preserving_Retrieval_and_Zero-Watermarking.pdf"
+  },
+  {
+    "num": 109,
+    "title": "Democratized Carbon Credit Trading on a Blockchain Platform",
+    "filename": "DEMOCRATIZED CARBON CREDIT TRADING ON A BLOCKCHAIN PLATFORM.pdf"
+  },
+  {
+    "num": 110,
+    "title": "EMCIS 2023 Proceedings (LNBIP 501) \u2014 \"Blockchain-Powered NFTs: A Paradigm Shift in Carbon Credit Transactions for Traceability, Transparency, and Accountability\" (Khanna & Maheshwari, pp. 75-87)",
+    "filename": "978-3-031-56478-9.pdf"
+  }
+]

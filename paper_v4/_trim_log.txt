@@ -1,0 +1,56 @@
+deleted paragraph: E. On-Chain Cost and an End-to-End Mint
+deleted paragraph: We proved the functional viability of the complete architecture by feeding the r
+deleted paragraph: TABLE II
+deleted paragraph: Gas costs per operation, measured in kgas, using seven agents and a 320-byte pay
+deleted paragraph: What a stolen file is worth. Traditional Byzantine quorums optimistically price 
+deleted paragraph: An operator who cannot definitively rule out a leak of  stolen files must theref
+deleted paragraph: Eq. (4)
+deleted Table II (gas costs)
+deleted from 'ZT-MAOF built end to end': The smart contract verifies BLS aggregate signatures on EIP-2537 precompiles and enforces 
+deleted from 'Oracles and carbon.': Not a single platform actually tests the underlying estimator under active attack.
+deleted from 'Oracles and carbon.': One paper openly concedes that “coordinated manipulation prior to anchoring remains possib
+deleted from 'Oracles and carbon.': An automated pipeline simply adds a dangerous new route for fraud that we must proactively
+deleted from 'Our primary assumption': They run atmospheric correction and cloud masking while compositing over their own boundar
+deleted from 'The variable  denotes the atta': Notice the minus sign in this formula. A targeted step must actively descend the loss of t
+deleted from 'Our verification committee rel': Our verification committee relies on a strategically chosen array of diverse perception mo
+deleted from 'Our deployed consensus archite': The empirical fate of this specific cluster weighting approach serves as the primary findi
+deleted from 'This mathematical reality forc': We can observe this dynamic clearly in a scenario featuring seven agents grouped into one 
+deleted from 'This mathematical reality forc': This mathematical reality forces a definitive limitation on system security.
+deleted from 'We trace the lifecycle': This comprehensive payload securely binds the chain identifier, contract address, develope
+deleted from 'We trace the lifecycle': We trace the lifecycle of a single digital minting event from cryptographic signature to f
+deleted from 'The adversary attacks the netw': Our final v4 hardware stack consisted of an Apple M5 laptop with 16 GB of memory alongside
+deleted from 'The adversary attacks the netw': Every attack rate we report represents a strict lower bound for an attacker holding the st
+deleted from 'A public backbone serves': An attack utilizing expectation over transformation alongside two stolen files achieved a 
+deleted from 'We first ask whether': Our pre-registered threshold required the full7 rate to equal or exceed 5%, the twin7 rate
+deleted from 'We first ask whether': We note that the five-out-of-seven vote absorbs single-member leaks effectively because th
+deleted from 'Our descriptive results': We also conducted an epsilon sweep which serves as a loose lower bound because the last-it
+deleted from 'Our descriptive results': Finally, our exploratory analyses revealed systemic behaviors. The coalition lift analysis
+deleted from 'Our descriptive results': Our descriptive results provide further clarity on the attack surface.
+deleted from 'A malicious actor executing': A naive label check misses this subtle manipulation because the system simply sees a valid
+deleted from 'We now evaluate this defense': An attacker attempting a spoof-then-inflate assault sees 114 out of 1,800 manipulated tile
+deleted from 'System operators must count': Our v3 evidence showed this when  plummeted from five on the independent committee down to
+deleted from 'System operators must count': It missed the ViT-B/16 fine-tune A4 in 18 of 20 seeds and yielded an H7 mean AUC of 0.98.
+deleted from 'System operators must count': The carbon band G5 must originate from the estimator’s own output rather than true stock, 
+deleted from 'System operators must count': Hypothesis H9 confirmed this protective brake by showing a median difference of 15.12 perc
+deleted from 'System operators must count': Relying instead on developer-supplied radar resulted in white-box and transfer attack succ
+deleted from 'Limits.': The AnnualCrop and Pasture tiles in our dataset hold very little biomass, demonstrating a 
+deleted from 'Limits.': The CCI and Sentinel data sources are global, meaning our entire pipeline can run in the t
+deleted from 'Limits.': In the smart contracts, juror selection utilizes block hashes that a sophisticated block p
+deleted from 'Limits.': Every attack rate we report remains a strict lower bound because projected gradient descen
+deleted from 'Limits.': The demanding ViT-B/16 architecture set our computational cost at roughly 2.5 to 2.9 hours
+deleted from 'We built and deployed ZT-MAOF': This quorum relies on four vision models fine-tuned from public ImageNet weights which inc
+deleted from 'We built and deployed ZT-MAOF': This prototype executes a seven-agent mint for approximately 424 kilogas and passed 62 tes
+deleted from 'We quantified our defensive': Even when attackers steal all six optical weight files, the oracle-fetched radar suppresse
+deleted from 'We quantified our defensive': We quantified our defensive capabilities through two pre-registered studies evaluating twe
+deleted from 'Our empirical results supporte': The public ancestor probe achieved a mean area under the curve of 0.98, and probe-guided r
+replaced in 'We first ask whether': 'We first ask whether' -> 'We first ask (H6) whether'
+replaced in 'We next investigate whether': 'We next investigate whether' -> 'We next investigate (H7) whether'
+replaced in 'We then evaluate whether': 'We then evaluate whether' -> 'We then evaluate (H8) whether'
+replaced in 'Our final hypothesis examines': 'Our final hypothesis examines' -> 'Our final hypothesis (H9) examines'
+replaced in 'Stolen random-forest A6': 'against 5.7% with oracle-fetched radar.' -> 'against 5.7% with oracle-fetched radar (Fig. 3).'
+replaced in 'Limits.': 'regarding coalition lift, the radar-veto rule, and per-class rates as ' -> 'regarding the radar-veto rule and the curves in Fig. 3 as exploratory.'
+replaced in 'Fig. 2. The committee names': 'defines the critical ' -> 'defines the '
+Fig. 2 placeholder replaced by fig2_v4.png (from fig2_v4.py)
+Fig. 3 inserted (fig3_radar_v4.png from fig3_radar_v4.py) with a Claude-written caption
+Acknowledgment: AI-use disclosure filed (Claude-written)
+FAILURES:

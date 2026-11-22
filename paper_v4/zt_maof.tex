@@ -1,0 +1,199 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+% v4 numbers still to come are in red; nothing red ships.
+\newcommand{\pend}[1]{\textcolor{red}{[#1]}}
+\IfFileExists{v4_numbers.tex}{\input{v4_numbers.tex}}{}
+
+\begin{document}
+
+\title{A Zero-Trust Multi-Agent Oracle Framework\\for Carbon Credit Verification}
+
+\author{\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{Submission under double-blind review}}
+
+\maketitle
+
+\begin{abstract}
+Satellite classifiers now decide which carbon credits a smart contract mints. The obvious safeguard is a committee of AI verifiers behind a Byzantine quorum. That quorum prices each faulty verifier as a separate compromise, and adversarial examples transfer between models. We build ZT-MAOF, a seven-verifier oracle, and an Ethereum minter that checks a BLS aggregate signature and five gates on chain. The verifiers are ResNet-50, DenseNet-121, EfficientNet-B0 and ViT-B/16 fine-tuned from public checkpoints, a MobileNetV3 and a Sentinel-1 radar CNN trained from scratch, and a spectral-index forest. Two pre-registered studies on EuroSAT, with ESA CCI biomass for carbon, measure what an attacker needs to mint fake forest. In the first (20 seeds, stand-in verifiers), transfer alone never pushed fake mints above 2.3\%; stolen weight files did, and a shared public backbone cut the number needed for 5\% fake mints from three to five down to two. Cluster-weighted voting bought no safety at matched liveness; a set-inclusion bound explains why. In the second, on the seven real verifiers, \pend{H6: transfer from the attacker's own fine-tunes of the same checkpoints reaches X\% fake mints on pasture tiles, against Y\% when the fine-tunes are swapped for from-scratch twins}; an ancestor probe flags the fine-tuned verifiers \pend{(AUC Z)}. A per-class carbon band caps quantity inflation at \pend{W\%} honest false rejections. A mint costs about 0.42\,M gas.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Adversarial machine learning, blockchain oracles, Byzantine fault tolerance, carbon credits, correlated failure, remote sensing, smart contracts.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Carbon-credit verification is moving from site visits to digital measurement, reporting and verification (dMRV): satellite imagery and learned estimators stand in for an auditor, and the credits are minted as tokens~\cite{korner2025,sipthorpe}. The contract cannot see the forest. It trusts whatever crosses the oracle boundary~\cite{chainlink}, and here that is the output of an image classifier. Classifiers on Sentinel-2 imagery fail under small perturbations~\cite{czaja,xu2021threat,uaers}, sometimes through a single band an auditor would never look at~\cite{band}. A developer who supplies the imagery can turn pasture into minted forest. We call this green-spoofing.
+
+The textbook answer is redundancy. Put several verifiers behind a Byzantine quorum and tolerate $f$ of $n$~\cite{castro1999}; published oracles do exactly this~\cite{senfeed,zonia,bivo,swarm}. Every such threshold carries a cost model: corrupting $f{+}1$ verifiers costs $f{+}1$ compromises. Adversarial transferability~\cite{szegedy2014,papernot2016,liu2017} undercuts that model without corrupting any node. One perturbation can fool several verifiers at once, especially when they descend from the same public checkpoint~\cite{anm}. Knight and Leveson showed the same failure of independence in N-version software forty years ago~\cite{knight1986}.
+
+This paper asks a narrow question and answers it by measurement: \emph{what does an attacker need to mint fake forest through an AI-verifier quorum?} Our contributions:
+\begin{enumerate}
+\item A threat model priced in \emph{stolen verifier weight files} and in fraudulently mintable carbon, for two channels: class spoofing and quantity inflation.
+\item ZT-MAOF, built end to end (Fig.~\ref{fig:pipeline}): seven real verifiers, a correlated-failure audit with a public-ancestor probe, and an on-chain minter with BLS aggregate verification on EIP-2537 precompiles, gates G1--G5, escrow, disputes and equivocation slashing (63 tests, one of them minting from a seed's real committee outputs).
+\item Two pre-registered studies. The first returns a null on cluster-weighted voting and explains it with a set-inclusion bound (Proposition~\ref{prop:incl}). The second tests ancestry, the probe, remediation and radar on the seven real verifiers.
+\item A carbon band (G5) set from the estimator's own output, with real biomass, priced in honest false rejections.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig1_pipeline.pdf}
+\caption{ZT-MAOF as built. Verifiers run off chain under separate operators; the audit decides admission, clusters and replacements; the contract accepts a mint only through G1--G5.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Related Work}
+
+\emph{Oracles and carbon.} Decentralized oracles aggregate reports and tolerate a fraction of faulty nodes: $\lfloor (n{-}1)/3\rfloor$~\cite{senfeed}, 40\%~\cite{zonia}, 36--64\%~\cite{bivo}, a 2/3 quorum of robots~\cite{swarm}. None prices correlated model failure. Carbon systems on chain pair estimators with tokens~\cite{aienh,bluecarbon,hybridmrv}; none tests the estimator under attack, and one concedes that ``coordinated manipulation prior to anchoring remains possible''~\cite{hybridmrv}. Most real over-crediting today comes from baselines, not attacks~\cite{west2023}; an automated pipeline adds a new route.
+
+\emph{Attacks on remote sensing.} Universal and targeted perturbations transfer across scene classifiers~\cite{uaers,xu2021threat}; attacks through a public pretrained backbone reach models fine-tuned from it~\cite{anm}. Momentum~\cite{dong2018}, input diversity~\cite{xie2019} and expectation over transformation~\cite{athalye2018eot} raise transfer. Robust ensembles help only when member errors are weakly correlated~\cite{hetens}, and certificates such as randomized smoothing hold in $L_2$~\cite{smoothing}.
+
+\emph{Gap.} No prior system measures correlation among its own verifiers, ties admission to it, and enforces the result on chain.
+
+\section{The ZT-MAOF Framework}
+
+\subsection{Threat model and fraudulently mintable value}
+
+A project developer submits a Sentinel-2 tile, a satellite-pass identifier and a claimed class and quantity. We assume the developer delivers the analysis-ready tile, as it does when it runs atmospheric correction, cloud masking and compositing over its own boundary or buys commercial imagery. Such a tile has no public hash to check against, and G4 only confirms that the pass exists and is recent. An oracle that fetched and processed the scene itself would close this channel and move the risk into its own processing code; we do that for radar only (A7). The developer controls the pixels within $\|\delta\|_\infty \le \epsilon$ ($\epsilon = 8/255$ on $[0,1]$-scaled bands) and knows the protocol, the architectures and the public checkpoints. Reaching verifier weights is a separate act (an insider, a leaked file); we count it in \emph{stolen files} $k$. Green-spoofing pushes a non-forest tile to Forest; quantity inflation raises the estimated stock. Damage is fraudulently mintable value,
+\begin{equation}
+\mathrm{FMV} = p \sum_{t\,\in\,\mathcal{M}} \max\!\big(0,\; \hat{C}(t) - C(t)\big),
+\label{eq:fmv}
+\end{equation}
+over minted tiles $\mathcal{M}$, with credited stock $\hat{C}$ (class mean of the minted class, or the regressor's output), true stock $C$ in tCO$_2$e, and price $p$. Attacks are targeted projected gradient descent~\cite{madry2018} toward Forest,
+\begin{equation}
+x^{(j+1)} = \Pi_{\epsilon}\!\Big(x^{(j)} - \alpha\, \mathrm{sign}\,\nabla_x \textstyle\sum_{m \in E} \mathcal{L}_{\mathrm{CE}}\big(f_m(x^{(j)}), y_{\mathrm{F}}\big)\Big),
+\label{eq:pgd}
+\end{equation}
+where $E$ is the attacker's ensemble and $\Pi_\epsilon$ projects onto the $\epsilon$-ball and $[0,1]$. The minus sign matters: a targeted step descends the loss of the target class.
+
+\subsection{Committee}
+
+Table~\ref{tab:committee} lists the verifiers. A1--A4 start from public ImageNet checkpoints~\cite{he2016,huang2017,tan2019,dosovitskiy2021,steiner2022}; their first convolution or patch embedding is widened to 13 bands (RGB filters on B4/B3/B2, the mean filter elsewhere, scaled by $3/13$). A5~\cite{howard2019} and the radar agent A7 train from random initialization. A6 is a random forest over tile statistics of NDVI, NDWI, BSI and band means; it has no gradient. A7 reads Sentinel-1 VV/VH fetched by the oracle, so the developer's pixels never reach it. For each fine-tuned CNN we also train a from-scratch twin of the same architecture (A1t--A3t).
+
+\begin{table}[t]
+\caption{The seven verifiers. Fine-tuned agents share a public ancestor with the attacker; v3 used small stand-ins.}
+\label{tab:committee}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Agent & Model & Start & Input\\
+\midrule
+A1 & ResNet-50 & ImageNet-1k & S2, 13 bands\\
+A2 & DenseNet-121 & ImageNet-1k & S2, 13 bands\\
+A3 & EfficientNet-B0 & ImageNet-1k & S2, 13 bands\\
+A4 & ViT-B/16 (16 patches) & ImageNet-21k & S2, 13 bands\\
+A5 & MobileNetV3-Small & random & S2, 13 bands\\
+A6 & spectral-index forest & -- & S2 indices\\
+A7 & 8-layer CNN & random & S1 VV/VH (oracle)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Correlated-Failure Audit}
+
+On held-out calibration tiles whose true class $y$ is not Forest, the audit attacks each differentiable verifier $i$ white-box (A6 through a distilled copy) and records where it lands on every other verifier $j$:
+\begin{equation}
+\rho_{ij} = \frac{\#\{t : f_i(x_t{+}\delta_i){=}\mathrm{F},\, f_j(x_t){=}y_t,\, f_j(x_t{+}\delta_i){=}\mathrm{F}\}}{\#\{t : f_i(x_t{+}\delta_i){=}\mathrm{F},\, f_j(x_t){=}y_t\}} .
+\end{equation}
+Let $U_{ij}$ be the one-sided 95\% Clopper--Pearson upper bound and $\rho^0_j$ verifier $j$'s Forest rate under random-sign noise of the same budget. Verifiers $i$ and $j$ are linked iff $\min(U_{ij} - \rho^0_j,\, U_{ji} - \rho^0_i) > \tau$, $\tau = 0.10$; single linkage gives $K$ clusters, and A7 is a cluster of its own. Pairwise transfer misses lineage hidden behind an input transform, so the audit adds an \emph{ancestor probe}: it fine-tunes each public checkpoint itself (as an attacker would), attacks that copy, and flags verifier $j$ if the largest Forest transfer onto its clean-correct tiles exceeds $\tau_P = 0.04$. Flagged verifiers are replaced by from-scratch twins. Admission also requires a calibration balanced accuracy of at least 0.60.
+
+\subsection{Voting}
+
+A tile mints with the plurality label when at least $t^\ast$ of $n$ admitted verifiers back it \emph{and} at least $\lceil 2K/3\rceil$ clusters back it by strict majority inside the cluster. The operator sets $t^\ast$ as the largest $t \ge \lceil 2n/3\rceil$ whose clean calibration correct-mint rate stays at or above $L_0 = 0.85$. The cluster clause comes from CFA-BFT, the rule our earlier design proposed in place of plain voting: cluster weights $1/|C|$ and a quorum of $\lceil 2K/3\rceil$ clusters. Its fate is the first study's main result, and the following bound explains it.
+
+\begin{proposition}\label{prop:incl}
+Partition $n$ verifiers into $K$ clusters. If at least $t$ verifiers vote $y$ and $t \ge n - K + \lceil 2K/3\rceil$, then at least $\lceil 2K/3\rceil$ clusters vote $y$ by strict majority.
+\end{proposition}
+\begin{proof}
+A cluster without a strict majority for $y$ holds at least one verifier that did not vote $y$, and these verifiers are distinct across clusters. At most $n - t$ verifiers did not vote $y$, so at least $K - (n-t) \ge \lceil 2K/3\rceil$ clusters vote $y$.
+\end{proof}
+
+So above that threshold the cluster rule accepts everything plain voting accepts, plus more; it cannot mint fewer spoofs. With one three-member cluster among seven verifiers ($K = 5$), the bound is $t \ge 6$.
+
+\subsection{Attestation and the contract}
+
+Each admitted verifier signs the payload (chain, contract, developer, tile, class, quantity, image hash, scene, epoch, certified radius) with BLS on BLS12-381; an aggregator adds the signatures and records a signer bitmap~\cite{bdn2018}. The minter (Solidity 0.8.30, Prague EVM) checks: G1, the aggregate signature, with hash-to-curve per RFC~9380~\cite{rfc9380} and the pairing on EIP-2537 precompiles~\cite{eip2537}; G2, admission, $t^\ast$ and the cluster quorum (a halt below four clusters); G3, a certified radius, which covers $L_2$ threats only; G4, freshness against a satellite-pass registry; G5, the per-class carbon band. A passing tile mints an ERC-1155 credit into escrow; every attempt pays a fee, so resubmission costs money; a developer bond backs a dispute window decided by a staked juror panel. A verifier is slashed only on proof of equivocation: two valid signatures on conflicting payloads for one tile and epoch. Building it forced two changes to the design: the developer's address enters the signed payload (otherwise anyone can replay an attestation), and registration requires a proof of possession (otherwise a rogue key can cancel the others).
+
+\section{Evaluation}
+
+\subsection{Data and protocol}
+
+We use a fixed pool of 12{,}000 EuroSAT-MS tiles~\cite{helber2019} (1{,}200 per class), each paired with its EuroSAT-SAR tile~\cite{eurosatsar} (all 12{,}000 by name; centre offset at most 7.1\,m) and with above-ground biomass from ESA CCI Biomass v7.0, 2017~\cite{cci2026}, averaged over the 640\,m footprint with area weights. Mean AGB is 189\,Mg/ha on Forest tiles, 4.4 on Pasture and 1.0 on AnnualCrop. Stock in tCO$_2$e is AGB $\times\, 0.47 \times 44/12 \times 40.96$\,ha. Each seed draws 200 training, 50 calibration, 100 test and 200 public tiles per class; the attacker trains only on the public split. Attacks use PGD with $\epsilon = 8/255$, step $\epsilon/4$ and 100 steps unless stated. Both studies were pre-registered with hash-locked code: v3 used seeds 0--19; v4 ran seeds from 20 upward until a fixed cutoff on one laptop (Apple M5, 16\,GB). Its third amendment, made after an interim look at one seed and listed in the supplement, moved ViT-B/16 gradients to the CPU and kept every other model on the Apple GPU. The attack and its random draws are unchanged; a step runs 4.7 times faster. CPU and GPU gradients agreed (cosine $\ge 0.9999$). To bound the cost per seed, v4's coalition sweeps use 30 test tiles per class and 50 steps, chosen by a greedy search (PGD-20 on 10 calibration tiles per class); the audit, the zero-file attacks, radar and the quantity channel run on every tile at 100 steps. Every attack rate we report is a lower bound for an attacker holding the stated files: PGD keeps its last iterate, and a stronger optimizer can only mint more.
+
+\subsection{Study 1: stand-in committees (v3)}
+
+The first study used small CNNs, a spectral forest and a public model $P$ trained on the public split, in three committees: independent agents, three fine-tunes of $P$ behind input transforms (shared), and three identical-lineage clones (bigc). Over 20 seeds:
+
+\emph{Transfer alone fails; stolen weights do not.} With no stolen file, the best ensemble attack (momentum, input diversity, EOT through $P$) minted at most 2.3\% of non-forest test tiles as Forest. With every CNN's weights, plain voting minted 22.9--23.7\%.
+
+\emph{A public backbone is a free key.} The fewest stolen files that reach 5\% fake mints: five on the independent committee (three to five under seed resampling), two on the shared one. On pasture tiles the gap is starker: transfer alone reached 7.0\% [5.0, 9.0] with a shared ancestor and 2.6\% [1.7, 3.6] without (exploratory).
+
+\emph{Cluster weighting: a pre-registered null.} On bigc the audit merged the clones in 19 of 20 seeds. Against plain voting at matched clean liveness, CFA-BFT was better in 0 seeds and worse in 7 on attacks that ride the cluster (sign $p = 0.016$), and worse in 20 of 20 on cross-cluster coalitions ($p = 1.9\times 10^{-6}$). Proposition~\ref{prop:incl} is the reason: with $K = 5$ the matched threshold was $t^\ast = 6$ of 7 in 18 seeds, exactly the bound. Collapsing a cluster only moves weight from the cluster to the singletons.
+
+\emph{What the audit saw.} The pairwise test found identical clones but missed most fine-tunes behind input transforms. Probing from the public ancestor separated fine-tunes from independent agents (per-seed AUC 0.98, exploratory). Study 2 tests these exploratory findings on new seeds and real models.
+
+\subsection{Study 2: the seven-agent committee (v4)}
+
+\pend{Results to be filled from aggregate\_v4.py: clean accuracy of A1--A7 and twins; audit clusters and $t^\ast$; H6 (pasture fake mints, full7 vs twin7, zero files); H7 (probe AUC); H8 ($k^\ast$ full7 vs remediated7, Fig.~2); H9 (radar at matched liveness); stolen A6 (CMA-ES~\cite{hansen2016}); developer-supplied radar; $\epsilon$ sweep; per-class rates; resubmission.}
+
+\subsection{Quantity inflation and the carbon band}
+
+A gate-blind attack on the regressor raises credited stock on tiles whose class vote does not move. G5 caps it: given a correct class vote, over-issuance per tile is at most the band ceiling minus the true stock. The band must be set from the estimator's own output. In v3, bands from percentiles of \emph{true} stock rejected 66\% of honest tiles, because the estimator's error is far wider than the spread of true stock; a band from the estimator's 99th percentile rejected 4.8\% and cut gate-aware over-issuance by 86\%. \pend{v4 with CCI biomass: honest false rejection; gate-blind and gate-aware over-issuance after G5; cap; spoof-then-inflate against the Forest band.}
+
+\subsection{On-chain cost and an end-to-end mint}
+
+Table~\ref{tab:gas} gives gas on Hardhat EDR (Prague). Verification dominates a mint: hash-to-curve costs 62.5\,k gas and the two-pair pairing check 104.4\,k; each extra signer adds about 10.6\,k. A challenge is expensive because it writes the juror panel to storage. We also replayed one v4 seed's real committee outputs through the contract: 30 clean test tiles (three per class), with that seed's audited clusters ($K = 6$), $t^\ast = 5$ and G5 bands; signatures came from the Python library. 27 tiles minted and finalized, 3 failed G2 below the threshold, exactly as the committee's votes predicted; a mint cost 420\,k gas on average.
+
+\begin{table}[t]
+\caption{Gas per operation, in thousands (7 verifiers, 320-byte payload, Hardhat EDR, Prague).}
+\label{tab:gas}
+\centering\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Operation & kgas\\
+\midrule
+submit and mint into escrow, 5 / 6 / 7 signers & 402.9 / 413.5 / 424.1\\
+\quad hash-to-curve to G2 (inside G1) & 62.5\\
+\quad two-pair pairing check (inside G1) & 104.4\\
+submit rejected at G1 / G2 / G5, fee kept & 313.0 / 122.6 / 66.5\\
+finalize after the dispute window & 67.4\\
+challenge (panel of 5 from 9 jurors) & 543.1\\
+equivocation proof & 453.3\\
+register verifier (proof of possession) & 371.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Limits}
+
+\pend{Operator guidance, final wording after v4:} Count keys, not votes: the security parameter is the number of verifier weight files an attacker must steal, and a verifier fine-tuned from a public checkpoint the attacker also holds counts as partly stolen already. Train verifiers independently or replace flagged ones with from-scratch twins; keep weights under separate operators and guard them like signing keys; set the plain threshold from measured liveness; set the carbon band from the estimator, not from true stock.
+
+\emph{What a stolen file is worth.} The quorum prices fraud at $t^\ast$ independent compromises; the curves above price it at $k^\ast$ files, and the per-attempt fee has to cover the gap. An attempt costs the fee $F$, kept on rejection, plus gas $g$. It pays $V = p\,(\hat{C} - C)$ if it mints, and G5 caps $V$ at the Forest ceiling minus the true stock. With $k$ stolen files a tile mints with probability $r(k)$, so resubmission pays exactly when
+\begin{equation}
+r(k)\,V > F + g .
+\label{eq:fee}
+\end{equation}
+An operator who cannot rule out $k$ stolen files must charge $F \ge r(k)\,V_{\max} - g$. Disputes only lower the attacker's side, so we leave them out when sizing the fee. In v3, two stolen files on the shared committee gave $r = 6.2\%$: any fee below about 6\% of a forest tile's credit value let repeated attempts pay for themselves. \pend{v4: $r$ with all six optical files stolen, full7 vs full6.}
+
+\emph{Limits.} Tiles are $64 \times 64$ EuroSAT scenes from Europe, not project polygons. CCI biomass is a model product, not plot inventory, and is least certain in temperate Europe; crop and pasture tiles carry little above-ground biomass. Tropical projects hold more biomass per hectare and see more cloud. That would enlarge the quantity channel and cut the clear optical scenes, leaving the radar agent as the only verifier that sees the ground on cloudy dates. CCI and Sentinel-1/2 are global, so the pipeline runs there unchanged, but we have not tested it. The certificate in G3 covers $L_2$, our attacks are $L_\infty$. Juror selection uses a block hash, and governance is a single owner in the prototype. We model one injection channel, developer-supplied optical pixels; data poisoning, backdoored weights and attacks on the oracle's own processing are out of scope. ViT-B/16 kept each v4 seed at hours of laptop time even after Amendment 3, which limited the number of seeds.
+
+\section{Conclusion}
+
+A quorum of AI verifiers is only as independent as their training histories. \pend{One sentence each on v3 and v4 findings.} ZT-MAOF measures that independence, refuses verifiers that share an ancestor with the attacker, and enforces the result on chain at about 0.42\,M gas per mint.
+
+\section*{Acknowledgment}
+An AI assistant (Claude, Anthropic) helped write code and draft text; the authors checked every number against the saved outputs and take responsibility for the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

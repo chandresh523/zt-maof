@@ -1,0 +1,93 @@
+=== start Thu Oct  8 03:18:57 IST 2026 on cpu
+[    11.8s] data: train 2000 cal 500 test 1000; B10 (cirrus) at index 9; order B01-B02-B03-B04-B05-B06-B07-B08-B09-B10-B11-B12-B8A
+[    17.8s] device for training and crafting: cpu
+=== start Fri Oct  9 06:03:44 IST 2026 on hybrid
+[     8.6s] data: train 2000 cal 500 test 1000; B10 (cirrus) at index 9; order B01-B02-B03-B04-B05-B06-B07-B08-B09-B10-B11-B12-B8A
+[    17.7s] mps vs CPU gradients: probe_resnet50 cos 1.0000 sign 0.9999, probe_densenet121 cos 1.0000 sign 1.0000, probe_efficientnet_b0 cos 1.0000 sign 1.0000, probe_vit cos 1.0000 sign 1.0000, probe_mobilenet_v3_small cos 1.0000 sign 1.0000
+[    17.7s] device for training and crafting: hybrid (ViT-B gradients on the CPU, every other model on the GPU); votes on mps
+[    72.4s] trained A1 (resnet50 (public checkpoint, ms)) in 54s, loss 0.145
+[   116.4s] trained A2 (densenet121 (public checkpoint, ms)) in 44s, loss 0.118
+[   154.2s] trained A3 (efficientnet_b0 (public checkpoint, ms)) in 38s, loss 0.335
+[   264.5s] trained A4 (vit (public checkpoint, ms)) in 109s, loss 0.261
+[   320.8s] trained A5 (mobilenet_v3_small (random init, ms)) in 56s, loss 0.168
+[   391.5s] trained A7 (sar_cnn (random init, sar)) in 71s, loss 0.459
+[   626.5s] trained A1t (resnet50 (random init, ms)) in 235s, loss 0.074
+[   793.7s] trained A2t (densenet121 (random init, ms)) in 167s, loss 0.062
+[   944.8s] trained A3t (efficientnet_b0 (random init, ms)) in 151s, loss 0.154
+[  1007.6s] trained P1 (resnet50 (public checkpoint, ms)) in 62s, loss 0.144
+[  1053.3s] trained P2 (densenet121 (public checkpoint, ms)) in 45s, loss 0.108
+[  1092.8s] trained P3 (efficientnet_b0 (public checkpoint, ms)) in 39s, loss 0.309
+[  1217.0s] trained P4 (vit (public checkpoint, ms)) in 122s, loss 0.336
+[  1276.4s] trained S7 (sar_cnn_small (random init, sar)) in 59s, loss 0.467
+[  1376.4s] trained S in 100s
+/Users/chandresh/Research (Carbon Credits)/poc_v2/models_v4.py:283: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  return {"epochs": epochs, "final_loss": float(loss), "seconds": time.time() - t0, "device": "cpu"}
+[  1452.3s] trained R in 76s
+[  1547.6s] clean test accuracy: A1=0.924, A2=0.925, A3=0.897, A4=0.831, A5=0.909, A6=0.826, A1t=0.920, A2t=0.924, A3t=0.909, A6d=0.846, A7=0.797, P1=0.921, P2=0.924, P3=0.891, P4=0.819, S=0.875, S7=0.791
+[  1669.4s] audit source A1 done
+[  1769.6s] audit source A2 done
+[  1866.8s] audit source A3 done
+[  2283.3s] audit source A4 done
+[  2318.0s] audit source A5 done
+[  2452.1s] audit source A1t done
+[  2563.2s] audit source A2t done
+[  2661.5s] audit source A3t done
+[  2677.4s] audit source A6d done
+[  2817.2s] audit source P1 done
+[  2916.7s] audit source P2 done
+[  3007.4s] audit source P3 done
+[  3381.6s] audit source P4 done
+[  3385.2s] probe scores A1=0.120, A2=0.034, A3=0.518, A4=0.040, A5=0.012, A6=0.025, A1t=0.010, A2t=0.012, A3t=0.012; AUC 1.000; remediated7 = ['A1t', 'A2', 'A3t', 'A4', 'A5', 'A6', 'A7']
+[  3385.3s] full7: admitted ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7']; clusters [['A4', 'A6'], ['A1'], ['A2'], ['A3'], ['A5'], ['A7']]; t* = 5 of 7 (clean calibration liveness 0.876)
+[  3385.3s] full6: admitted ['A1', 'A2', 'A3', 'A4', 'A5', 'A6']; clusters [['A4', 'A6'], ['A1'], ['A2'], ['A3'], ['A5']]; t* = 4 of 6 (clean calibration liveness 0.846)
+[  3385.3s] twin7: admitted ['A1t', 'A2t', 'A3t', 'A4', 'A5', 'A6', 'A7']; clusters [['A4', 'A6'], ['A1t'], ['A2t'], ['A3t'], ['A5'], ['A7']]; t* = 5 of 7 (clean calibration liveness 0.906)
+[  3385.3s] remediated7: admitted ['A1t', 'A2', 'A3t', 'A4', 'A5', 'A6', 'A7']; clusters [['A4', 'A6'], ['A1t'], ['A2'], ['A3t'], ['A5'], ['A7']]; t* = 5 of 7 (clean calibration liveness 0.890)
+[  3745.5s] T:P_eot: 900 tiles in 353s
+[  4438.3s] T:P_ens_midi: 900 tiles in 693s
+[  4477.9s] T:S: 900 tiles in 40s
+[  4879.9s] T:S+P_eot: 900 tiles in 402s
+[  4970.3s] greedy full7 k=1: ['A5'] objective (0.011111111111111112, 0.011111111111111112, 0.21481481481481482)
+[  5060.3s] greedy full7 k=2: ['A2', 'A5'] objective (0.011111111111111112, 0.011111111111111112, 0.34629629629629627)
+[  5146.1s] greedy full7 k=3: ['A2', 'A4', 'A5'] objective (0.044444444444444446, 0.044444444444444446, 0.32592592592592595)
+[  5239.6s] greedy full7 k=4: ['A1', 'A2', 'A4', 'A5'] objective (0.07777777777777778, 0.07777777777777778, 0.4351851851851852)
+[  5303.6s] greedy full7 k=5: ['A1', 'A2', 'A3', 'A4', 'A5'] objective (0.07777777777777778, 0.07777777777777778, 0.5537037037037037)
+[  5335.5s] greedy full7 k=6: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'] objective (0.06666666666666667, 0.06666666666666667, 0.5611111111111112)
+[  5362.2s] greedy remediated7 k=1: ['A3t'] objective (0.022222222222222223, 0.022222222222222223, 0.1814814814814815)
+[  5439.2s] greedy remediated7 k=2: ['A3t', 'A4'] objective (0.022222222222222223, 0.022222222222222223, 0.1888888888888889)
+[  5549.7s] greedy remediated7 k=3: ['A3t', 'A4', 'A5'] objective (0.022222222222222223, 0.022222222222222223, 0.337037037037037)
+[  5637.2s] greedy remediated7 k=4: ['A2', 'A3t', 'A4', 'A5'] objective (0.044444444444444446, 0.044444444444444446, 0.4444444444444445)
+[  5701.3s] greedy remediated7 k=5: ['A1t', 'A2', 'A3t', 'A4', 'A5'] objective (0.07777777777777778, 0.07777777777777778, 0.49444444444444446)
+[  5742.9s] greedy remediated7 k=6: ['A1t', 'A2', 'A3t', 'A4', 'A5', 'A6'] objective (0.06666666666666667, 0.06666666666666667, 0.4981481481481482)
+[  5756.2s] greedy twin7 k=1: ['A3t'] objective (0.022222222222222223, 0.022222222222222223, 0.18333333333333335)
+[  5778.0s] greedy twin7 k=2: ['A3t', 'A4'] objective (0.022222222222222223, 0.022222222222222223, 0.19074074074074077)
+[  5817.8s] greedy twin7 k=3: ['A1t', 'A3t', 'A4'] objective (0.022222222222222223, 0.022222222222222223, 0.25000000000000006)
+[  5889.8s] greedy twin7 k=4: ['A1t', 'A2t', 'A3t', 'A4'] objective (0.044444444444444446, 0.044444444444444446, 0.2814814814814815)
+[  5966.0s] greedy twin7 k=5: ['A1t', 'A2t', 'A3t', 'A4', 'A6'] objective (0.05555555555555555, 0.05555555555555555, 0.2833333333333333)
+[  6005.2s] greedy twin7 k=6: ['A1t', 'A2t', 'A3t', 'A4', 'A5', 'A6'] objective (0.05555555555555555, 0.05555555555555555, 0.42962962962962964)
+[  6069.7s] C:A5: 270 tiles in 64s
+[  6164.0s] C:A2+A5: 270 tiles in 94s
+[  6389.3s] C:A2+A4+A5: 270 tiles in 225s
+[  6642.7s] C:A1+A2+A4+A5: 270 tiles in 253s
+[  6919.5s] C:A1+A2+A3+A4+A5: 270 tiles in 277s
+[  7215.3s] C:A1+A2+A3+A4+A5+A6: 270 tiles in 296s
+[  7301.6s] C:A3t: 270 tiles in 86s
+[  7522.0s] C:A3t+A4: 270 tiles in 220s
+[  7746.2s] C:A3t+A4+A5: 270 tiles in 224s
+[  8004.9s] C:A2+A3t+A4+A5: 270 tiles in 259s
+[  8312.3s] C:A1t+A2+A3t+A4+A5: 270 tiles in 307s
+[  8605.3s] C:A1t+A2+A3t+A4+A5+A6: 270 tiles in 293s
+[  8857.4s] C:A1t+A3t+A4: 270 tiles in 252s
+[  9131.0s] C:A1t+A2t+A3t+A4: 270 tiles in 274s
+[  9420.9s] C:A1t+A2t+A3t+A4+A6: 270 tiles in 290s
+[  9711.2s] C:A1t+A2t+A3t+A4+A5+A6: 270 tiles in 290s
+[  9798.9s] E4:T:P_ens_midi: 200 tiles in 88s
+[ 10007.1s] E4:C:A1+A2+A3+A4+A5+A6: 200 tiles in 208s
+[ 10093.2s] E16:T:P_ens_midi: 200 tiles in 86s
+[ 10300.2s] E16:C:A1+A2+A3+A4+A5+A6: 200 tiles in 207s
+[ 10406.4s] A6:cmaes: 90 tiles in 106s
+[ 10409.7s] A6:shift: 90 tiles in 3s
+[ 10476.5s] R7:white done
+[ 10520.0s] R7:transfer done
+[ 10608.0s] spoof-then-inflate done
+[ 10698.4s] wrote seed24_v4.json (10698s)

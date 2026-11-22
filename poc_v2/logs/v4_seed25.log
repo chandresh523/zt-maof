@@ -1,0 +1,5 @@
+=== start Thu Oct  8 03:18:57 IST 2026 on mps
+[    11.8s] data: train 2000 cal 500 test 1000; B10 (cirrus) at index 9; order B01-B02-B03-B04-B05-B06-B07-B08-B09-B10-B11-B12-B8A
+[    27.0s] mps vs CPU gradients: probe_resnet50 cos 1.0000 sign 0.9999, probe_densenet121 cos 1.0000 sign 1.0000, probe_efficientnet_b0 cos 1.0000 sign 1.0000, probe_vit cos 1.0000 sign 1.0000, probe_mobilenet_v3_small cos 1.0000 sign 1.0000
+[    27.1s] device for training and crafting: mps
+[    85.8s] trained A1 (resnet50 (public checkpoint, ms)) in 58s, loss 0.157

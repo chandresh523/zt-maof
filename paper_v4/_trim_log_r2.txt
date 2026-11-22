@@ -1,0 +1,12 @@
+deleted paragraph: Transfer alone fails whereas stolen weights do not. The strongest zero-file ense
+deleted from 'We built and deployed ZT-MAOF': Operating at a quorum of five out of seven votes, the framework deploys a correlated-failu
+deleted from 'Our empirical results supporte': Our first study showed that cluster weighting provides no advantage over plain voting unde
+deleted from 'Limits.': The substantially higher biomass per hectare in the tropics vastly enlarges the quantity c
+deleted from 'Our experimental foundation re': The pipeline averages this biomass over each tile’s 640-meter footprint using strict area 
+deleted from 'Cluster weighting represents a': Collapsing a cluster shifts mathematical weight from the compromised cluster directly to t
+deleted from 'We next investigate (H7) wheth': This results in a verdict of supported.
+deleted from 'Stolen random-forest A6': Unrestricted resubmissions allowed 3.5% of Pasture tiles to mint.
+deleted from 'We now evaluate this defense': The underlying regressor maintains a clean mean absolute error of 1,146 tonnes of carbon d
+replaced in 'We next investigate (H7) wheth': 'with 95% of seeds meeting our benchmark.' -> 'with 95% of seeds meeting our benchmark: supported.'
+FAILURES:
+paragraph 'We adapt their initial convolutional': 0 matches
