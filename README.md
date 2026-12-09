@@ -1,14 +1,13 @@
 # Zero-Trust Multi-Agent Oracle Framework (ZT-MAOF)
 
-[![Preprint: TechRxiv](https://img.shields.io/badge/Preprint-TechRxiv-blue.svg)](https://www.techrxiv.org)
-[![Conference: IEEE SysAI @ COMNETS 2027](https://img.shields.io/badge/Conference-IEEE%20SysAI-orange.svg)](#)
+[![Conference: IEEE SysAI @ COMSNETS 2027](https://img.shields.io/badge/Accepted-IEEE%20SysAI%20%40%20COMSNETS%202027-orange.svg)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 
 > **A Zero-Trust Multi-Agent Oracle Framework for Adversarially-Robust Carbon Credit Verification**  
 > *Chandresh Bisht*  
 > School of Sciences (Computer Science & Statistics), Christ University, Bangalore, India  
-> Paper Preprint: [`ZT-MAOF_final.pdf`](./ZT-MAOF_final.pdf)
+> Paper (accepted, IEEE SysAI @ COMSNETS 2027): [`ZT-MAOF_final.pdf`](./ZT-MAOF_final.pdf)
 
 ---
 
@@ -83,36 +82,50 @@ Evaluated on multi-spectral satellite imagery (**EuroSAT-MS** 13-band Sentinel-2
 ## 📁 Repository Structure
 
 ```
-├── ZT-MAOF_final.pdf          # Full IEEE camera-ready conference paper
-├── ZT_MAOF_6Page_Condensed.tex# LaTeX source for SysAI @ COMNETS 2027
-├── generate_ieee_diagrams.py  # Reproduction script for paper figures
+├── ZT-MAOF_final.pdf          # Paper PDF (SysAI @ COMSNETS 2027)
+├── ZT_MAOF_6Page_Condensed.tex# LaTeX source, 6-page version
+├── camera_ready/              # Camera-ready LaTeX sources and figures
+├── generate_ieee_diagrams.py  # Script that regenerates the paper's diagrams
 ├── generate_ieee_doc.py       # IEEE manuscript formatting automation
-├── paper_assets/              # Vector diagrams, ROC curves, consensus graphs
-├── poc_v2/                    # Core Python proof-of-concept pipeline
-│   ├── src/                   # CFA-BFT quorum logic, oracle client, VRA engine
-│   └── tests/                 # Unit & integration test suites
-└── src/                       # Simulation engine & adversarial attack drivers
+├── paper_assets/              # Figures and the scripts that make them
+├── poc_v2/                    # Ten-seed empirical study (see poc_v2/README.md)
+│   ├── run_seed.py            # One seed: trains the agents, runs the audit and attacks
+│   ├── aggregate.py           # Pools seeds into results.json
+│   ├── verify_pooled.py       # Independent recomputation of the headline numbers
+│   ├── PREREGISTRATION_v3/v4  # Pre-registered protocols, hash-locked
+│   └── onchain/               # Solidity contracts and Hardhat tests (BLS, minting gates)
+└── src/                       # Original single-seed simulation, dashboard, CarbonRegistry.sol
 ```
 
 ---
 
 ## 🚀 Quickstart & Reproduction
 
+The empirical study lives in [`poc_v2/`](./poc_v2/README.md), which documents the protocol, every file and the scope limits.
+
 ### Prerequisites
-- Python 3.11+
-- PyTorch 2.1+
-- GDAL / Rasterio
+- Python 3 with the packages in [`poc_v2/requirements.txt`](./poc_v2/requirements.txt) (NumPy, SciPy, scikit-learn, NetworkX, tifffile, Pillow, PyTorch 2.4+)
+- The EuroSAT-MS archive (`EuroSAT_MS.zip`), which is not stored in this repo
+- CPU is enough. One seed takes about 20-25 minutes on two cores and about 3 GB of RAM.
 
 ### 1. Clone & Setup
 ```bash
 git clone https://github.com/chandresh523/zt-maof.git
-cd zt-maof
+cd zt-maof/poc_v2
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt # or install torch, torchvision, rasterio, numpy, scipy
+pip install -r requirements.txt
 ```
 
-### 2. Run the Consensus & Attack Evaluation
+### 2. Run one seed, then pool and verify
+```bash
+python run_seed.py --dataset ms --data ../EuroSAT_MS.zip --manifest data/eurosat_ms_pool_manifest.txt --seed 0
+python aggregate.py && python verify_pooled.py && python summarize.py
+```
+
+`aggregate.py` is meant to pool all ten seeds, so run seeds 0 to 9 first for the full result. See [`poc_v2/README.md`](./poc_v2/README.md) for the ten-seed run, the pre-registered v3 and v4 protocols, and the scope notes.
+
+### Regenerate the paper figures
 ```bash
 python3 generate_ieee_diagrams.py
 ```
@@ -125,9 +138,9 @@ python3 generate_ieee_diagrams.py
 @inproceedings{bisht2027ztmaof,
   title={A Zero-Trust Multi-Agent Oracle Framework for Adversarially-Robust Carbon Credit Verification},
   author={Bisht, Chandresh},
-  booktitle={IEEE International Conference on Systems and Artificial Intelligence (SysAI @ COMNETS)},
+  booktitle={IEEE SysAI @ COMSNETS 2027},
   year={2027},
-  note={Preprint available on TechRxiv}
+  note={Accepted}
 }
 ```
 
