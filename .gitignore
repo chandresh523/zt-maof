@@ -55,3 +55,6 @@ models/
 */models/
 .cache/
 */.cache/
+
+# LibreOffice lock files
+.~lock.*#
