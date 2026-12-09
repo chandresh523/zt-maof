@@ -58,3 +58,6 @@ models/
 
 # LibreOffice lock files
 .~lock.*#
+
+# Local-only camera-ready sources
+camera_ready/

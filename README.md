@@ -84,7 +84,6 @@ Evaluated on multi-spectral satellite imagery (**EuroSAT-MS** 13-band Sentinel-2
 ```
 ├── ZT-MAOF_final.pdf          # Paper PDF (SysAI @ COMSNETS 2027)
 ├── ZT_MAOF_6Page_Condensed.tex# LaTeX source, 6-page version
-├── camera_ready/              # Camera-ready LaTeX sources and figures
 ├── generate_ieee_diagrams.py  # Script that regenerates the paper's diagrams
 ├── generate_ieee_doc.py       # IEEE manuscript formatting automation
 ├── paper_assets/              # Figures and the scripts that make them
